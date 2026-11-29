@@ -13,7 +13,7 @@ on:
         default: "true"
 
 env:
-  VAULT: "0x01A3bd5c8088DA3C5E545a0017960067Ce6A9bCe"
+  VAULT: "0x123fa5d1206D249bBa12bC398F5F1a16A53C4345"
   RPC: "https://rpc.elysium.kinetiq.xyz"
 
 jobs:
