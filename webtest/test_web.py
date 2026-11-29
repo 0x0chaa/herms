@@ -99,8 +99,11 @@ def page(chain):
         pg.route("https://api.hyperliquid.xyz/**", fake_hl)
         pg.route("https://fonts.googleapis.com/**", lambda r: r.abort())
         pg.route("http://herms.test/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+        def serve(name):
+            data = (ROOT / name).read_bytes()
+            return lambda route: route.fulfill(status=200, body=data)
         for asset in ("hero.jpg", "logo-dark.png", "logo-light.png"):
-            pg.route(f"http://herms.test/{asset}", lambda r, a=asset: r.fulfill(status=200, body=(ROOT / a).read_bytes()))
+            pg.route(f"http://herms.test/{asset}", serve(asset))
         pg.add_init_script(SHIM)
         pg.goto("http://herms.test/")
         pg.wait_for_function("document.getElementById('qPx').textContent.includes('200')")
