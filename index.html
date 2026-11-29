@@ -27,7 +27,7 @@ a{color:inherit}
 /* hero: banknote engraving — guilloché lines + engraved bell */
 .hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;flex-direction:column;color:#fff;background:#200101 url(waves.jpg) 0 0/auto 520px repeat}
 .hero:after{content:"";position:absolute;top:0;right:0;bottom:0;width:auto;aspect-ratio:941/1671;background:url(hero.jpg) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);pointer-events:none}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#1a0407b3,transparent 25%);pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#1a040740,transparent 18%);pointer-events:none}
 @media(max-width:800px){.hero:after{width:100%;aspect-ratio:auto;background-position:center bottom;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 35%,#000 70%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 35%,#000 70%)}}
 .guil,.bell{display:none}.guil{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
 .bell{position:absolute;right:-4%;bottom:40px;height:88%;max-height:760px;aspect-ratio:400/470;opacity:.95}
@@ -44,20 +44,20 @@ a{color:inherit}
 .cta{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .b1{display:inline-flex;align-items:center;min-height:64px;padding:0 44px;border-radius:999px;font:700 20px 'Plus Jakarta Sans',sans-serif;text-decoration:none;color:#3a0c14;background:linear-gradient(90deg,#f8ede4,#f4d9d6)}
 .cta .rb{min-height:64px;padding:0 40px;font-size:20px}
-.tape{position:relative;z-index:2;overflow:hidden;white-space:nowrap;background:linear-gradient(0deg,#1a0407e6,#1a040766)}
+.tape{position:relative;z-index:2;overflow:hidden;white-space:nowrap;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .tape div{display:inline-block;padding:18px 0;animation:run 45s linear infinite}
-.tape span{display:inline-flex;align-items:center;gap:10px;margin-right:48px;font:700 22px 'Plus Jakarta Sans',sans-serif}
+.tape span{display:inline-flex;align-items:center;gap:10px;margin-right:48px;font:700 22px 'Plus Jakarta Sans',sans-serif;text-shadow:0 1px 10px #1a0407cc}
 .tape em{font:400 22px 'Plus Jakarta Sans',sans-serif;font-style:normal;opacity:.9}
 .tape i{font:500 15px 'JetBrains Mono',monospace;font-style:normal}.tape .u{color:#f6d8c8}.tape .d{color:#ffc9bd}
 .tape .lg{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo;color:#fff;border:2px solid #ffffffaa}
 @keyframes run{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tape div{animation:none}}
-.lnow{position:relative;z-index:2;display:grid;gap:12px;padding:6px max(3vw,12px) 22px}
-.lc{display:flex;align-items:stretch;text-decoration:none;color:#2a070c;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#fbefe8,#f6e0da 60%,#f0d0c8);box-shadow:0 10px 30px #1a040755;min-height:84px}
-.lc .ll{flex:none;width:120px;display:grid;place-items:center;text-align:center;font:500 19px/1.2 'Plus Jakarta Sans',sans-serif;padding:0 10px;border-right:7px solid #3a0c14;background:linear-gradient(90deg,#fff5ef,#f8e6df)}
-.lc .lr{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 18px}
-.lc b{font:700 17px 'Plus Jakarta Sans',sans-serif}.lc small{font-size:15px;color:#5a4448}
-.lc .ca{font-family:'JetBrains Mono',monospace;font-size:14px}.lc .ca code{color:#2a070c;font-family:inherit}
+.lnow{position:relative;z-index:2;display:grid;gap:10px;padding:4px max(3vw,12px) 20px}
+.lc{display:flex;align-items:stretch;text-decoration:none;color:#2a070c;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#fbefe8,#f6e0da 60%,#f0d0c8);box-shadow:0 8px 24px #1a040755;min-height:64px;border-radius:18px}
+.lc .ll{flex:none;width:96px;display:grid;place-items:center;text-align:center;font:500 16px/1.2 'Plus Jakarta Sans',sans-serif;padding:0 8px;border-right:5px solid #3a0c14;background:linear-gradient(90deg,#fff5ef,#f8e6df)}
+.lc .lr{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:9px 14px}
+.lc b{font:700 15px 'Plus Jakarta Sans',sans-serif}.lc small{font-size:13px;color:#5a4448}
+.lc .ca{font-family:'JetBrains Mono',monospace;font-size:12px}.lc .ca code{color:#2a070c;font-family:inherit}
 .lc button{border:0;background:transparent;cursor:pointer;font-size:16px;color:#5a4448;margin-left:6px;min-height:28px}
 @media(min-width:900px){.lnow{grid-template-columns:1fr 1fr}}
 #mint h2{margin-bottom:6px}#mint .lead{color:var(--mut);margin-bottom:24px}
