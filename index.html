@@ -179,6 +179,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .fb label{margin:0;font-size:17px;color:#4f5d84}
 .fb select,.fb input{display:block;width:100%;border:0;background:transparent;font:500 22px 'Plus Jakarta Sans',sans-serif;color:#0d1b3d;padding:4px 0;min-height:40px}
 .ro{border:1px solid #d6daf0;background:#f5f7ff;border-radius:16px;padding:16px 22px;margin-bottom:20px}.ro small{display:block;color:#4f5d84;font-size:17px}.ro b{font:500 20px 'JetBrains Mono',monospace}
+.qtabs{display:flex;gap:6px;background:#eef0fa;padding:5px;border-radius:14px;margin-bottom:20px}.qtabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:transparent;font:600 17px 'Plus Jakarta Sans',sans-serif;color:#3d4670;cursor:pointer}.qtabs button[aria-pressed=true]{background:#0d1b3d;color:#fff}
 .fm p{color:#3d4670;font-size:18px;margin:6px 0 24px}
 .fm .rb{width:100%;min-height:60px;font-size:20px;cursor:pointer}
 .rk{max-width:880px;margin:44px auto 0;background:#e9dcfb;border-radius:44px;padding:clamp(28px,5vw,48px);color:#2d1a5c;font-size:clamp(18px,2.4vw,22px)}
@@ -316,14 +317,16 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <h2>Own the market after the bell</h2>
   <div class="fm">
     <h3>Mint your first token</h3>
+    <div class="qtabs" role="group" aria-label="Mode"><button type="button" id="qmM" aria-pressed="true">Mint</button><button type="button" id="qmR" aria-pressed="false">Redeem</button></div>
     <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1"><label for="qSym">Market</label><select id="qSym"></select></div></div>
-    <div class="fb"><span class="lg3" style="background:#0f3d36;color:#97fce4">H</span><div style="flex:1"><label for="qAmt">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" value="25"></div></div>
+    <div class="fb"><span class="lg3" id="qInLg" style="background:#0f3d36;color:#97fce4">H</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
     <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
     <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
     <div class="ro"><small>HYPE price</small><b class="num" id="qHp"></b></div>
     <div class="ro"><small>Your wallet on Elysium</small><b class="num" id="qBal">Not connected</b></div>
-    <p>0.10% fee. Your order fills on Hyperliquid in about a second; if the price moves past your limit, your HYPE comes back.</p>
+    <p>0.10% fee, 1% price limit. Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your HYPE or tokens back.</p>
     <button class="rb" id="qGo" type="button">Connect wallet</button>
+    <button class="rbw" id="qCancel" type="button" hidden style="width:100%;margin-top:12px;min-height:56px;font-size:18px">Cancel and refund</button>
     <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#3d4670"></div>
   </div>
   <div class="rk">
@@ -344,6 +347,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div><h4>Built on</h4><a href="#top">Elysium</a><a href="https://hyperliquid.xyz">Hyperliquid</a><a href="https://trade.xyz">trade.xyz</a></div>
   <small>© 2026 Herms. Market data from Hyperliquid (trade.xyz markets). Mint vault not yet deployed.</small>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 
 
 <script>
@@ -433,7 +437,7 @@ const refreshW=async()=>{
  if(!eth||!acct){wbal=null;return render()}
  try{chainOk=(await eth.request({method:'eth_chainId'}))===CHAIN.chainId;
   if(chainOk){const b=await eth.request({method:'eth_getBalance',params:[acct,'latest']});wbal=Number(BigInt(b))/1e18}else wbal=null}catch(e){}
- render();
+ render();loadTok();
 };
 const switchChain=async()=>{
  try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN.chainId}]})}
@@ -449,19 +453,68 @@ if(eth){eth.on?.('accountsChanged',a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')
  eth.request({method:'eth_accounts'}).then(a=>{if(a&&a[0]){acct=a[0];refreshW()}}).catch(()=>{})}
 $('navW').onclick=()=>acct?$('mint').scrollIntoView({behavior:'smooth'}):connect();
 
-/* ---------- mint form ---------- */
-$('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');
-const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);
+/* ---------- mint / redeem against HermsVault ---------- */
+const VAULT_ADDR=''; // set after deploy, e.g. '0x1234...'
+const VAULT_ABI=['function requestMint(bytes32 market,uint256 minTokensOut) payable returns (uint256)','function requestRedeem(bytes32 market,uint256 amount,uint256 minHypeOut) returns (uint256)','function cancel(uint256 id)','function getRequest(uint256 id) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint64 createdAt,uint256 amountIn,uint256 minOut))','function tokenOf(bytes32) view returns (address)','function markets(bytes32) view returns (address token,bool open,uint256 position)','function cancelDelay() view returns (uint256)','event MintRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint256 hypeIn,uint256 minTokensOut)','event RedeemRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint256 tokensIn,uint256 minHypeOut)'];
+const ERC20=['function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)'];
+const SLIP=0.01;let qmode='mint',tbal=null,mopen=null,pend=null,busy=false;
+const E=window.ethers,vaultOk=!!(E&&/^0x[0-9a-fA-F]{40}$/.test(VAULT_ADDR));
+const mid=m=>E.encodeBytes32String(m.h);
+const prov=()=>new E.BrowserProvider(eth);
+const vR=()=>new E.Contract(VAULT_ADDR,VAULT_ABI,new E.JsonRpcProvider(CHAIN.rpcUrls[0],99901));
+const msg=(t,c)=>{$('qMsg').textContent=t;$('qMsg').style.color=c||'#3d4670'};
+const loadTok=async()=>{if(!vaultOk||!acct||!chainOk){tbal=null;mopen=null;return}
+ try{const m=M[+$('qSym').value],v=vR(),info=await v.markets(mid(m));mopen=info.open;
+  tbal=info.token===E.ZeroAddress?null:Number(E.formatUnits(await new E.Contract(info.token,ERC20,v.runner).balanceOf(acct),18))}catch(e){tbal=null}qc()};
+const est=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);if(!m.p||!hype)return null;
+ return qmode==='mint'?a*hype*.999/m.p:a*m.p/hype*.999};
+const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),o=est();
  $('qLg').style.background=m.col;$('qLg').textContent=m.h.slice(0,2);
- $('qOut').textContent=(m.p&&hype)?fmt(a*hype*.999/m.p,4)+' '+m.s:'—';
- $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype)+' · ≈ $'+fmt(a*hype)+' total':'—';
- $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE';
- const g=$('qGo');g.disabled=false;
- if(!acct)g.textContent='Connect wallet';else if(!chainOk)g.textContent='Switch to Elysium';else{g.textContent='Mint opens soon';g.disabled=true}
+ $('qAmtL').textContent=qmode==='mint'?'You pay (HYPE)':'You redeem ('+m.s+')';
+ $('qInLg').textContent=qmode==='mint'?'H':m.h.slice(0,2);$('qInLg').style.background=qmode==='mint'?'#0f3d36':m.col;$('qInLg').style.color=qmode==='mint'?'#97fce4':'#fff';
+ $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,4)+' HYPE';
+ $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype)+(qmode==='mint'?' · ≈ $'+fmt(a*hype)+' total':''):'—';
+ $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE'+(tbal!=null?' · '+fmt(tbal,4)+' '+m.s:'');
+ const g=$('qGo');g.disabled=busy;
+ if(!acct)g.textContent='Connect wallet';
+ else if(!chainOk)g.textContent='Switch to Elysium';
+ else if(!vaultOk){g.textContent='Mint opens soon';g.disabled=true}
+ else if(mopen===false){g.textContent=m.s+' not open yet';g.disabled=true}
+ else if(!(a>0)){g.textContent='Enter an amount';g.disabled=true}
+ else if(qmode==='mint'&&wbal!=null&&a>wbal){g.textContent='Not enough HYPE';g.disabled=true}
+ else if(qmode==='redeem'&&tbal!=null&&a>tbal){g.textContent='Not enough '+m.s;g.disabled=true}
+ else g.textContent=busy?'Waiting…':(qmode==='mint'?'Mint '+m.s:'Redeem to HYPE');
+ $('qCancel').hidden=!(pend&&pend.canCancel);
  $('navW').textContent=acct?short(acct):'Connect wallet';
 };
-$('qSym').onchange=qc;$('qAmt').oninput=qc;
-$('qGo').onclick=async()=>{if(!acct)return connect();if(!chainOk){try{await switchChain()}catch(e){}return refreshW()}};
+const setQ=v=>{qmode=v;$('qmM').setAttribute('aria-pressed',v==='mint');$('qmR').setAttribute('aria-pressed',v==='redeem');$('qAmt').value=v==='mint'?1:(tbal?+tbal.toFixed(4):0);qc()};
+$('qmM').onclick=()=>setQ('mint');$('qmR').onclick=()=>setQ('redeem');
+$('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');
+$('qSym').onchange=()=>{loadTok();qc()};$('qAmt').oninput=qc;
+const watch=async id=>{const v=vR();const delay=Number(await v.cancelDelay());pend={id,canCancel:false};
+ const tick=async()=>{try{const r=await v.getRequest(id),st=Number(r.status);
+  if(st===2){msg('Filled. Check your wallet.','#2f9e6f');pend=null;busy=false;refreshW();loadTok();return}
+  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?'HYPE':'tokens')+' were returned.','#c2414b');pend=null;busy=false;refreshW();loadTok();return}
+  const age=Date.now()/1000-Number(r.createdAt);pend.canCancel=age>=delay;
+  msg(pend.canCancel?'Still waiting on the keeper. You can cancel and get a refund.':'Request #'+id+' filed. Waiting for the fill on Hyperliquid…');qc()}catch(e){}
+  setTimeout(tick,4000)};tick()};
+$('qGo').onclick=async()=>{
+ if(!acct)return connect();
+ if(!chainOk){try{await switchChain()}catch(e){}return refreshW()}
+ const m=M[+$('qSym').value],a=$('qAmt').value,o=est();if(!vaultOk||o==null)return;
+ busy=true;qc();
+ try{const signer=await prov().getSigner(),v=new E.Contract(VAULT_ADDR,VAULT_ABI,signer);let tx;
+  if(qmode==='mint'){const min=E.parseUnits((o*(1-SLIP)).toFixed(18),18);msg('Confirm in your wallet…');
+   tx=await v.requestMint(mid(m),min,{value:E.parseUnits(a,18)})}
+  else{const amt=E.parseUnits(a,18),tok=new E.Contract(await v.tokenOf(mid(m)),ERC20,signer);
+   if((await tok.allowance(acct,VAULT_ADDR))<amt){msg('Approve '+m.s+' in your wallet…');await (await tok.approve(VAULT_ADDR,amt)).wait()}
+   const min=E.parseUnits((o*(1-SLIP)).toFixed(18),18);msg('Confirm in your wallet…');tx=await v.requestRedeem(mid(m),amt,min)}
+  msg('Sending…');const rc=await tx.wait();
+  const ev=rc.logs.map(l=>{try{return v.interface.parseLog(l)}catch(e){return null}}).find(x=>x&&(x.name==='MintRequested'||x.name==='RedeemRequested'));
+  if(ev)watch(Number(ev.args.id));else{busy=false;msg('Sent.')}
+ }catch(e){busy=false;msg(e&&e.shortMessage?e.shortMessage:'Transaction cancelled.','#c2414b')}
+ qc()};
+$('qCancel').onclick=async()=>{if(!pend)return;try{const v=new E.Contract(VAULT_ADDR,VAULT_ABI,await prov().getSigner());msg('Confirm cancel in your wallet…');await (await v.cancel(pend.id)).wait()}catch(e){msg(e&&e.shortMessage?e.shortMessage:'Cancel failed.','#c2414b')}};
 
 /* ---------- moon ---------- */
 {let h='';for(let y=0;y<340;y+=3.2)h+=`<line x1="0" y1="${y}" x2="600" y2="${y}"/>`;let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
@@ -476,7 +529,7 @@ const render=()=>{
  tape();lst();feat();qc();
  const note=live?'Live from Hyperliquid · updated '+stamp.toLocaleTimeString():'Live prices could not load right now. Retrying…';
  document.querySelectorAll('.live-note').forEach(n=>n.textContent=note);
- if(acct&&chainOk&&!$('qMsg').textContent)$('qMsg').textContent='Wallet ready. The mint vault is not deployed yet, so nothing can be sent.';
+ if(acct&&chainOk&&!vaultOk&&!$('qMsg').textContent)$('qMsg').textContent='Wallet ready. The mint vault is not deployed yet, so nothing can be sent.';
 };
 $('cp').onclick=()=>{navigator.clipboard.writeText($('code').textContent).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy it from the box'});setTimeout(()=>$('cp').textContent='Copy example',1800)};
 
