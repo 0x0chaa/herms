@@ -193,6 +193,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .ft a{display:block;color:#fff;text-decoration:none;font-size:19px;padding:8px 0}.ft a:hover{text-decoration:underline}
 .ft small{grid-column:1/-1;color:#8b95b8;font-size:14px}
 @media(max-width:600px){.lst .q{font-size:14px}.lst div{padding:18px}.lst em{display:none}}
+.lgs{position:relative;overflow:hidden;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 11px Archivo,sans-serif;margin-right:8px;vertical-align:middle}.lgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}.qtabs button{display:inline-flex;align-items:center;justify-content:center}
 .lg,.lg2,.lg3{position:relative;overflow:hidden}.lg img,.lg2 img,.lg3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
@@ -320,7 +321,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="fm">
     <h3>Mint your first token</h3>
     <div class="qtabs" role="group" aria-label="Mode"><button type="button" id="qmM" aria-pressed="true">Mint</button><button type="button" id="qmR" aria-pressed="false">Redeem</button></div>
-    <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true">HYPE</button><button type="button" id="qaU" aria-pressed="false">USDC</button></div></div>
+    <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true"><span class="lgs" style="background:#0f3d36;color:#97fce4">H<img src="logos/HYPE.png" alt="" onerror="this.remove()"></span>HYPE</button><button type="button" id="qaU" aria-pressed="false"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDC.png" alt="" onerror="this.remove()"></span>USDC</button></div></div>
     <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1"><label for="qSym">Market</label><select id="qSym"></select></div></div>
     <div class="fb"><span class="lg3" id="qInLg" style="background:#0f3d36;color:#97fce4">H</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
     <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
@@ -396,7 +397,7 @@ const hist=async m=>{
 };
 
 /* ---------- ticker + list ---------- */
-const LOGO=sym=>`${sym.slice(0,2)}<img src="logos/${sym}.png" alt="" loading="lazy" onerror="this.remove()">`;
+const LOGO=(sym,label=sym.slice(0,2))=>`${label}<img src="logos/${sym}.png" alt="" loading="lazy" onerror="this.remove()">`;
 const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}">${LOGO(m.h)}</b>${m.s} <em class="num">${m.p==null?'—':fmt(m.p)}</em><i class="${(m.c??0)>=0?'u':'d'}">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'%'}</i></span>`).join('');$('tape').innerHTML=h+h};
 const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">${px(m)} ${chg(m)}</span></div>`}).join('')};
 
@@ -485,7 +486,7 @@ const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').valu
  $('qaL').textContent=qmode==='mint'?'Pay with':'Receive in';
  $('qAmtL').textContent=qmode==='mint'?'You pay ('+A+')':'You redeem ('+m.s+')';
  const ic=qmode==='mint'?(A==='HYPE'?['H','#0f3d36','#97fce4']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
- $('qInLg').innerHTML=qmode==='mint'?ic[0]:LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
+ $('qInLg').innerHTML=qmode==='mint'?(A==='HYPE'?LOGO('HYPE','H'):LOGO('USDC','$')):LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
  $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,A==='USDC'?2:4)+' '+A;
  $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype):'—';
  $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE'+(ubal!=null?' · '+fmt(ubal,2)+' USDC':'')+(tbal!=null?' · '+fmt(tbal,4)+' '+m.s:'');

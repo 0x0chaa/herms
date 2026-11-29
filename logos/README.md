@@ -25,6 +25,8 @@ to the coloured initials, so you can add logos one at a time.
 | `TSLA.png` | eTSLA |
 | `AAPL.png` | eAAPL |
 | `META.png` | eMETA |
+| `HYPE.png` | HYPE (pay / receive in the mint form) |
+| `USDC.png` | USDC (pay / receive in the mint form) |
 
 Company logos are their owners' trademarks. Use files from each company's official press or brand
 page and follow its usage rules.
