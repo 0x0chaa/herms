@@ -35,6 +35,8 @@ VAULT_ABI = [
     _fn("marketIds", [("i", "uint256")], [{"name": "", "type": "bytes32"}], "view"),
     _fn("tokenOf", [("market", "bytes32")], [{"name": "", "type": "address"}], "view"),
     _fn("usdc", [], [{"name": "", "type": "address"}], "view"),
+    _fn("markets", [("id", "bytes32")], [{"name": "token", "type": "address"}, {"name": "open", "type": "bool"},
+                                         {"name": "position", "type": "uint256"}], "view"),
     _fn("fulfillMint", [("id", "uint256"), ("tokensOut", "uint256")]),
     _fn("fulfillRedeem", [("id", "uint256"), ("amountOut", "uint256")], mutability="payable"),
     _fn("cancel", [("id", "uint256")]),

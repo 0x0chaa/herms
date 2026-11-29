@@ -149,8 +149,8 @@ class Watcher:
         self._save()
 
     def _warn_once(self, key: str, text: str, every: float = 6 * 3600) -> None:
-        last = self.state["warn"].get(key, 0)
-        if self.clock() - last >= every:
+        last = self.state["warn"].get(key)
+        if last is None or self.clock() - last >= every:
             self.state["warn"][key] = self.clock()
             self._save()
             self._say(text)
