@@ -3,6 +3,7 @@ pragma solidity ^0.8.24;
 
 import {Script, console2} from "forge-std/Script.sol";
 import {HermsVault} from "../src/HermsVault.sol";
+import {HermsToken} from "../src/HermsToken.sol";
 import {HermsUnlocker} from "../src/HermsUnlocker.sol";
 
 /// Deploys HermsUnlocker with the website's ladder and hands the vault over to it.
@@ -30,11 +31,11 @@ contract Handover is Script {
         address admin = msg.sender;
         // markets wait for their milestone
         for (uint256 i; i < 15; i++) {
-            (address token, bool open,) = vault.markets(ids[i]);
-            if (token != address(0) && open) vault.setMarketOpen(ids[i], false);
+            (HermsToken token, bool open,) = vault.markets(ids[i]);
+            if (address(token) != address(0) && open) vault.setMarketOpen(ids[i], false);
         }
-        (address oldTok, bool oldOpen,) = HermsVault(payable(oldVault)).markets(ids[0]);
-        if (oldTok != address(0) && oldOpen) HermsVault(payable(oldVault)).setMarketOpen(ids[0], false);
+        (HermsToken oldTok, bool oldOpen,) = HermsVault(payable(oldVault)).markets(ids[0]);
+        if (address(oldTok) != address(0) && oldOpen) HermsVault(payable(oldVault)).setMarketOpen(ids[0], false);
 
         HermsUnlocker un = new HermsUnlocker(address(vault), keeper, admin, ids, targets, names);
         vault.transferOwnership(address(un));

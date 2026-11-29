@@ -48,7 +48,7 @@ contract HermsUnlockerTest is Test {
     function test_unlockCreatesMissingMarket() public {
         vm.prank(keeper);
         un.unlock(AMZN, 151_000);
-        (address token, bool open,) = vault.markets(AMZN);
+        (HermsToken token, bool open,) = vault.markets(AMZN);
         assertTrue(open);
         assertEq(HermsToken(token).symbol(), "eAMZN");
         assertEq(HermsToken(token).name(), "Herms Amazon");
