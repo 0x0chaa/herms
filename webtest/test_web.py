@@ -94,21 +94,26 @@ def page(chain):
         pg = b.new_page(viewport={"width": 390, "height": 844})
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
+        pg.on("console", lambda m: print("console:", m.type, m.text))
         pg.route("https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js",
                  lambda r: r.fulfill(status=200, content_type="application/javascript", body=ETHERS.read_text()))
         pg.route("https://api.hyperliquid.xyz/**", fake_hl)
         pg.route("https://fonts.googleapis.com/**", lambda r: r.abort())
-        pg.route("http://herms.test/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+        pg.route("http://localhost:8123/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
         def serve(name):
             data = (ROOT / name).read_bytes()
             return lambda route: route.fulfill(status=200, body=data)
         for asset in ("hero.jpg", "logo-dark.png", "logo-light.png"):
-            pg.route(f"http://herms.test/{asset}", serve(asset))
+            pg.route(f"http://localhost:8123/{asset}", serve(asset))
         pg.add_init_script(SHIM)
-        pg.goto("http://herms.test/")
-        pg.wait_for_function("document.getElementById('qPx').textContent.includes('200')")
-        pg.click("#navW")
-        pg.wait_for_function("document.getElementById('qBal').textContent.includes('USDC')")
+        pg.goto("http://localhost:8123/")
+        try:
+            pg.wait_for_function("document.getElementById('qPx').textContent.includes('200')")
+            pg.click("#navW")
+            pg.wait_for_function("document.getElementById('qBal').textContent.includes('USDC')")
+        except Exception:
+            print("qPx:", pg.inner_text("#qPx"), "| qBal:", pg.inner_text("#qBal"), "| qGo:", pg.inner_text("#qGo"), "| qMsg:", pg.inner_text("#qMsg"), "| errors:", errors)
+            raise
         yield pg
         assert not errors, errors
         b.close()
