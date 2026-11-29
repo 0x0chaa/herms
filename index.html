@@ -202,11 +202,11 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="pill">
     <b><img src="logo-dark.png" alt="" width="28" height="40" style="flex:none">Herms</b>
     <a class="xb" href="https://x.com" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
-    <a class="rb" href="#mint">Open app</a>
+    <button class="rb" id="navW" type="button">Connect wallet</button>
   </div>
   <div class="hcopy">
     <h1>US stocks, live on Elysium</h1>
-    <p>Mint eNVDA, eGOOGL, eSP500, eXYZ100, eMU and eSNDK with HYPE today, with more opening soon. Every token is backed 1:1 by a live position on Hyperliquid.</p>
+    <p>Mint eNVDA, eGOOGL, eSP500, eXYZ100, eMU and eSNDK with HYPE. Every token is backed 1:1 by a live position on Hyperliquid. Prices below are live from Hyperliquid.</p>
     <div class="cta"><a class="b1" href="#list">See markets</a><a class="rb" href="#mint">Mint stocks</a></div>
   </div>
   <div class="tape" aria-label="Latest prices"><div id="tape"></div></div>
@@ -223,10 +223,10 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <div class="togo" id="togo"></div>
     <div class="ms" id="ms"></div>
     <div class="ucta">
-      <a class="rb" href="#unlocks" id="buy">Buy $HERMS on Montra</a>
+      <a class="rb" href="#unlocks" id="buy">$HERMS launching soon</a>
       <button class="rbw" id="ladder" aria-expanded="false">See the full ladder</button>
     </div>
-    <p class="fine">$HERMS is the project token, not a stock token: nothing backs it. Milestones count hourly closes only. Market cap and token here are demo values.</p>
+    <p class="fine">$HERMS is the project token, not a stock token: nothing backs it. Milestones count hourly closes only. $HERMS has not launched yet; once it does, market cap is read live from chain.</p>
   </div>
 </section>
 
@@ -254,7 +254,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 
 <section class="lt" id="list" style="padding-top:20px">
   <div class="lst" id="lst"></div>
-  <p class="note" style="text-align:center;color:#4f5d84">Sample prices, updated every few seconds in this demo.</p>
+  <p class="note live-note" style="text-align:center;color:#4f5d84"></p>
 </section>
 
 <section class="lt" style="background:linear-gradient(180deg,#eef9fb,#f3f2ff)">
@@ -262,12 +262,12 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <h2 style="margin-bottom:24px">Billions already trade on these markets</h2>
     <p style="font-size:clamp(18px,2.4vw,21px);color:#2d3566">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Elysium as tokens you hold in your own wallet.</p>
     <div class="stt">
-      <div><b>$2.1B</b><span>open on these markets</span></div>
-      <div><b>$248M</b><span>traded in 24 hours</span></div>
-      <div><b>34</b><span>stocks and indexes</span></div>
+      <div><b id="s1">…</b><span>open on these markets</span></div>
+      <div><b id="s2">…</b><span>traded in 24 hours</span></div>
+      <div><b id="s3">…</b><span>stocks and indexes</span></div>
       <div><b>24/7</b><span>minting hours</span></div>
     </div>
-    <p class="note" style="color:#4f5d84;margin-top:26px">Figures here are sample values for the demo.</p>
+    <p class="note live-note" style="color:#4f5d84;margin-top:26px"></p>
   </div>
 </section>
 
@@ -295,7 +295,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 <section class="band res" id="reserves">
   <div class="wrap">
     <h2>Reserves: every token has a position behind it</h2>
-    <p>Token supply on Elysium compared with position size on Hyperliquid. Anyone can verify it by reading the <code>reserves()</code> function on the vault.</p>
+    <p>Token supply on Elysium compared with position size on Hyperliquid. Once the vaults are live, anyone can verify it by reading the <code>reserves()</code> function on the vault.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Token</th><th class="r">Supply</th><th class="r">HL position</th><th class="r">Ratio</th><th>Status</th></tr></thead><tbody id="resT"></tbody></table></div>
   </div>
 </section>
@@ -321,8 +321,9 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
     <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
     <div class="ro"><small>HYPE price</small><b class="num" id="qHp"></b></div>
+    <div class="ro"><small>Your wallet on Elysium</small><b class="num" id="qBal">Not connected</b></div>
     <p>0.10% fee. Your order fills on Hyperliquid in about a second; if the price moves past your limit, your HYPE comes back.</p>
-    <button class="rb" id="qGo">Mint now</button>
+    <button class="rb" id="qGo" type="button">Connect wallet</button>
     <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#3d4670"></div>
   </div>
   <div class="rk">
@@ -341,49 +342,66 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div><h4>Markets</h4><a href="#mint">eNVDA</a><a href="#mint">eXYZ100</a><a href="#mint">eSP500</a><a href="#mint">eGOOGL</a><a href="#list">All markets</a><a href="#unlocks">Next unlocks</a></div>
   <div><h4>Backing</h4><a href="#reserves">Reserves</a><a href="#how">How minting works</a><a href="#api">Developer API</a></div>
   <div><h4>Built on</h4><a href="#top">Elysium</a><a href="https://hyperliquid.xyz">Hyperliquid</a><a href="https://trade.xyz">trade.xyz</a></div>
-  <small>© 2026 Herms · demo project. Prices, figures and tokens on this page are sample values.</small>
+  <small>© 2026 Herms. Market data from Hyperliquid (trade.xyz markets). Mint vault not yet deployed.</small>
 </footer>
 
 
 <script>
 {
+/* ---------- markets (live from Hyperliquid's xyz dex, run by trade.xyz) ---------- */
 const M=[
- {s:'eNVDA',n:'NVIDIA',p:182.40,c:1.82,col:'#2f9e44',sup:1204.55},
- {s:'eGOOGL',n:'Alphabet',p:241.15,c:-0.64,col:'#1a73e8',sup:860.10},
- {s:'eSP500',n:'S&P 500 index',p:6712.30,c:0.41,col:'#0b1230',sup:142.88},
- {s:'eXYZ100',n:'Tech 100 index',p:24480.90,c:0.77,col:'#7048e8',sup:38.20},
- {s:'eMU',n:'Micron',p:118.62,c:-1.21,col:'#e8590c',sup:2310.00},
- {s:'eSNDK',n:'Sandisk',p:64.05,c:2.36,col:'#c2255c',sup:3980.40}
+ {s:'eNVDA',h:'NVDA',n:'NVIDIA',col:'#2f9e44'},
+ {s:'eGOOGL',h:'GOOGL',n:'Alphabet',col:'#1a73e8'},
+ {s:'eSP500',h:'SP500',n:'S&P 500 index',col:'#0b1230'},
+ {s:'eXYZ100',h:'XYZ100',n:'Tech 100 index',col:'#7048e8'},
+ {s:'eMU',h:'MU',n:'Micron',col:'#e8590c'},
+ {s:'eSNDK',h:'SNDK',n:'Sandisk',col:'#c2255c'}
 ];
+const TS={s:'eTSLA',h:'TSLA',n:'Tesla',col:'#e03131'};
+const ALL=[...M,TS];
 const $=id=>document.getElementById(id);
-const fmt=(v,d=2)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-let hype=38.40,mode='mint',sel=0,bal={HYPE:200};M.forEach(m=>bal[m.s]=0);
-try{const b=JSON.parse(localStorage.getItem('herms-bal-hype')||'null');if(b)bal=Object.assign(bal,b)}catch(e){}
-const save=()=>{try{localStorage.setItem('herms-bal-hype',JSON.stringify(bal))}catch(e){}};
+const fmt=(v,d=2)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const px=m=>m.p==null?'—':'$'+fmt(m.p);
+const chg=m=>m.c==null?'':`<span class="${m.c>=0?'up':'dn'}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</span>`;
+const big=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+fmt(v);
+let hype=null,live=false,stamp=null;
 
-const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}">${m.s.slice(1,3)}</b>${m.s} <em class="num">${m.p.toFixed(2)}</em><i class="${m.c>=0?'u':'d'}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</i></span>`).join('');$('tape').innerHTML=h+h};
-/* guilloché background: layered sine waves like banknote security print */
-{let p='';const W=1200,H=900;for(let k=0;k<46;k++){let d='';const y0=k*22-60,a=18+9*Math.sin(k*.5),f=.006+k*.00008,ph=k*.35;for(let x=0;x<=W;x+=12){const y=y0+a*Math.sin(x*f+ph)+x*.18;d+=(x?'L':'M')+x+' '+y.toFixed(1)}p+=`<path d="${d}"/>`}
- const g=$('guil');g.setAttribute('viewBox','0 0 1200 900');g.innerHTML=`<g fill="none" stroke="#dbe9ff" stroke-width=".8">${p}</g>`}
-/* engraved bell: hatch lines clipped to the bell, heavier hatching in the shadow side */
-{const body='M200 52C148 52 118 92 116 150L110 266C106 326 78 356 44 388L356 388C322 356 294 326 290 266L284 150C282 92 252 52 200 52Z';
- let h='',s='',c='';for(let y=40;y<470;y+=4.2)h+=`<path d="M0 ${y.toFixed(1)}Q200 ${(y+10).toFixed(1)} 400 ${y.toFixed(1)}"/>`;
- for(let x=-400;x<400;x+=5.5)s+=`<path d="M${x} 470L${x+400} 0"/>`;
- for(let r=6;r<120;r+=7)c+=`<ellipse cx="200" cy="396" rx="${160-r*0}" ry="${24}" transform="translate(0 ${r*.0})" />`;
- $('bell').innerHTML=`<defs><clipPath id="cb"><path d="${body}"/><ellipse cx="200" cy="392" rx="164" ry="24"/></clipPath><clipPath id="cs"><path d="M262 60C300 120 300 220 300 280S330 360 360 392L200 420L240 60Z"/><path d="M40 392C70 360 100 330 108 270L118 150C120 110 134 80 160 64L120 100L80 380Z"/></clipPath><clipPath id="ck"><circle cx="200" cy="432" r="26"/></clipPath><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".55"/><stop offset=".45" stop-color="#9fd0ff" stop-opacity=".05"/><stop offset="1" stop-color="#0b1f5c" stop-opacity=".45"/></linearGradient></defs>
- <path d="M178 54C176 18 224 18 222 54" fill="none" stroke="#0f2a6e" stroke-width="10"/><path d="M178 54C176 18 224 18 222 54" fill="none" stroke="#7fb6ef" stroke-width="2"/>
- <g clip-path="url(#ck)"><rect x="160" y="400" width="80" height="70" fill="#1d4a9a"/><g stroke="#5f9be0" stroke-width="1.3">${h}</g></g><circle cx="200" cy="432" r="26" fill="none" stroke="#0b1f5c" stroke-width="3"/>
- <g clip-path="url(#cb)"><rect width="400" height="470" fill="#2f6cc0"/><g fill="none" stroke="#0e2b70" stroke-width="1.4">${h}</g><rect width="400" height="470" fill="url(#gl)"/></g>
- <g clip-path="url(#cs)"><g clip-path="url(#cb)"><g stroke="#0b1f5c" stroke-width="1.6">${s}</g></g></g>
- <path d="${body}" fill="none" stroke="#0b1f5c" stroke-width="3"/><ellipse cx="200" cy="390" rx="160" ry="22" fill="none" stroke="#0b1f5c" stroke-width="3"/><ellipse cx="200" cy="384" rx="150" ry="16" fill="none" stroke="#9fd0ff" stroke-width="1.2" opacity=".7"/>
- <path d="M150 120C146 180 142 260 132 320" fill="none" stroke="#cfe6ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`}
-const res=()=>{$('resT').innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class="r num">${fmt(m.sup)}</td><td class="r num">${fmt(m.sup)}</td><td class="r num">1.0000</td><td class="ok">Backed</td></tr>`).join('')};
+const HL='https://api.hyperliquid.xyz/info';
+const post=b=>fetch(HL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 
-$('cp').onclick=()=>{navigator.clipboard.writeText($('code').textContent).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy it from the box'});setTimeout(()=>$('cp').textContent='Copy example',1800)};
+const pull=async()=>{
+ try{
+  const [meta,ctx]=await post({type:'metaAndAssetCtxs',dex:'xyz'});
+  const map={};let oi=0,vol=0,n=0;
+  meta.universe.forEach((u,i)=>{const c=ctx[i];if(!c)return;map[u.name.replace(/^xyz:/,'')]=c;
+   if(u.isDelisted)return;n++;const mp=+c.markPx;if(mp)oi+=(+c.openInterest||0)*mp;vol+=+c.dayNtlVlm||0});
+  ALL.forEach(m=>{const c=map[m.h];if(c&&+c.markPx){m.p=+c.markPx;m.c=+c.prevDayPx?(m.p/(+c.prevDayPx)-1)*100:null}});
+  $('s1').textContent=big(oi);$('s2').textContent=big(vol);$('s3').textContent=String(n);
+  try{const mids=await post({type:'allMids'});if(mids&&+mids.HYPE)hype=+mids.HYPE}catch(e){}
+  live=true;stamp=new Date();
+ }catch(e){live=false}
+ render();
+};
+const hist=async m=>{
+ try{const now=Date.now();const c=await post({type:'candleSnapshot',req:{coin:'xyz:'+m.h,interval:'15m',startTime:now-864e5,endTime:now}});
+  if(Array.isArray(c)&&c.length>2){m.hist=c.map(k=>+k.c);feat()}}catch(e){}
+};
 
-setInterval(()=>{M.forEach(m=>{const d=(Math.random()-0.5)*0.0016;m.p*=1+d;m.c+=d*100});tape()},4000);
-tape();res();
-/* unlock ladder (demo values) */
+/* ---------- ticker + list ---------- */
+const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}">${m.h.slice(0,2)}</b>${m.s} <em class="num">${m.p==null?'—':fmt(m.p)}</em><i class="${(m.c??0)>=0?'u':'d'}">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'%'}</i></span>`).join('');$('tape').innerHTML=h+h};
+const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${m.h.slice(0,2)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">${px(m)} ${chg(m)}</span></div>`}).join('')};
+
+/* ---------- feature cards with 24h sparkline ---------- */
+const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Elysium.'},{m:M[3],t:'the tech-100 index in one token, priced every second.'},{m:TS,t:'mint it at 3 a.m. if you like.'},{m:M[2],t:'the whole index, one token.'}];
+const spark=m=>{const a=m.hist;if(!a)return '<svg viewBox="0 0 410 90"></svg>';const mn=Math.min(...a),mx=Math.max(...a)||1,r=(mx-mn)||1;
+ const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#c2414b';
+ return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#c9cdea" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
+const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${m.h.slice(0,2)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span>${m.s}</span><span>1 ${m.h} long</span></div></div>`).join('')};
+
+/* ---------- reserves: vaults not deployed yet ---------- */
+const res=()=>{$('resT').innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class="r num">0</td><td class="r num">0</td><td class="r num">—</td><td style="color:var(--mut)">Vault not deployed</td></tr>`).join('')};
+
+/* ---------- $HERMS ladder (token not launched: mcap unknown) ---------- */
 const L=[
  {s:'eNVDA',n:'NVIDIA',t:10e3,col:'#2f9e44'},{s:'eXYZ100',n:'Tech 100 index',t:20e3,col:'#7048e8'},
  {s:'eSP500',n:'S&P 500 index',t:40e3,col:'#0b1230'},{s:'eSNDK',n:'Sandisk',t:70e3,col:'#c2255c'},
@@ -392,46 +410,78 @@ const L=[
  {s:'eAMD',n:'AMD',t:400e3,col:'#c92a2a'},{s:'eCOIN',n:'Coinbase',t:600e3,col:'#3b5bdb'},
  {s:'eHOOD',n:'Robinhood',t:800e3,col:'#2b8a3e'},{s:'ePLTR',n:'Palantir',t:1e6,col:'#343a40'},
  {s:'eTSLA',n:'Tesla',t:1.5e6,col:'#e03131'},{s:'eAAPL',n:'Apple',t:2.5e6,col:'#495057'},{s:'eMETA',n:'Meta',t:4e6,col:'#1c7ed6'}];
-let mcap=112400,open0=1077900/1e6,full=false;
+let mcap=0,full=false;
 const k=v=>v>=1e6?'$'+(+(v/1e6).toFixed(2))+'M':'$'+(+(v/1e3).toFixed(1))+'K';
 const lockI='<svg class="lock" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#aab0d8" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 const okI='<svg class="lock" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a6ef6a" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>';
 const ladder=()=>{
  const ni=L.findIndex(x=>mcap<x.t),nx=L[ni];
- $('mcap').textContent=k(mcap);$('mpct').textContent='+'+((mcap/6934-1)*100).toFixed(1)+'% today';
- if(nx){$('nx').innerHTML=`Next: <b>${nx.s}</b> at ${k(nx.t)}`;$('nbar').style.width=(mcap/nx.t*100).toFixed(1)+'%';$('togo').textContent=k(nx.t-mcap)+' to go'}
- else{$('nx').textContent='Every listed milestone is open';$('nbar').style.width='100%';$('togo').textContent=''}
- const ni2=L.findIndex(x=>mcap<x.t),st=Math.max(0,(ni2<0?L.length:ni2)-2);const show=full?L:L.slice(st,st+5);
- $('ms').innerHTML=show.map((x,i)=>{const done=mcap>=x.t,on=x===L[ni],pc=Math.min(100,mcap/x.t*100);
+ $('mcap').textContent=mcap?k(mcap):'Not launched';$('mpct').textContent=mcap?'':'Market cap appears here once $HERMS is live';
+ if(nx){$('nx').innerHTML=`Next: <b>${nx.s}</b> at ${k(nx.t)}`;$('nbar').style.width=(mcap/nx.t*100).toFixed(1)+'%';$('togo').textContent=mcap?k(nx.t-mcap)+' to go':''}
+ const st=Math.max(0,(ni<0?L.length:ni)-2),show=full?L:L.slice(st,st+5);
+ $('ms').innerHTML=show.map(x=>{const done=mcap>=x.t,on=x===nx,pc=Math.min(100,mcap/x.t*100);
   return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${x.s.slice(1,3)}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">at <b>${k(x.t)}</b></div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Herms':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
 };
 $('ladder').onclick=()=>{full=!full;$('ladder').setAttribute('aria-expanded',full);$('ladder').textContent=full?'Show fewer':'See the full ladder';ladder()};
-$('buy').onclick=e=>{e.preventDefault();$('buy').textContent='Demo only, no live token';setTimeout(()=>$('buy').textContent='Buy $HERMS on Montra',2000)};
-setInterval(()=>{mcap=Math.max(20000,mcap*(1+(Math.random()-0.42)*0.02));ladder()},3000);
-ladder();
+$('buy').onclick=e=>e.preventDefault();
 
-/* feature cards, list, moon, quick mint */
-const ex={eNVDA:'1 NVDA long',eXYZ100:'1 XYZ100 long',eSP500:'1 SP500 long'};
-const F=[{i:0,t:'the most traded stock on Hyperliquid, now a token on Elysium.'},{i:3,t:'the tech-100 index in one token, priced every second.'},{i:6,t:'mint it at 3 a.m. if you like.',x:{s:'eTSLA',n:'Tesla',p:399.63,c:.11,col:'#e03131'}},{i:2,t:'the whole index, one token.'}];
-const spark=()=>{let v=50,a=[];for(let i=0;i<70;i++){v+=(Math.random()-.5)*7;a.push(v)}a.push(a[a.length-1]+6);const mn=Math.min(...a),mx=Math.max(...a);const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/(mx-mn))*74).toFixed(1)}`);const l=pts[pts.length-1].split(',');return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${pts[0].split(',')[1]}" y2="${pts[0].split(',')[1]}" stroke="#c9cdea" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="#3c9a6a" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#3c9a6a"/></svg>`};
-const feat=()=>{$('feat').innerHTML=F.map(f=>{const m=f.x||M[f.i];return `<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${f.t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${m.s.slice(1,3)}</span><span>${m.n}</span><span class="${m.c>=0?'up':'dn'}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</span></div><div class="p num">$${fmt(m.p)}</div>${spark()}</div><div class="prs"><span>${m.s}</span><span>1 ${m.s.slice(1)} long</span></div></div>`}).join('')};
-const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${m.s.slice(1,3)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">$${fmt(m.p)} <span class="${m.c>=0?'up':'dn'}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</span></span></div>`}).join('')};
+/* ---------- wallet on Elysium mainnet ---------- */
+const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
+const eth=window.ethereum;let acct=null,chainOk=false,wbal=null;
+const short=a=>a.slice(0,6)+'…'+a.slice(-4);
+const refreshW=async()=>{
+ if(!eth||!acct){wbal=null;return render()}
+ try{chainOk=(await eth.request({method:'eth_chainId'}))===CHAIN.chainId;
+  if(chainOk){const b=await eth.request({method:'eth_getBalance',params:[acct,'latest']});wbal=Number(BigInt(b))/1e18}else wbal=null}catch(e){}
+ render();
+};
+const switchChain=async()=>{
+ try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN.chainId}]})}
+ catch(e){if(e&&e.code===4902)await eth.request({method:'wallet_addEthereumChain',params:[CHAIN]});else throw e}
+};
+const connect=async()=>{
+ if(!eth){$('qMsg').textContent='No wallet found. Open this page in MetaMask, Rabby or another wallet browser.';$('mint').scrollIntoView({behavior:'smooth'});return}
+ try{const a=await eth.request({method:'eth_requestAccounts'});acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')?a[0]:null;
+  if(acct&&(await eth.request({method:'eth_chainId'}))!==CHAIN.chainId)await switchChain();}catch(e){$('qMsg').textContent='Wallet request was cancelled.'}
+ refreshW();
+};
+if(eth){eth.on?.('accountsChanged',a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')?a[0]:null;refreshW()});eth.on?.('chainChanged',()=>refreshW());
+ eth.request({method:'eth_accounts'}).then(a=>{if(a&&a[0]){acct=a[0];refreshW()}}).catch(()=>{})}
+$('navW').onclick=()=>acct?$('mint').scrollIntoView({behavior:'smooth'}):connect();
+
+/* ---------- mint form ---------- */
+$('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');
+const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);
+ $('qLg').style.background=m.col;$('qLg').textContent=m.h.slice(0,2);
+ $('qOut').textContent=(m.p&&hype)?fmt(a*hype*.999/m.p,4)+' '+m.s:'—';
+ $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype)+' · ≈ $'+fmt(a*hype)+' total':'—';
+ $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE';
+ const g=$('qGo');g.disabled=false;
+ if(!acct)g.textContent='Connect wallet';else if(!chainOk)g.textContent='Switch to Elysium';else{g.textContent='Mint opens soon';g.disabled=true}
+ $('navW').textContent=acct?short(acct):'Connect wallet';
+};
+$('qSym').onchange=qc;$('qAmt').oninput=qc;
+$('qGo').onclick=async()=>{if(!acct)return connect();if(!chainOk){try{await switchChain()}catch(e){}return refreshW()}};
+
+/* ---------- moon ---------- */
 {let h='';for(let y=0;y<340;y+=3.2)h+=`<line x1="0" y1="${y}" x2="600" y2="${y}"/>`;let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
  $('moon').innerHTML=`<defs><clipPath id="mc"><path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z"/></clipPath><clipPath id="hc"><path d="M0 340L0 250Q150 180 300 200T600 230L600 340Z"/></clipPath></defs>
  <g clip-path="url(#hc)"><g fill="none" stroke="#c38cff" stroke-opacity=".5" stroke-width="1">${r}</g><g stroke="#7fe0c8" stroke-opacity=".35" stroke-width="1">${h}</g></g>
  <g clip-path="url(#mc)"><rect width="600" height="340" fill="#e9dcfb"/><g stroke="#6a4fc0" stroke-width="1.2">${h}</g></g>
  <path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z" fill="none" stroke="#e9dcfb" stroke-width="2"/>
  ${[[90,60],[180,110],[260,40],[380,90],[560,60],[120,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#cdf7e6"/>`).join('')}`}
-$('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');
-const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);$('qLg').style.background=m.col;$('qLg').textContent=m.s.slice(1,3);$('qOut').textContent=fmt(a*hype*.999/m.p,4)+' '+m.s;$('qPx').textContent='$'+fmt(m.p);$('qHp').textContent='$'+fmt(hype)+' · ≈ $'+fmt(a*hype)+' total'};
-$('qSym').onchange=qc;$('qAmt').oninput=qc;
-$('qGo').onclick=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);
- if(!(a>0)){$('qMsg').textContent='Enter a HYPE amount.';return}
- if(a>bal.HYPE){$('qMsg').textContent='Insufficient demo balance ('+fmt(bal.HYPE,4)+' HYPE).';return}
- const out=a*hype*.999/m.p;$('qGo').disabled=true;$('qMsg').style.color='#3d4670';$('qMsg').textContent='Sending order to Hyperliquid…';
- setTimeout(()=>{bal.HYPE-=a;bal[m.s]+=out;m.sup+=out;save();res();$('qGo').disabled=false;$('qMsg').style.color='#2f9e6f';$('qMsg').textContent='Filled: +'+fmt(out,4)+' '+m.s+' · demo balance '+fmt(bal.HYPE,4)+' HYPE'},1000)};
-feat();lst();qc();setInterval(()=>{lst();qc()},4000);
 
+
+const render=()=>{
+ tape();lst();feat();qc();
+ const note=live?'Live from Hyperliquid · updated '+stamp.toLocaleTimeString():'Live prices could not load right now. Retrying…';
+ document.querySelectorAll('.live-note').forEach(n=>n.textContent=note);
+ if(acct&&chainOk&&!$('qMsg').textContent)$('qMsg').textContent='Wallet ready. The mint vault is not deployed yet, so nothing can be sent.';
+};
+$('cp').onclick=()=>{navigator.clipboard.writeText($('code').textContent).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy it from the box'});setTimeout(()=>$('cp').textContent='Copy example',1800)};
+
+res();ladder();render();pull();F.forEach(f=>hist(f.m));
+setInterval(pull,10000);setInterval(refreshW,30000);
 }
 </script>
 </body>
