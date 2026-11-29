@@ -25,8 +25,8 @@ main{max-width:1200px;margin:0 auto;padding:16px max(3vw,10px) 60px}
 h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:10px 0 6px;letter-spacing:-.02em}
 .sub{color:var(--mut);margin:0 0 20px}
 .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
-.seg button{border:0;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;font:600 15px 'Plus Jakarta Sans';cursor:pointer;color:var(--mut)}
+.seg{display:flex;overflow-x:auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{flex:none;border:0;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;font:600 15px 'Plus Jakarta Sans';cursor:pointer;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 input.search{min-height:44px;border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;font:16px 'Plus Jakarta Sans';flex:1 1 220px;max-width:320px;background:#fff}
 .tw{background:var(--card);border-radius:22px;box-shadow:0 10px 40px #5a0f1c0f;overflow-x:auto}
@@ -88,7 +88,26 @@ const T=[
  {h:'HOOD',n:'Robinhood',k:'stock',t:800e3,col:'#2b8a3e'},{h:'PLTR',n:'Palantir',k:'stock',t:1e6,col:'#343a40'},
  {h:'TSLA',n:'Tesla',k:'stock',t:1.5e6,col:'#e03131'},{h:'AAPL',n:'Apple',k:'stock',t:2.5e6,col:'#495057'},
  {h:'META',n:'Meta',k:'stock',t:4e6,col:'#1c7ed6'}];
-const VABI=['function markets(bytes32) view returns (address token,bool open,uint256 position)','function reserves(bytes32) view returns (uint256 supply,uint256 position,address account)','function requestCount() view returns (uint256)','function getRequest(uint256) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function hlAccount() view returns (address)','function feeBps() view returns (uint256)'];
+
+// Every market on Hyperliquid's xyz dex is listed (loaded live). Names and groups for the known ones:
+const NAMES={NVDA:'NVIDIA',GOOGL:'Alphabet',MU:'Micron',SNDK:'Sandisk',AMZN:'Amazon',MSFT:'Microsoft',AMD:'AMD',COIN:'Coinbase',HOOD:'Robinhood',PLTR:'Palantir',TSLA:'Tesla',AAPL:'Apple',META:'Meta',
+ MSTR:'Strategy',NBIS:'Nebius',CRCL:'Circle',INTC:'Intel',ARM:'Arm',RKLB:'Rocket Lab',IREN:'IREN',MRVL:'Marvell',TSM:'TSMC',BABA:'Alibaba',CRWV:'CoreWeave',IBM:'IBM',MRNA:'Moderna',AVGO:'Broadcom',
+ COST:'Costco',DELL:'Dell',LITE:'Lumentum',ORCL:'Oracle',BE:'Bloom Energy',QCOM:'Qualcomm',AAOI:'Applied Optoelectronics',NFLX:'Netflix',WDC:'Western Digital',LLY:'Eli Lilly',TTWO:'Take-Two',
+ ASML:'ASML',GME:'GameStop',AMAT:'Applied Materials',BB:'BlackBerry',BMNR:'BitMine',CRWD:'CrowdStrike',ICE:'Intercontinental Exchange',HIMS:'Hims & Hers',LRCX:'Lam Research',NET:'Cloudflare',
+ RDDT:'Reddit',GLW:'Corning',NOW:'ServiceNow',ZM:'Zoom',PANW:'Palo Alto Networks',DKNG:'DraftKings',BX:'Blackstone',CVX:'Chevron',RIVN:'Rivian',EBAY:'eBay',NOK:'Nokia',UMC:'UMC',TWST:'Twist Bioscience',
+ GEV:'GE Vernova',SMSN:'Samsung',HYUNDAI:'Hyundai',SOFTBANK:'SoftBank',RELIANCE:'Reliance',KIOXIA:'Kioxia',
+ XYZ100:'Nasdaq-100',SP500:'S&P 500',JP225:'Nikkei 225',KR200:'KOSPI 200',NIFTY:'Nifty 50',
+ GOLD:'Gold',SILVER:'Silver',CL:'WTI crude oil',BRENTOIL:'Brent crude oil',COPPER:'Copper',NATGAS:'Natural gas',PLATINUM:'Platinum',PALLADIUM:'Palladium',HO:'Heating oil',
+ EUR:'Euro',JPY:'Japanese yen',GBP:'British pound',
+ SOXL:'Semiconductor 3x ETF',SOXS:'Semiconductor -3x ETF',EWY:'South Korea ETF',KORU:'South Korea 3x ETF',TLT:'20+ yr Treasury ETF',SMH:'Semiconductor ETF',TQQQ:'Nasdaq-100 3x ETF',
+ EWZ:'Brazil ETF',EWT:'Taiwan ETF',EWJ:'Japan ETF',XBI:'Biotech ETF',URNM:'Uranium miners ETF',XLE:'Energy ETF',MAGS:'Magnificent 7 ETF'};
+const GROUP={XYZ100:'index',SP500:'index',JP225:'index',KR200:'index',NIFTY:'index',
+ GOLD:'commodity',SILVER:'commodity',CL:'commodity',BRENTOIL:'commodity',COPPER:'commodity',NATGAS:'commodity',PLATINUM:'commodity',PALLADIUM:'commodity',HO:'commodity',
+ EUR:'fx',JPY:'fx',GBP:'fx',SOXL:'etf',SOXS:'etf',EWY:'etf',KORU:'etf',TLT:'etf',SMH:'etf',TQQQ:'etf',EWZ:'etf',EWT:'etf',EWJ:'etf',XBI:'etf',URNM:'etf',XLE:'etf',MAGS:'etf'};
+const PAL=['#2f9e44','#7048e8','#1b2350','#c2255c','#1a73e8','#e8590c','#f08c00','#1971c2','#c92a2a','#3b5bdb','#2b8a3e','#343a40','#e03131','#495057','#1c7ed6','#5a0f1c','#0b7285','#862e9c'];
+const colFor=h=>{let x=0;for(const c of h)x=(x*31+c.charCodeAt(0))>>>0;return PAL[x%PAL.length]};
+const ensure=h=>{let m=T.find(x=>x.h===h);if(!m){m={h,n:NAMES[h]||h,k:GROUP[h]||'stock',t:null,col:colFor(h),p:null,c:null,f:null,oi:null,vol:null,open:false,token:null,supply:0,pos:0};T.push(m)}return m};
+const VABI=['function markets(bytes32) view returns (address token,bool open,uint256 position)','function marketCount() view returns (uint256)','function marketIds(uint256) view returns (bytes32)','function reserves(bytes32) view returns (uint256 supply,uint256 position,address account)','function requestCount() view returns (uint256)','function getRequest(uint256) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function hlAccount() view returns (address)','function feeBps() view returns (uint256)'];
 const ERC=['function balanceOf(address) view returns (uint256)'];
 const $=id=>document.getElementById(id),E=window.ethers,eth=window.ethereum;
 const fmt=(v,d=2)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -108,30 +127,32 @@ const HL='https://api.hyperliquid.xyz/info';
 const post=b=>fetch(HL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const pull=async()=>{
  try{const [meta,cx]=await post({type:'metaAndAssetCtxs',dex:'xyz'});const map={};
-  meta.universe.forEach((u,i)=>map[u.name.replace(/^xyz:/,'')]=cx[i]);
+  meta.universe.forEach((u,i)=>{const h=u.name.replace(/^xyz:/,'');if(u.isDelisted)return;map[h]=cx[i];ensure(h)});
   T.forEach(m=>{const c=map[m.h];if(!c||!+c.markPx)return;m.p=+c.markPx;m.c=+c.prevDayPx?(m.p/+c.prevDayPx-1)*100:null;
    m.f=c.funding!=null?(+c.funding)*24*365*100:null;m.oi=(+c.openInterest||0)*m.p;m.vol=+c.dayNtlVlm||0});
   try{const mids=await post({type:'allMids'});if(+mids.HYPE)hype=+mids.HYPE}catch(e){}
   live=true;stamp=new Date()}catch(e){live=false}
 };
 const chain=async()=>{if(!vault)return;
- await Promise.all(T.map(async m=>{try{const r=await vault.markets(id32(m.h));m.open=r.open;m.token=r.token===E.ZeroAddress?null:r.token;
+ let ids=[];try{const n=Number(await vault.marketCount());ids=await Promise.all([...Array(n).keys()].map(i=>vault.marketIds(i)))}catch(e){}
+ const onVault=new Set(ids.map(x=>{try{return E.decodeBytes32String(x)}catch(e){return ''}}).filter(Boolean));onVault.forEach(ensure);
+ await Promise.all(T.filter(m=>onVault.has(m.h)).map(async m=>{try{const r=await vault.markets(id32(m.h));m.open=r.open;m.token=r.token===E.ZeroAddress?null:r.token;
   if(m.token){const s=await vault.reserves(id32(m.h));m.supply=+E.formatEther(s.supply);m.pos=+E.formatEther(s.position)}}catch(e){}}))};
 
 /* ---------- views ---------- */
-const status=m=>m.open?'<span class="badge b-live">● Live</span>':`<span class="badge b-soon">Unlocks at ${kk(m.t)}</span>`;
+const status=m=>m.open?'<span class="badge b-live">● Live</span>':m.t?`<span class="badge b-soon">Unlocks at ${kk(m.t)}</span>`:'<span class="badge b-soon">Opening soon</span>';
 let filt='all',q='';
 const V={
-markets(){return `<h1>Markets</h1><p class="sub">Live from Hyperliquid's trade.xyz markets. Wall Street closes; these don't. <span id="stamp"></span></p>
- <div class="bar"><div class="seg" role="group" aria-label="Filter"><button data-f="all" aria-pressed="${filt==='all'}">All</button><button data-f="stock" aria-pressed="${filt==='stock'}">Stocks</button><button data-f="index" aria-pressed="${filt==='index'}">Indexes</button></div>
+markets(){return `<h1>Markets</h1><p class="sub"><span id="cnt"></span>Live from Hyperliquid's trade.xyz markets. Wall Street closes; these don't. <span id="stamp"></span></p>
+ <div class="bar"><div class="seg" role="group" aria-label="Filter"><button data-f="all" aria-pressed="${filt==='all'}">All</button><button data-f="stock" aria-pressed="${filt==='stock'}">Stocks</button><button data-f="index" aria-pressed="${filt==='index'}">Indexes</button><button data-f="etf" aria-pressed="${filt==='etf'}">ETFs</button><button data-f="commodity" aria-pressed="${filt==='commodity'}">Commodities</button><button data-f="fx" aria-pressed="${filt==='fx'}">FX</button></div>
  <input class="search" id="q" placeholder="Search name or ticker" value="${esc(q)}" aria-label="Search"></div>
  <div class="tw"><table><thead><tr><th>Token</th><th>Price</th><th>24h</th><th>Holding cost / yr</th><th>Open on market</th><th>24h volume</th><th>Vault</th></tr></thead><tbody id="rows"></tbody></table></div>
  <p class="note">Holding cost is the Hyperliquid funding rate, annualised. Tap a row for details.</p>`},
-unlocks(){const ni=T.findIndex(x=>!x.open&&mcap<x.t),nx=T[ni];
+unlocks(){const L=T.filter(x=>x.t),ni=L.findIndex(x=>!x.open&&mcap<x.t),nx=L[ni];
  return `<h1>Unlocks</h1><p class="sub">Every $HERMS milestone opens a new stock. When $HERMS closes an hour above a milestone, that market opens on Herms.</p>
  <div class="card" style="margin-bottom:14px"><div class="k">$HERMS market cap</div><div class="v">${mcap?kk(mcap):'Not launched'}</div>
  ${nx?`<div class="k" style="margin-top:8px">Next: <b>e${nx.h}</b> at ${kk(nx.t)}</div><div class="barw"><i style="width:${Math.min(100,mcap/nx.t*100)}%"></i></div>`:''}</div>
- <div class="cards">${T.map(m=>`<div class="card"><div class="tk">${LOGO(m.h,m.col)}<div><h3>e${m.h}</h3><small class="k">${m.n}</small></div></div>
+ <div class="cards">${T.filter(m=>m.t).map(m=>`<div class="card"><div class="tk">${LOGO(m.h,m.col)}<div><h3>e${m.h}</h3><small class="k">${m.n}</small></div></div>
  <div class="k" style="margin-top:12px">${m.open?'Open on Herms':'Unlocks at '+kk(m.t)}</div><div class="barw"><i style="width:${m.open?100:Math.min(100,mcap/m.t*100)}%"></i></div></div>`).join('')}</div>`},
 activity(){return `<h1>Herms activity</h1><p class="sub">Latest mints and redemptions on the Herms vault, straight from Elysium.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
 portfolio(){return `<h1>Portfolio</h1><p class="sub">Your Herms tokens on Elysium, valued at live Hyperliquid prices.</p><div id="pf" class="card"><div class="empty">${acct?'Loading…':'Connect your wallet to see your tokens.'}</div></div>`},
@@ -151,14 +172,14 @@ const [supply, position, account] = await client.readContract({
   functionName: "reserves",
   args: [stringToHex("NVDA", { size: 32 })],
 });</pre>`},
-token(h){const m=T.find(x=>x.h===h);if(!m)return V.markets();
+token(h){const m=/^[A-Z0-9]{1,20}$/.test(h||'')?ensure(h):null;if(!m)return V.markets();
  return `<p><a href="#markets">← All markets</a></p><div class="tk">${LOGO(m.h,m.col)}<div><h1 style="margin:0">e${m.h}</h1><small class="k">${m.n} · ${m.k}</small></div></div>
  <div class="cards" style="margin-top:16px"><div class="card"><div class="k">Price</div><div class="v" id="tp">${m.p?'$'+fmt(m.p):'—'}</div><div class="${(m.c??0)>=0?'up':'dn'} num">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'% 24h'}</div></div>
  <div class="card"><div class="k">Holding cost / yr</div><div class="v">${m.f==null?'—':(m.f>=0?'+':'')+m.f.toFixed(1)+'%'}</div></div>
  <div class="card"><div class="k">Open on market</div><div class="v">${m.oi==null?'—':big(m.oi)}</div></div>
  <div class="card"><div class="k">Vault</div><div style="margin-top:6px">${status(m)}</div><div class="k" style="margin-top:8px">Tokens out ${fmt(m.supply,4)}</div></div></div>
  <div class="card" style="margin-top:14px"><div class="k">Last 24 hours</div><div class="chart" id="ch"></div></div>
- <p style="margin-top:16px">${m.open?`<a class="rb" style="text-decoration:none;display:inline-flex;align-items:center" href="/#mint">Mint e${m.h}</a>`:`<span class="badge b-soon">Minting opens when $HERMS reaches ${kk(m.t)}</span>`}</p>`}
+ <p style="margin-top:16px">${m.open?`<a class="rb" style="text-decoration:none;display:inline-flex;align-items:center" href="/#mint">Mint e${m.h}</a>`:(m.t?`<span class="badge b-soon">Minting opens when $HERMS reaches ${kk(m.t)}</span>`:'<span class="badge b-soon">Opening soon on Herms</span>')}</p>`}
 };
 
 const rows=()=>{const el=$('rows');if(!el)return;const s=q.trim().toLowerCase();
@@ -168,6 +189,7 @@ const rows=()=>{const el=$('rows');if(!el)return;const s=q.trim().toLowerCase();
   <td class="num">${m.p==null?'—':fmt(m.p)}</td><td class="num ${(m.c??0)>=0?'up':'dn'}">${m.c==null?'—':(m.c>=0?'+':'')+m.c.toFixed(2)+'%'}</td>
   <td class="num">${m.f==null?'—':(m.f>=0?'+':'')+m.f.toFixed(1)+'%'}</td><td class="num">${m.oi==null?'—':big(m.oi)}</td><td class="num">${m.vol==null?'—':big(m.vol)}</td>
   <td class="${m.open?'up':''}">${m.open?'Live':'Opening soon'}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No markets match.</td></tr>';
+ const cn=$('cnt');if(cn)cn.textContent=T.filter(m=>m.p).length?T.filter(m=>m.p).length+' markets. ':'';
  const st=$('stamp');if(st)st.textContent=live?'Updated '+stamp.toLocaleTimeString()+'.':'Live prices could not load right now.'};
 const backing=()=>{const el=$('bk');if(!el)return;const ls=T.filter(m=>m.token);
  el.innerHTML=ls.length?ls.map(m=>`<tr><td><div class="tk">${LOGO(m.h,m.col)}<b>e${m.h}</b></div></td><td class="num">${fmt(m.supply,4)}</td><td class="num">${fmt(m.pos,4)}</td>

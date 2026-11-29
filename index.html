@@ -396,6 +396,7 @@ const pull=async()=>{
   const map={};let oi=0,vol=0,n=0;
   meta.universe.forEach((u,i)=>{const c=ctx[i];if(!c)return;map[u.name.replace(/^xyz:/,'')]=c;
    if(u.isDelisted)return;n++;const mp=+c.markPx;if(mp)oi+=(+c.openInterest||0)*mp;vol+=+c.dayNtlVlm||0});
+  M.slice(6).forEach(m=>{if(!ALL.includes(m))ALL.push(m)});
   ALL.forEach(m=>{const c=map[m.h];if(c&&+c.markPx){m.p=+c.markPx;m.c=+c.prevDayPx?(m.p/(+c.prevDayPx)-1)*100:null}});
   $('s1').textContent=big(oi);$('s2').textContent=big(vol);$('s3').textContent=String(n);
   try{const mids=await post({type:'allMids'});if(mids&&+mids.HYPE)hype=+mids.HYPE}catch(e){}
@@ -585,6 +586,15 @@ if(/^0x[0-9a-fA-F]{40}$/.test(HERMS_CA)){
  $('hcopy').onclick=e=>{e.preventDefault();navigator.clipboard.writeText(HERMS_CA).then(()=>{$('hcopy').textContent='✓'},()=>{});setTimeout(()=>$('hcopy').textContent='⧉',1500)};
  if(HERMS_BUY){$('hcard').href=HERMS_BUY;$('hcard').target='_blank';$('hcard').rel='noopener';$('hbuy').textContent='Buy on Montra ›'}}
 liveCount();setInterval(liveCount,60000);
+/* markets added on the vault later (via /admin) join the mint form automatically */
+const syncVaultMarkets=async()=>{if(!E||!vaultOk)return;
+ try{const v=new E.Contract(VAULT_ADDR,['function marketCount() view returns (uint256)','function marketIds(uint256) view returns (bytes32)'],rpc());
+  const n=Number(await v.marketCount());let added=false;
+  for(let i=0;i<n;i++){const h=E.decodeBytes32String(await v.marketIds(i));
+   if(/^[A-Z0-9]{1,20}$/.test(h)&&!M.some(m=>m.h===h)){M.push({s:'e'+h,h,n:h,col:'#5a0f1c'});added=true}}
+  if(added){const cur=$('qSym').value;$('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');$('qSym').value=cur;pull()}}catch(e){}};
+syncVaultMarkets();setInterval(syncVaultMarkets,120000);
+
 setInterval(res,30000);
 res();ladder();render();pull();F.forEach(f=>hist(f.m));
 setInterval(pull,10000);setInterval(refreshW,30000);
