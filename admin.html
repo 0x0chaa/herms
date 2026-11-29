@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Herms admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Owner-only control panel. Every action is signed by the connected wallet; nothing secret lives here. */
+:root{--bg:#1c0306;--card:#2a070c;--line:#4a1520;--ink:#f6ece0;--mut:#c9a9a4;--ac:#f0c3c0;--ok:#7fe0b0;--bad:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:26px;margin:0;display:flex;align-items:center;gap:10px}h1 img{width:22px;filter:invert(1)}
+h2{font-size:18px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+button,select,input{font:600 16px 'Plus Jakarta Sans',sans-serif;min-height:44px;border-radius:12px}
+button{border:0;padding:0 16px;cursor:pointer;background:var(--ac);color:#2a070c}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.bad{background:#ff8a80;color:#2a070c}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+select,input{background:#14020a;color:var(--ink);border:1px solid var(--line);padding:0 12px;width:100%}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--mut)}
+.kv span:nth-child(even){font-family:'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 180px}
+.mk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.mk:first-child{border-top:0}
+.mk b{font-size:17px}.mk small{display:block;color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:12px;overflow-wrap:anywhere}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.on{background:#11402c;color:var(--ok)}.off{background:#4a1520;color:var(--mut)}
+#msg{position:sticky;bottom:12px;background:#14020a;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:20px;font-size:15px}
+#msg:empty{display:none}
+.warn{color:var(--bad)}
+label{display:block;color:var(--mut);font-size:14px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="logo-light.png" alt="">Herms admin</h1>
+    <button id="conn" type="button">Connect wallet</button>
+  </header>
+
+  <div class="card">
+    <label for="vsel">Vault</label>
+    <select id="vsel">
+      <option value="0x123fa5d1206D249bBa12bC398F5F1a16A53C4345">v2 · HYPE + USDC (live) · 0x123f…4345</option>
+      <option value="0x01A3bd5c8088DA3C5E545a0017960067Ce6A9bCe">v1 · old, HYPE only · 0x01A3…9bCe</option>
+    </select>
+  </div>
+
+  <div class="card"><h2>Status</h2><div class="kv" id="kv"><span>Loading…</span><span></span></div><p id="who" style="margin:12px 0 0;font-size:14px"></p></div>
+
+  <div class="card"><h2>Markets</h2><div id="mks"></div></div>
+
+  <div class="card">
+    <h2>Add market</h2>
+    <div class="row">
+      <div><label for="amId">Hyperliquid symbol</label><input id="amId" placeholder="AMZN" autocapitalize="characters"></div>
+      <div><label for="amName">Token name</label><input id="amName" placeholder="Herms Amazon"></div>
+    </div>
+    <p style="font-size:14px;color:var(--mut)">Token symbol will be e + symbol (eAMZN). The market starts closed. Make sure xyz:SYMBOL exists on trade.xyz first.</p>
+    <button id="amGo" type="button">Add market</button>
+  </div>
+
+  <div class="card">
+    <h2>Vault controls</h2>
+    <div class="row" style="margin-bottom:12px"><button id="pause" type="button" class="sec">Pause</button><button id="fees" type="button" class="sec">Withdraw fees to my wallet</button></div>
+    <div class="row" style="margin-bottom:12px">
+      <div><label for="setWhat">Change</label><select id="setWhat"><option value="setKeeper">Keeper</option><option value="setTreasury">Treasury</option><option value="setHlAccount">Hyperliquid account</option></select></div>
+      <div><label for="setAddr">New address</label><input id="setAddr" placeholder="0x…"></div>
+    </div>
+    <button id="setGo" type="button" class="sec">Save address</button>
+  </div>
+
+  <div class="card">
+    <h2>Ownership</h2>
+    <p style="font-size:14px;color:var(--mut);margin-top:0">Two steps: the current owner proposes a new owner, then the new owner connects here and accepts. Until it is accepted, nothing changes.</p>
+    <label for="newOwner">New owner</label><input id="newOwner" placeholder="0x…">
+    <div class="row" style="margin-top:12px"><button id="propose" type="button" class="bad">Propose new owner</button><button id="accept" type="button" class="sec">Accept ownership</button></div>
+  </div>
+  <div id="msg" role="status"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+{
+const E=window.ethers,eth=window.ethereum,$=id=>document.getElementById(id);
+const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
+const ABI=['function owner() view returns (address)','function pendingOwner() view returns (address)','function keeper() view returns (address)','function treasury() view returns (address)','function hlAccount() view returns (address)','function paused() view returns (bool)','function feeBps() view returns (uint256)','function marketCount() view returns (uint256)','function marketIds(uint256) view returns (bytes32)','function markets(bytes32) view returns (address token,bool open,uint256 position)','function requestCount() view returns (uint256)','function setMarketOpen(bytes32,bool)','function addMarket(bytes32,string,string) returns (address)','function setPaused(bool)','function withdrawFees(address)','function setKeeper(address)','function setTreasury(address)','function setHlAccount(address)','function transferOwnership(address)','function acceptOwnership()'];
+const OPT=['function feesHype() view returns (uint256)','function feesUsdc() view returns (uint256)','function feesAccrued() view returns (uint256)'];
+let acct=null,st={};
+const msg=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'warn':''};
+const short=a=>a.slice(0,6)+'…'+a.slice(-4);
+const rpc=()=>new E.JsonRpcProvider(CHAIN.rpcUrls[0],99901);
+const V=()=>$('vsel').value;
+const vr=()=>new E.Contract(V(),[...ABI,...OPT],rpc());
+const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test(a);
+const txt=(el,t)=>{const s=document.createElement('span');s.textContent=t;el.appendChild(s)};
+
+const load=async()=>{
+ try{const v=vr();
+  const [owner,pend,keeper,treasury,hl,paused,fee,n,reqs]=await Promise.all([v.owner(),v.pendingOwner(),v.keeper(),v.treasury(),v.hlAccount(),v.paused(),v.feeBps(),v.marketCount(),v.requestCount()]);
+  let fees='—';try{fees=E.formatEther(await v.feesHype())+' HYPE · '+E.formatUnits(await v.feesUsdc(),6)+' USDC'}catch(e){try{fees=E.formatEther(await v.feesAccrued())+' HYPE'}catch(e2){}}
+  st={owner,pend,paused};
+  const kv=$('kv');kv.innerHTML='';
+  [['Owner',owner],['Pending owner',pend===E.ZeroAddress?'none':pend],['Keeper',keeper],['Treasury',treasury],['Hyperliquid account',hl],['Paused',paused?'yes':'no'],['Fee',Number(fee)/100+'%'],['Fees held',fees],['Requests',String(reqs)]].forEach(([k,x])=>{txt(kv,k);txt(kv,x)});
+  $('pause').textContent=paused?'Unpause':'Pause';
+  const mks=$('mks');mks.innerHTML='';
+  for(let i=0;i<Number(n);i++){const id=await v.marketIds(i),m=await v.markets(id),name=E.decodeBytes32String(id);
+   const row=document.createElement('div');row.className='mk';
+   const left=document.createElement('div');const b=document.createElement('b');b.textContent='e'+name;left.appendChild(b);
+   const sm=document.createElement('small');sm.textContent=m.token+' · position '+E.formatEther(m.position);left.appendChild(sm);
+   const pill=document.createElement('span');pill.className='pill '+(m.open?'on':'off');pill.textContent=m.open?'Open':'Closed';
+   const btn=document.createElement('button');btn.type='button';btn.className=m.open?'sec':'';btn.textContent=m.open?'Close':'Open';btn.dataset.id=id;btn.dataset.open=m.open?'0':'1';btn.className+=' tog';
+   const r=document.createElement('div');r.className='row';r.style.flex='0 0 auto';r.append(pill,btn);
+   row.append(left,r);mks.appendChild(row)}
+  if(!Number(n))mks.textContent='No markets.';
+  gate();
+ }catch(e){msg('Could not read the vault: '+(e.shortMessage||e.message),true)}
+};
+const gate=()=>{
+ const isOwner=acct&&st.owner&&acct.toLowerCase()===st.owner.toLowerCase();
+ const isPending=acct&&st.pend&&acct.toLowerCase()===st.pend.toLowerCase();
+ document.querySelectorAll('.tog,#amGo,#pause,#fees,#setGo,#propose').forEach(b=>b.disabled=!isOwner);
+ $('accept').disabled=!isPending;
+ $('who').textContent=!acct?'Connect the owner wallet to make changes.':isOwner?'Connected as owner '+short(acct)+'.':isPending?'Connected as pending owner. You can accept ownership.':'Connected wallet '+short(acct)+' is not the owner. Read-only.';
+ $('who').className=acct&&!isOwner&&!isPending?'warn':'';
+ $('conn').textContent=acct?short(acct):'Connect wallet';
+};
+const connect=async()=>{
+ if(!eth)return msg('No wallet found. Open this page in your wallet app browser.',true);
+ try{const a=await eth.request({method:'eth_requestAccounts'});acct=a[0];
+  if((await eth.request({method:'eth_chainId'}))!==CHAIN.chainId){
+   try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN.chainId}]})}
+   catch(e){if(e&&e.code===4902)await eth.request({method:'wallet_addEthereumChain',params:[CHAIN]});else throw e}}
+ }catch(e){return msg('Wallet request cancelled.',true)}
+ gate();
+};
+const send=async(label,fn)=>{
+ try{msg(label+': confirm in your wallet…');const s=await new E.BrowserProvider(eth).getSigner();const v=new E.Contract(V(),ABI,s);
+  const tx=await fn(v);msg(label+': sending…');await tx.wait();msg(label+': done ✓');await load()}
+ catch(e){msg(label+' failed: '+(e.shortMessage||e.message),true)}
+};
+$('conn').onclick=connect;$('vsel').onchange=load;
+$('mks').onclick=e=>{const b=e.target.closest('.tog');if(!b)return;const open=b.dataset.open==='1';const name=E.decodeBytes32String(b.dataset.id);
+ send((open?'Open ':'Close ')+'e'+name,v=>v.setMarketOpen(b.dataset.id,open))};
+$('amGo').onclick=()=>{const sym=$('amId').value.trim().toUpperCase(),name=$('amName').value.trim();
+ if(!/^[A-Z0-9]{1,20}$/.test(sym))return msg('Symbol must be letters/numbers, like AMZN.',true);
+ if(!name)return msg('Enter a token name.',true);
+ send('Add e'+sym,v=>v.addMarket(E.encodeBytes32String(sym),name,'e'+sym))};
+$('pause').onclick=()=>send(st.paused?'Unpause':'Pause',v=>v.setPaused(!st.paused));
+$('fees').onclick=()=>send('Withdraw fees',v=>v.withdrawFees(acct));
+$('setGo').onclick=()=>{const a=$('setAddr').value.trim(),f=$('setWhat').value;if(!isAddr(a))return msg('Enter a valid 0x address.',true);
+ send($('setWhat').selectedOptions[0].textContent+' → '+short(a),v=>v[f](a))};
+$('propose').onclick=()=>{const a=$('newOwner').value.trim();if(!isAddr(a))return msg('Enter a valid 0x address.',true);
+ send('Propose owner '+short(a),v=>v.transferOwnership(a))};
+$('accept').onclick=()=>send('Accept ownership',v=>v.acceptOwnership());
+if(eth){eth.on?.('accountsChanged',a=>{acct=a[0]||null;gate()});eth.request({method:'eth_accounts'}).then(a=>{if(a&&a[0]){acct=a[0];gate()}}).catch(()=>{})}
+if(E)load();else msg('Could not load ethers. Check your connection.',true);
+}
+</script>
+</body>
+</html>
