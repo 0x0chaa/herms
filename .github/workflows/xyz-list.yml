@@ -1,0 +1,19 @@
+name: xyz-list
+# Read-only: list every market on Hyperliquid's xyz dex (trade.xyz) with price, OI and volume.
+on: workflow_dispatch
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s https://api.hyperliquid.xyz/info -H 'content-type: application/json' -d '{"type":"metaAndAssetCtxs","dex":"xyz"}' > x.json
+          python3 - <<'PY'
+          import json
+          meta,ctx=json.load(open('x.json'))
+          rows=[]
+          for u,c in zip(meta['universe'],ctx):
+              px=float(c.get('markPx') or 0)
+              rows.append((u['name'],u.get('isDelisted',False),px,float(c.get('openInterest') or 0)*px,float(c.get('dayNtlVlm') or 0)))
+          rows.sort(key=lambda r:-r[4])
+          for n,d,px,oi,v in rows: print(f"ROW|{n}|{'DELISTED' if d else 'ok'}|{px}|{oi:.0f}|{v:.0f}")
+          PY
