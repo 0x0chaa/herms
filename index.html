@@ -588,7 +588,7 @@ if(/^0x[0-9a-fA-F]{40}$/.test(HERMS_CA)){
  $('hcopy').onclick=e=>{e.preventDefault();navigator.clipboard.writeText(HERMS_CA).then(()=>{$('hcopy').textContent='✓'},()=>{});setTimeout(()=>$('hcopy').textContent='⧉',1500)};
  if(HERMS_BUY){$('hcard').href=HERMS_BUY;$('hcard').target='_blank';$('hcard').rel='noopener';$('hbuy').textContent='Buy on Montra ›'}}
 liveCount();setInterval(liveCount,60000);
-/* markets added on the vault later (via /admin) join the mint form automatically */
+/* markets added on the vault later (by the unlocker) join the mint form automatically */
 const syncVaultMarkets=async()=>{if(!E||!vaultOk)return;
  try{const v=new E.Contract(VAULT_ADDR,['function marketCount() view returns (uint256)','function marketIds(uint256) view returns (bytes32)'],rpc());
   const n=Number(await v.marketCount());let added=false;

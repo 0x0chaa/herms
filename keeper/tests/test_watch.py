@@ -102,3 +102,33 @@ def test_health_warns_low_hype_once(setup):
     for _ in range(5):
         w.loop_result(False)
     assert any("failed 5 times" in m for m in msgs)
+
+
+def test_unlocker_opens_market_automatically(setup):
+    """End to end: vault owned by HermsUnlocker, keeper sees $8K hourly close and eNVDA opens on-chain."""
+    from web3 import Web3 as W3
+    vault, k = setup["vault"], setup["k"]
+    o = setup["w3"].eth.account.from_key(OWNER_KEY)
+    ids = [b"NVDA".ljust(32, b"\x00"), b"XYZ100".ljust(32, b"\x00")]
+    un = setup["deploy"]("HermsUnlocker.sol/HermsUnlocker.json", vault.address, k.acct.address, o.address,
+                         ids, [7_000, 15_000], ["Herms NVIDIA", "Herms Tech 100"])
+    setup["send"](vault.functions.transferOwnership(un.address))
+    setup["send"](un.functions.acceptVault())
+    assert vault.functions.owner().call() == un.address
+
+    pair = setup["deploy"]("Mocks.sol/MockPairV2.json", setup["herms"].address, setup["whype"].address)
+    setup["send"](pair.functions.set(10**8 * 10**18, 20 * 10**18))  # $8,000
+    msgs, t = [], [3600 * 5000]
+    w = Watcher(k, WatchConfig(herms_token=setup["herms"].address, herms_pool=pair.address, unlocker=un.address,
+                               state_path=str(setup["tmp"] / "u.json"), low_usdc=0), notify=msgs.append, clock=lambda: t[0])
+    w.check_milestones()
+    assert vault.functions.markets(ids[0]).call()[1] is True
+    assert vault.functions.markets(ids[1]).call()[0] == "0x" + "0" * 40  # XYZ100 not yet
+    assert any("eNVDA is now open" in m for m in msgs)
+    # pump to $16K next hour: XYZ100 gets created and opened
+    setup["send"](pair.functions.set(10**8 * 10**18, 40 * 10**18))
+    t[0] += 3600
+    w.check_milestones()
+    tok, is_open, _ = vault.functions.markets(ids[1]).call()
+    assert is_open and int(tok, 16) != 0
+    assert sum("is now open" in m for m in msgs) == 2

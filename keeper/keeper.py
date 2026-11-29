@@ -267,7 +267,8 @@ def main() -> None:
         herms_pool=os.environ.get("HERMS_POOL") or None,
         quote=os.environ.get("HERMS_QUOTE", "HYPE"),
         state_path=os.environ.get("WATCH_STATE", "watch-state.json"),
-        admin_url=os.environ.get("ADMIN_URL", "/admin"),
+        admin_url=os.environ.get("ADMIN_URL", "the vault"),
+        unlocker=os.environ.get("UNLOCKER") or None,
     ), notify)
     if notify:
         try:

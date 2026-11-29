@@ -39,6 +39,12 @@ V2 = [
     {"type": "function", "name": "getReserves", "stateMutability": "view", "inputs": [],
      "outputs": [{"name": "r0", "type": "uint112"}, {"name": "r1", "type": "uint112"}, {"name": "ts", "type": "uint32"}]},
 ]
+UNLOCKER = [
+    {"type": "function", "name": "due", "stateMutability": "view", "inputs": [{"name": "marketCap", "type": "uint256"}],
+     "outputs": [{"name": "", "type": "bytes32[]"}]},
+    {"type": "function", "name": "unlock", "stateMutability": "nonpayable",
+     "inputs": [{"name": "id", "type": "bytes32"}, {"name": "marketCap", "type": "uint256"}], "outputs": []},
+]
 V3 = V2[:2] + [
     {"type": "function", "name": "slot0", "stateMutability": "view", "inputs": [],
      "outputs": [{"name": "sqrtPriceX96", "type": "uint160"}, {"name": "tick", "type": "int24"},
@@ -64,6 +70,7 @@ class WatchConfig:
     low_hype: float = 0.5
     low_usdc: float = 50.0
     admin_url: str = "/admin"
+    unlocker: str | None = None  # HermsUnlocker address: when set, milestones open markets automatically
     milestones: list[tuple[str, float]] = field(default_factory=lambda: list(MILESTONES))
 
 
@@ -79,6 +86,9 @@ class Watcher:
         self.state = json.loads(self.path.read_text()) if self.path.exists() else {"hour": None, "alerted": [], "warn": {}}
         self.failures = 0
         self.token = self.pool = None
+        self.unlocker = None
+        if cfg.unlocker:
+            self.unlocker = self.w3.eth.contract(address=Web3.to_checksum_address(cfg.unlocker), abi=UNLOCKER)
         if cfg.herms_token and cfg.herms_pool:
             self.token = self.w3.eth.contract(address=Web3.to_checksum_address(cfg.herms_token), abi=ERC20)
             self.pool_addr = Web3.to_checksum_address(cfg.herms_pool)
@@ -131,6 +141,17 @@ class Watcher:
         self.state["hour"] = hour
         mcap = self.market_cap()
         log.info("$HERMS hourly close: $%.0f", mcap)
+        if self.unlocker:
+            for mid in self.unlocker.functions.due(int(mcap)).call():
+                sym = mid.rstrip(b"\x00").decode()
+                try:
+                    self.k._send(self.unlocker.functions.unlock(mid, int(mcap)))
+                    self._say(f"🔓 $HERMS closed the hour at ${mcap:,.0f}. e{sym} is now open on Herms.")
+                except Exception:
+                    log.exception("unlock %s failed", sym)
+                    self._say(f"🚨 $HERMS reached the e{sym} milestone but the unlock transaction failed. Check the keeper log.")
+            self._save()
+            return
         for sym, target in self.cfg.milestones:
             if sym in self.state["alerted"] or mcap < target:
                 continue

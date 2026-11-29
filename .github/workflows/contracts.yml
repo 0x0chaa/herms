@@ -2,7 +2,7 @@ name: contracts
 
 on:
   push:
-    paths: ["contracts/**", "keeper/**", "webtest/**", "index.html", "admin.html", ".github/workflows/contracts.yml"]
+    paths: ["contracts/**", "keeper/**", "webtest/**", "index.html", ".github/workflows/contracts.yml"]
   pull_request:
     paths: ["contracts/**", "keeper/**"]
   workflow_dispatch:
