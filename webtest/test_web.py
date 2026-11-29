@@ -80,7 +80,7 @@ window.ethereum = {
   },
   on() {}
 };
-""" % (USER, RPC)
+""" % (USER, "http://localhost:8123/rpc")
 
 
 @pytest.fixture(scope="module")
@@ -88,7 +88,7 @@ def page(chain):
     html = (ROOT / "index.html").read_text()
     html = re.sub(r"const VAULT_ADDR='[^']*';", f"const VAULT_ADDR='{chain['vault'].address}';", html)
     html = re.sub(r"const USDC_ADDR='[^']*';", f"const USDC_ADDR='{chain['usdc'].address}';", html)
-    html = html.replace("https://rpc.elysium.kinetiq.xyz", RPC)
+    html = html.replace("https://rpc.elysium.kinetiq.xyz", "http://localhost:8123/rpc")
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 390, "height": 844})
@@ -99,6 +99,7 @@ def page(chain):
                  lambda r: r.fulfill(status=200, content_type="application/javascript", body=ETHERS.read_text()))
         pg.route("https://api.hyperliquid.xyz/**", fake_hl)
         pg.route("https://fonts.googleapis.com/**", lambda r: r.abort())
+        pg.route("http://localhost:8123/rpc", lambda r: r.fulfill(response=r.fetch(url=RPC)))
         pg.route("http://localhost:8123/", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
         def serve(name):
             data = (ROOT / name).read_bytes()
