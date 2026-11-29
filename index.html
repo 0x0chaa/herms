@@ -207,7 +207,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   </div>
   <div class="hcopy">
     <h1>US stocks, live on Elysium</h1>
-    <p>Mint eNVDA, eGOOGL, eSP500, eXYZ100, eMU and eSNDK with HYPE. Every token is backed 1:1 by a live position on Hyperliquid. Prices below are live from Hyperliquid.</p>
+    <p>Mint eNVDA with HYPE today. eXYZ100, eSP500, eSNDK, eGOOGL and eMU unlock as $HERMS grows. Every token is backed 1:1 by a live position on Hyperliquid. Prices below are live from Hyperliquid.</p>
     <div class="cta"><a class="b1" href="#list">See markets</a><a class="rb" href="#mint">Mint stocks</a></div>
   </div>
   <div class="tape" aria-label="Latest prices"><div id="tape"></div></div>
@@ -407,9 +407,9 @@ const res=()=>{$('resT').innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class
 
 /* ---------- $HERMS ladder (token not launched: mcap unknown) ---------- */
 const L=[
- {s:'eNVDA',n:'NVIDIA',t:10e3,col:'#2f9e44'},{s:'eXYZ100',n:'Tech 100 index',t:20e3,col:'#7048e8'},
- {s:'eSP500',n:'S&P 500 index',t:40e3,col:'#0b1230'},{s:'eSNDK',n:'Sandisk',t:70e3,col:'#c2255c'},
- {s:'eGOOGL',n:'Alphabet',t:90e3,col:'#1a73e8'},{s:'eMU',n:'Micron',t:110e3,col:'#e8590c'},
+ {s:'eNVDA',n:'NVIDIA',t:0,col:'#2f9e44'},{s:'eXYZ100',n:'Tech 100 index',t:15e3,col:'#7048e8'},
+ {s:'eSP500',n:'S&P 500 index',t:30e3,col:'#0b1230'},{s:'eSNDK',n:'Sandisk',t:50e3,col:'#c2255c'},
+ {s:'eGOOGL',n:'Alphabet',t:85e3,col:'#1a73e8'},{s:'eMU',n:'Micron',t:120e3,col:'#e8590c'},
  {s:'eAMZN',n:'Amazon',t:150e3,col:'#f08c00'},{s:'eMSFT',n:'Microsoft',t:250e3,col:'#1971c2'},
  {s:'eAMD',n:'AMD',t:400e3,col:'#c92a2a'},{s:'eCOIN',n:'Coinbase',t:600e3,col:'#3b5bdb'},
  {s:'eHOOD',n:'Robinhood',t:800e3,col:'#2b8a3e'},{s:'ePLTR',n:'Palantir',t:1e6,col:'#343a40'},
@@ -423,8 +423,8 @@ const ladder=()=>{
  $('mcap').textContent=mcap?k(mcap):'Not launched';$('mpct').textContent=mcap?'':'Market cap appears here once $HERMS is live';
  if(nx){$('nx').innerHTML=`Next: <b>${nx.s}</b> at ${k(nx.t)}`;$('nbar').style.width=(mcap/nx.t*100).toFixed(1)+'%';$('togo').textContent=mcap?k(nx.t-mcap)+' to go':''}
  const st=Math.max(0,(ni<0?L.length:ni)-2),show=full?L:L.slice(st,st+5);
- $('ms').innerHTML=show.map(x=>{const done=mcap>=x.t,on=x===nx,pc=Math.min(100,mcap/x.t*100);
-  return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${x.s.slice(1,3)}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">at <b>${k(x.t)}</b></div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Herms':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
+ $('ms').innerHTML=show.map(x=>{const done=mcap>=x.t,on=x===nx,pc=x.t?Math.min(100,mcap/x.t*100):100;
+  return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${x.s.slice(1,3)}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">${x.t?'at <b>'+k(x.t)+'</b>':'<b>Live at launch</b>'}</div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Herms':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
 };
 $('ladder').onclick=()=>{full=!full;$('ladder').setAttribute('aria-expanded',full);$('ladder').textContent=full?'Show fewer':'See the full ladder';ladder()};
 $('buy').onclick=e=>e.preventDefault();
