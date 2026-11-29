@@ -20,7 +20,7 @@ from pathlib import Path
 
 from web3 import Web3
 
-from abi import MINT, PENDING, REDEEM, VAULT_ABI
+from abi import ERC20_ABI, HYPE, MINT, PENDING, REDEEM, USDC, VAULT_ABI
 from venue import Venue, round_down
 
 log = logging.getLogger("keeper")
@@ -84,6 +84,10 @@ class Keeper:
         onchain_keeper = self.vault.functions.keeper().call()
         if onchain_keeper.lower() != self.acct.address.lower():
             raise SystemExit(f"keeper key {self.acct.address} is not the vault keeper {onchain_keeper}")
+        self.usdc = self.w3.eth.contract(address=self.vault.functions.usdc().call(), abi=ERC20_ABI)
+        # USDC redemptions are pulled from the keeper wallet by the vault
+        if self.usdc.functions.allowance(self.acct.address, self.vault.address).call() < 2**200:
+            self._send(self.usdc.functions.approve(self.vault.address, 2**256 - 1))
 
     # ------------------------------------------------------------- tx helper
     def _send(self, fn, value: int = 0) -> str:
@@ -135,13 +139,13 @@ class Keeper:
 
     # ------------------------------------------------------------- one request
     def process(self, rid: int, r) -> bool:
-        user, market, kind, _status, created_at, amount_in, min_out = r
+        user, market, kind, _status, asset, created_at, amount_in, min_out = r
         sym = market_symbol(market)
         j = self.journal.get(rid)
 
         # Crash recovery: the trade happened but settlement did not.
         if j and j.get("state") == "filled":
-            return self._settle(rid, kind, market, sym, j)
+            return self._settle(rid, kind, asset, market, sym, j)
         if j and j.get("state") == "trading":
             # We cannot know whether the order filled; stop and let an operator check Hyperliquid.
             log.error("request %s was mid-trade at last shutdown; check the position and fix the journal", rid)
@@ -153,13 +157,14 @@ class Keeper:
             return True
 
         fee_bps = self.vault.functions.feeBps().call()
-        hype_px = self.venue.hype_price()
+        unit = 10**18 if asset == HYPE else 10**6
+        asset_px = self.venue.hype_price() if asset == HYPE else 1.0
         px = self.venue.mark_price(sym)
         step = self.venue.size_step(sym)
 
         if kind == MINT:
-            net_hype = amount_in * (10_000 - fee_bps) / 10_000 / WAD
-            size = round_down(net_hype * hype_px / px, step)
+            net_usd = amount_in * (10_000 - fee_bps) / 10_000 / unit * asset_px
+            size = round_down(net_usd / px, step)
             if size <= 0 or size * WAD < min_out:
                 log.info("mint %s: price moved past limit, cancelling", rid)
                 self._send(self.vault.functions.cancel(rid))
@@ -174,39 +179,46 @@ class Keeper:
                 self._send(self.vault.functions.cancel(rid))
                 return True
             self.journal.put(rid, state="filled", tokens=tokens)
-            return self._settle(rid, kind, market, sym, self.journal.get(rid))
+            return self._settle(rid, kind, asset, market, sym, self.journal.get(rid))
 
         if kind == REDEEM:
             size = round_down(amount_in / WAD, step)
-            est = size * px / hype_px * (10_000 - fee_bps) / 10_000
-            if size <= 0 or est * WAD < min_out:
+            est = size * px / asset_px * (10_000 - fee_bps) / 10_000
+            if size <= 0 or est * unit < min_out:
                 log.info("redeem %s: price below limit, cancelling", rid)
                 self._send(self.vault.functions.cancel(rid))
                 return True
             self.journal.put(rid, state="trading")
             fill = self.venue.close_long(sym, size)
-            hype_out = int(fill.size * fill.avg_px / self.venue.hype_price() * WAD)
-            net = hype_out * (10_000 - fee_bps) // 10_000
+            out_px = self.venue.hype_price() if asset == HYPE else 1.0
+            amount_out = int(fill.size * fill.avg_px / out_px * unit)
+            net = amount_out * (10_000 - fee_bps) // 10_000
             if fill.size < size * 0.999 or net < min_out:
                 if fill.size > 0:
                     self.venue.open_long(sym, fill.size)
                 self.journal.drop(rid)
                 self._send(self.vault.functions.cancel(rid))
                 return True
-            self.journal.put(rid, state="filled", hype_out=hype_out)
-            return self._settle(rid, kind, market, sym, self.journal.get(rid))
+            self.journal.put(rid, state="filled", amount_out=amount_out)
+            return self._settle(rid, kind, asset, market, sym, self.journal.get(rid))
 
         return False
 
-    def _settle(self, rid: int, kind: int, market: bytes, sym: str, j: dict) -> bool:
+    def _settle(self, rid: int, kind: int, asset: int, market: bytes, sym: str, j: dict) -> bool:
         if kind == MINT:
             self._send(self.vault.functions.fulfillMint(rid, j["tokens"]))
         else:
-            v = j["hype_out"]
-            if self.w3.eth.get_balance(self.acct.address) < v:
-                log.error("keeper needs %s wei HYPE on Elysium to pay redeem %s", v, rid)
-                return False
-            self._send(self.vault.functions.fulfillRedeem(rid, v), value=v)
+            v = j["amount_out"]
+            if asset == HYPE:
+                if self.w3.eth.get_balance(self.acct.address) < v:
+                    log.error("keeper needs %s wei HYPE on Elysium to pay redeem %s", v, rid)
+                    return False
+                self._send(self.vault.functions.fulfillRedeem(rid, v), value=v)
+            else:
+                if self.usdc.functions.balanceOf(self.acct.address).call() < v:
+                    log.error("keeper needs %s USDC units on Elysium to pay redeem %s", v, rid)
+                    return False
+                self._send(self.vault.functions.fulfillRedeem(rid, v))
         self.journal.put(rid, state="done")
         try:
             pos = self.venue.position(sym)

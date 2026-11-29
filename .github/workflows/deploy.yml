@@ -13,6 +13,8 @@ jobs:
   deploy:
     if: github.event.inputs.confirm == 'DEPLOY'
     runs-on: ubuntu-latest
+    env:
+      USDC: "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65"
     defaults:
       run:
         working-directory: contracts
@@ -23,11 +25,16 @@ jobs:
         run: |
           forge install foundry-rs/forge-std --no-git
           forge test
-      - name: Check chain
+      - name: Check chain and USDC
         run: |
           id=$(cast chain-id --rpc-url https://rpc.elysium.kinetiq.xyz)
           echo "chain id $id"
           test "$id" = "99901"
+          sym=$(cast call "$USDC" "symbol()(string)" --rpc-url https://rpc.elysium.kinetiq.xyz | tr -d '"')
+          dec=$(cast call "$USDC" "decimals()(uint8)" --rpc-url https://rpc.elysium.kinetiq.xyz)
+          echo "USDC $USDC symbol=$sym decimals=$dec"
+          test "$sym" = "USDC"
+          test "$dec" = "6"
       - name: Deploy
         env:
           KEEPER: ${{ secrets.KEEPER }}

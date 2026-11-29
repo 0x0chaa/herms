@@ -7,16 +7,17 @@ import {HermsVault} from "../src/HermsVault.sol";
 /// Deploys the vault and the six launch markets. Markets start closed; open them with setMarketOpen
 /// once the keeper is running.
 ///
-/// env: KEEPER, TREASURY, HL_ACCOUNT
+/// env: KEEPER, TREASURY, HL_ACCOUNT, USDC
 /// forge script script/Deploy.s.sol --rpc-url $ELYSIUM_RPC --private-key $DEPLOYER_KEY --broadcast
 contract Deploy is Script {
     function run() external {
         address keeper = vm.envAddress("KEEPER");
         address treasury = vm.envAddress("TREASURY");
         address hl = vm.envAddress("HL_ACCOUNT");
+        address usdc = vm.envAddress("USDC");
 
         vm.startBroadcast();
-        HermsVault vault = new HermsVault(keeper, treasury, hl);
+        HermsVault vault = new HermsVault(keeper, treasury, hl, usdc);
         _add(vault, "NVDA", "Herms NVIDIA", "eNVDA");
         _add(vault, "GOOGL", "Herms Alphabet", "eGOOGL");
         _add(vault, "SP500", "Herms S&P 500", "eSP500");

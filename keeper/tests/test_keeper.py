@@ -15,6 +15,7 @@ from venue import Fill  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "contracts" / "out" / "HermsVault.sol" / "HermsVault.json"
 TOKEN_ART = ROOT / "contracts" / "out" / "HermsToken.sol" / "HermsToken.json"
+USDC_ART = ROOT / "contracts" / "out" / "HermsVault.t.sol" / "MockUSDC.json"
 RPC = os.environ.get("ANVIL_RPC", "http://127.0.0.1:8545")
 # anvil default keys
 OWNER_KEY = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
@@ -74,8 +75,13 @@ def env(tmp_path):
         assert r.status == 1
         return r
 
+    ua = json.loads(USDC_ART.read_text())
+    U = w3.eth.contract(abi=ua["abi"], bytecode=ua["bytecode"]["object"])
+    usdc = w3.eth.contract(address=send(owner, U.constructor()).contractAddress, abi=ua["abi"])
+    send(owner, usdc.functions.mint(user.address, 10_000 * 10**6))
+    send(owner, usdc.functions.mint(keeper.address, 10_000 * 10**6))
     C = w3.eth.contract(abi=art["abi"], bytecode=art["bytecode"]["object"])
-    r = send(owner, C.constructor(keeper.address, owner.address, owner.address))
+    r = send(owner, C.constructor(keeper.address, owner.address, owner.address, usdc.address))
     vault = w3.eth.contract(address=r.contractAddress, abi=art["abi"])
     send(owner, vault.functions.addMarket(NVDA, "Herms NVIDIA", "eNVDA"))
     send(owner, vault.functions.setMarketOpen(NVDA, True))
@@ -83,7 +89,7 @@ def env(tmp_path):
 
     venue = FakeVenue()
     k = Keeper(Config(rpc=RPC, vault=vault.address, keeper_key=KEEPER_KEY, journal=str(tmp_path / "j.json")), venue, w3)
-    return dict(w3=w3, vault=vault, token=token, user=user, keeper=keeper, venue=venue, k=k, send=send)
+    return dict(w3=w3, vault=vault, token=token, user=user, keeper=keeper, venue=venue, k=k, send=send, usdc=usdc, owner=owner)
 
 
 def test_mint_then_redeem(env):
@@ -99,7 +105,7 @@ def test_mint_then_redeem(env):
     # redeem 1 NVDA -> $200 / $40 = 5 HYPE, user gets 5 * 0.999
     one = Web3.to_wei(1, "ether")
     send(user, token.functions.approve(vault.address, one))
-    send(user, vault.functions.requestRedeem(NVDA, one, Web3.to_wei(4.9, "ether")))
+    send(user, vault.functions.requestRedeem(NVDA, one, Web3.to_wei(4.9, "ether"), 0))
     before = w3.eth.get_balance(user.address)
     assert k.run_once() == 1
     assert w3.eth.get_balance(user.address) - before == Web3.to_wei(4.995, "ether")
@@ -141,3 +147,32 @@ def test_wrong_keeper_key_refuses_to_start(env):
     from keeper import Config, Keeper
     with pytest.raises(SystemExit):
         Keeper(Config(rpc=RPC, vault=env["vault"].address, keeper_key=USER_KEY, journal="/tmp/x.json"), env["venue"], env["w3"])
+
+
+def test_usdc_mint_and_usdc_redeem(env):
+    w3, vault, token, user, venue, k, send, usdc, owner = (env[x] for x in ("w3", "vault", "token", "user", "venue", "k", "send", "usdc", "owner"))
+    # 400 USDC minus 0.10% = 399.6 / $200 = 1.998 NVDA
+    send(user, usdc.functions.approve(vault.address, 400 * 10**6))
+    send(user, vault.functions.requestMintUsdc(NVDA, 400 * 10**6, Web3.to_wei(1.99, "ether")))
+    assert k.run_once() == 1
+    assert token.functions.balanceOf(user.address).call() == Web3.to_wei(1.998, "ether")
+    assert usdc.functions.balanceOf(owner.address).call() == 399_600_000  # treasury got USDC minus fee
+    assert venue.pos == pytest.approx(1.998)
+
+    # redeem 1 NVDA for USDC: $200, user gets 199.8
+    one = Web3.to_wei(1, "ether")
+    send(user, token.functions.approve(vault.address, one))
+    send(user, vault.functions.requestRedeem(NVDA, one, 190 * 10**6, 1))
+    before = usdc.functions.balanceOf(user.address).call()
+    assert k.run_once() == 1
+    assert usdc.functions.balanceOf(user.address).call() - before == 199_800_000
+    assert venue.pos == pytest.approx(0.998)
+
+
+def test_usdc_mint_cancelled_refunds_usdc(env):
+    vault, user, venue, k, send, usdc = (env[x] for x in ("vault", "user", "venue", "k", "send", "usdc"))
+    send(user, usdc.functions.approve(vault.address, 400 * 10**6))
+    send(user, vault.functions.requestMintUsdc(NVDA, 400 * 10**6, Web3.to_wei(1.99, "ether")))
+    venue.px = 250.0
+    assert k.run_once() == 1
+    assert usdc.functions.balanceOf(user.address).call() == 10_000 * 10**6

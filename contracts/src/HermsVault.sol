@@ -3,11 +3,17 @@ pragma solidity ^0.8.24;
 
 import {HermsToken} from "./HermsToken.sol";
 
+interface IERC20Min {
+    function transfer(address to, uint256 value) external returns (bool);
+    function transferFrom(address from, address to, uint256 value) external returns (bool);
+    function balanceOf(address a) external view returns (uint256);
+}
+
 /// @title HermsVault
-/// @notice Users pay HYPE to mint market tokens (eNVDA, eSP500, ...) and burn them to get HYPE back.
+/// @notice Users pay HYPE or USDC to mint market tokens (eNVDA, eSP500, ...) and burn them to get HYPE or USDC back.
 ///         Orders are two-step: the user files a request on Elysium, then the keeper opens or closes the
 ///         matching long on Hyperliquid and settles the request here. If the keeper does not settle in time,
-///         the user can cancel and take their HYPE (or tokens) back.
+///         the user can cancel and take their HYPE, USDC or tokens back.
 /// @dev    Trust model: the keeper and the Hyperliquid account it trades from are operated by the team.
 ///         `position` is reported by the keeper; it is not proven on-chain. Audit before mainnet use.
 contract HermsVault {
@@ -24,6 +30,11 @@ contract HermsVault {
         Cancelled
     }
 
+    enum Asset {
+        HYPE,
+        USDC
+    }
+
     struct Market {
         HermsToken token;
         bool open;
@@ -35,23 +46,27 @@ contract HermsVault {
         bytes32 market;
         Kind kind;
         Status status;
+        Asset asset; // what the user pays with (mint) or is paid in (redeem)
         uint64 createdAt;
-        uint256 amountIn; // HYPE in for Mint, tokens in for Redeem
-        uint256 minOut; // min tokens out for Mint, min HYPE out for Redeem
+        uint256 amountIn; // HYPE/USDC in for Mint, tokens in for Redeem
+        uint256 minOut; // min tokens out for Mint, min HYPE/USDC out for Redeem
     }
 
     // ------------------------------------------------------------------ storage
     uint256 public constant MAX_FEE_BPS = 100; // 1%
     uint256 public constant MIN_CANCEL_DELAY = 5 minutes;
 
+    IERC20Min public immutable usdc;
+
     address public owner;
     address public pendingOwner;
     address public keeper;
-    address public treasury; // receives minted HYPE to fund Hyperliquid margin
+    address public treasury; // receives minted HYPE/USDC to fund Hyperliquid margin
     address public hlAccount; // Hyperliquid account that holds the positions (for reserves view)
     uint256 public feeBps = 10; // 0.10%
     uint256 public cancelDelay = 15 minutes;
-    uint256 public feesAccrued;
+    uint256 public feesHype;
+    uint256 public feesUsdc;
     bool public paused;
 
     bytes32[] public marketIds;
@@ -63,10 +78,10 @@ contract HermsVault {
     // ------------------------------------------------------------------ events
     event MarketAdded(bytes32 indexed id, address token);
     event MarketOpen(bytes32 indexed id, bool open);
-    event MintRequested(uint256 indexed id, address indexed user, bytes32 indexed market, uint256 hypeIn, uint256 minTokensOut);
-    event RedeemRequested(uint256 indexed id, address indexed user, bytes32 indexed market, uint256 tokensIn, uint256 minHypeOut);
+    event MintRequested(uint256 indexed id, address indexed user, bytes32 indexed market, Asset asset, uint256 amountIn, uint256 minTokensOut);
+    event RedeemRequested(uint256 indexed id, address indexed user, bytes32 indexed market, Asset asset, uint256 tokensIn, uint256 minOut);
     event MintFilled(uint256 indexed id, uint256 tokensOut, uint256 fee);
-    event RedeemFilled(uint256 indexed id, uint256 hypeOut, uint256 fee);
+    event RedeemFilled(uint256 indexed id, uint256 amountOut, uint256 fee);
     event Cancelled(uint256 indexed id, address by);
     event PositionReported(bytes32 indexed market, uint256 position);
     event KeeperSet(address keeper);
@@ -77,7 +92,7 @@ contract HermsVault {
     event Paused(bool paused);
     event OwnershipTransferStarted(address indexed to);
     event OwnershipTransferred(address indexed from, address indexed to);
-    event FeesWithdrawn(address to, uint256 amount);
+    event FeesWithdrawn(address to, uint256 hype, uint256 usdcAmount);
 
     // ------------------------------------------------------------------ errors
     error NotOwner();
@@ -124,17 +139,18 @@ contract HermsVault {
         _lock = 1;
     }
 
-    constructor(address keeper_, address treasury_, address hlAccount_) {
-        if (keeper_ == address(0) || treasury_ == address(0)) revert ZeroAddress();
+    constructor(address keeper_, address treasury_, address hlAccount_, address usdc_) {
+        if (keeper_ == address(0) || treasury_ == address(0) || usdc_ == address(0)) revert ZeroAddress();
         owner = msg.sender;
         keeper = keeper_;
         treasury = treasury_;
         hlAccount = hlAccount_;
+        if (usdc_.code.length == 0) revert ZeroAddress();
+        usdc = IERC20Min(usdc_);
         emit OwnershipTransferred(address(0), msg.sender);
     }
 
     receive() external payable {
-        // Only the keeper may send HYPE outside of a settlement (e.g. topping up for redemptions).
         if (msg.sender != keeper) revert NoDirectHype();
     }
 
@@ -147,18 +163,29 @@ contract HermsVault {
         nonReentrant
         returns (uint256 id)
     {
-        Market storage m = markets[market];
-        if (address(m.token) == address(0)) revert UnknownMarket();
-        if (!m.open) revert MarketClosed();
+        _checkOpen(market);
         if (msg.value == 0) revert ZeroAmount();
-        id = _requests.length;
-        _requests.push(Request(msg.sender, market, Kind.Mint, Status.Pending, uint64(block.timestamp), msg.value, minTokensOut));
-        emit MintRequested(id, msg.sender, market, msg.value, minTokensOut);
+        id = _push(market, Kind.Mint, Asset.HYPE, msg.value, minTokensOut);
+        emit MintRequested(id, msg.sender, market, Asset.HYPE, msg.value, minTokensOut);
+    }
+
+    /// @notice Pay USDC to mint `market` tokens. Approve the vault for `amount` USDC first.
+    function requestMintUsdc(bytes32 market, uint256 amount, uint256 minTokensOut)
+        external
+        whenNotPaused
+        nonReentrant
+        returns (uint256 id)
+    {
+        _checkOpen(market);
+        if (amount == 0) revert ZeroAmount();
+        id = _push(market, Kind.Mint, Asset.USDC, amount, minTokensOut);
+        _pullUsdc(msg.sender, amount);
+        emit MintRequested(id, msg.sender, market, Asset.USDC, amount, minTokensOut);
     }
 
     // ------------------------------------------------------------------ user: redeem
-    /// @notice Escrow `amount` market tokens to redeem them for HYPE. Approve the vault first.
-    function requestRedeem(bytes32 market, uint256 amount, uint256 minHypeOut)
+    /// @notice Escrow `amount` market tokens to redeem them for HYPE or USDC. Approve the vault first.
+    function requestRedeem(bytes32 market, uint256 amount, uint256 minOut, Asset payout)
         external
         whenNotPaused
         nonReentrant
@@ -167,10 +194,9 @@ contract HermsVault {
         Market storage m = markets[market];
         if (address(m.token) == address(0)) revert UnknownMarket();
         if (amount == 0) revert ZeroAmount();
-        id = _requests.length;
-        _requests.push(Request(msg.sender, market, Kind.Redeem, Status.Pending, uint64(block.timestamp), amount, minHypeOut));
+        id = _push(market, Kind.Redeem, payout, amount, minOut);
         if (!m.token.transferFrom(msg.sender, address(this), amount)) revert TransferFailed();
-        emit RedeemRequested(id, msg.sender, market, amount, minHypeOut);
+        emit RedeemRequested(id, msg.sender, market, payout, amount, minOut);
     }
 
     // ------------------------------------------------------------------ cancel
@@ -186,41 +212,43 @@ contract HermsVault {
         r.status = Status.Cancelled;
         emit Cancelled(id, msg.sender);
         if (r.kind == Kind.Mint) {
-            _sendHype(r.user, r.amountIn);
+            _send(r.asset, r.user, r.amountIn);
         } else {
             if (!markets[r.market].token.transfer(r.user, r.amountIn)) revert TransferFailed();
         }
     }
 
     // ------------------------------------------------------------------ keeper: settle
-    /// @notice Settle a mint after the Hyperliquid long is open. HYPE minus fee goes to the treasury.
+    /// @notice Settle a mint after the Hyperliquid long is open. Payment minus fee goes to the treasury.
     function fulfillMint(uint256 id, uint256 tokensOut) external onlyKeeper nonReentrant {
-        if (id >= _requests.length) revert BadRequest();
-        Request storage r = _requests[id];
-        if (r.status != Status.Pending || r.kind != Kind.Mint) revert NotPending();
+        Request storage r = _pending(id, Kind.Mint);
         if (tokensOut == 0 || tokensOut < r.minOut) revert Slippage();
         r.status = Status.Filled;
         uint256 fee = (r.amountIn * feeBps) / 10_000;
-        feesAccrued += fee;
+        _addFee(r.asset, fee);
         markets[r.market].token.mint(r.user, tokensOut);
         emit MintFilled(id, tokensOut, fee);
-        _sendHype(treasury, r.amountIn - fee);
+        _send(r.asset, treasury, r.amountIn - fee);
     }
 
-    /// @notice Settle a redemption after the Hyperliquid long is closed. Keeper sends the HYPE as msg.value.
-    function fulfillRedeem(uint256 id, uint256 hypeOut) external payable onlyKeeper nonReentrant {
-        if (id >= _requests.length) revert BadRequest();
-        Request storage r = _requests[id];
-        if (r.status != Status.Pending || r.kind != Kind.Redeem) revert NotPending();
-        if (msg.value != hypeOut) revert WrongValue();
-        uint256 fee = (hypeOut * feeBps) / 10_000;
-        uint256 net = hypeOut - fee;
+    /// @notice Settle a redemption after the Hyperliquid long is closed.
+    ///         HYPE payout: keeper sends it as msg.value. USDC payout: keeper must have approved the vault.
+    function fulfillRedeem(uint256 id, uint256 amountOut) external payable onlyKeeper nonReentrant {
+        Request storage r = _pending(id, Kind.Redeem);
+        if (r.asset == Asset.HYPE) {
+            if (msg.value != amountOut) revert WrongValue();
+        } else {
+            if (msg.value != 0) revert WrongValue();
+        }
+        uint256 fee = (amountOut * feeBps) / 10_000;
+        uint256 net = amountOut - fee;
         if (net == 0 || net < r.minOut) revert Slippage();
         r.status = Status.Filled;
-        feesAccrued += fee;
+        _addFee(r.asset, fee);
         markets[r.market].token.burn(address(this), r.amountIn);
         emit RedeemFilled(id, net, fee);
-        _sendHype(r.user, net);
+        if (r.asset == Asset.USDC) _pullUsdc(msg.sender, amountOut);
+        _send(r.asset, r.user, net);
     }
 
     function reportPosition(bytes32 market, uint256 position) external onlyKeeper {
@@ -307,10 +335,13 @@ contract HermsVault {
 
     function withdrawFees(address to) external onlyOwner nonReentrant {
         if (to == address(0)) revert ZeroAddress();
-        uint256 a = feesAccrued;
-        feesAccrued = 0;
-        emit FeesWithdrawn(to, a);
-        _sendHype(to, a);
+        uint256 h = feesHype;
+        uint256 u = feesUsdc;
+        feesHype = 0;
+        feesUsdc = 0;
+        emit FeesWithdrawn(to, h, u);
+        _send(Asset.HYPE, to, h);
+        _send(Asset.USDC, to, u);
     }
 
     function transferOwnership(address to) external onlyOwner {
@@ -326,9 +357,42 @@ contract HermsVault {
     }
 
     // ------------------------------------------------------------------ internal
-    function _sendHype(address to, uint256 amount) internal {
+    function _checkOpen(bytes32 market) internal view {
+        Market storage m = markets[market];
+        if (address(m.token) == address(0)) revert UnknownMarket();
+        if (!m.open) revert MarketClosed();
+    }
+
+    function _push(bytes32 market, Kind kind, Asset asset, uint256 amountIn, uint256 minOut) internal returns (uint256 id) {
+        id = _requests.length;
+        _requests.push(Request(msg.sender, market, kind, Status.Pending, asset, uint64(block.timestamp), amountIn, minOut));
+    }
+
+    function _pending(uint256 id, Kind kind) internal view returns (Request storage r) {
+        if (id >= _requests.length) revert BadRequest();
+        r = _requests[id];
+        if (r.status != Status.Pending || r.kind != kind) revert NotPending();
+    }
+
+    function _addFee(Asset a, uint256 fee) internal {
+        if (a == Asset.HYPE) feesHype += fee;
+        else feesUsdc += fee;
+    }
+
+    function _send(Asset a, address to, uint256 amount) internal {
         if (amount == 0) return;
-        (bool ok,) = to.call{value: amount}("");
-        if (!ok) revert TransferFailed();
+        if (a == Asset.HYPE) {
+            (bool ok,) = to.call{value: amount}("");
+            if (!ok) revert TransferFailed();
+        } else {
+            (bool ok, bytes memory data) = address(usdc).call(abi.encodeCall(IERC20Min.transfer, (to, amount)));
+            if (!ok || (data.length != 0 && !abi.decode(data, (bool)))) revert TransferFailed();
+        }
+    }
+
+    function _pullUsdc(address from, uint256 amount) internal {
+        (bool ok, bytes memory data) =
+            address(usdc).call(abi.encodeCall(IERC20Min.transferFrom, (from, address(this), amount)));
+        if (!ok || (data.length != 0 && !abi.decode(data, (bool)))) revert TransferFailed();
     }
 }
