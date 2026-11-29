@@ -87,7 +87,12 @@ class Keeper:
         self.usdc = self.w3.eth.contract(address=self.vault.functions.usdc().call(), abi=ERC20_ABI)
         # USDC redemptions are pulled from the keeper wallet by the vault
         if self.usdc.functions.allowance(self.acct.address, self.vault.address).call() < 2**200:
+            log.info("approving vault to pull USDC for redemptions")
             self._send(self.usdc.functions.approve(self.vault.address, 2**256 - 1))
+        hype = self.w3.eth.get_balance(self.acct.address) / 1e18
+        usdc_bal = self.usdc.functions.balanceOf(self.acct.address).call() / 1e6
+        log.info("keeper ready | vault %s | keeper %s | %.4f HYPE | %.2f USDC | next request %s",
+                 self.vault.address, self.acct.address, hype, usdc_bal, self.journal.next)
 
     # ------------------------------------------------------------- tx helper
     def _send(self, fn, value: int = 0) -> str:
