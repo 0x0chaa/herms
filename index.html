@@ -150,8 +150,10 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .qc .lg3{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 11px Archivo}
 .qc .p{font:600 clamp(36px,7vw,48px)/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin:8px 0 10px}
 .qc svg{width:100%;height:90px;display:block}
-.prs{position:relative;display:flex;justify-content:space-between;gap:10px;margin-top:-8px;flex-wrap:wrap}
-.prs span{background:#ffffffcc;border:1px solid #ead9d5;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#4a2a30;box-shadow:0 6px 20px #e88a9222}
+.prs{position:relative;display:flex;justify-content:space-between;gap:8px;margin-top:-8px}
+@media(max-width:600px){.prs span{padding:9px 12px!important;font-size:13px!important;gap:7px!important}.prs .pl{width:20px;height:20px}}
+.prs .pl{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
+.prs span{display:inline-flex;align-items:center;gap:10px;background:#ffffffcc;border:1px solid #ead9d5;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#4a2a30;box-shadow:0 6px 20px #e88a9222}
 .up{color:#1f8a5b}.dn{color:#c2414b}
 .aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#ffffff0c 9px 10px),linear-gradient(180deg,#3a0c14,#4a1520 70%,#5a1a26)}
 .aft h2{font:500 clamp(36px,6.5vw,58px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin-bottom:24px;color:#fff}
@@ -419,7 +421,7 @@ const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Elysium
 const spark=m=>{const a=m.hist;if(!a)return '<svg viewBox="0 0 410 90"></svg>';const mn=Math.min(...a),mx=Math.max(...a)||1,r=(mx-mn)||1;
  const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#c2414b';
  return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#e2cfcb" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
-const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span>${m.s}</span><span>1 ${m.h} long</span></div></div>`).join('')};
+const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span><img class="pl" src="logos/TRADEXYZ.png" alt="trade.xyz">${m.s}</span><span><img class="pl" src="logos/HYPERLIQUID.png" alt="Hyperliquid">1 ${m.h} long</span></div></div>`).join('')};
 
 /* ---------- reserves: vaults not deployed yet ---------- */
 const res=async()=>{const el=$('resT');if(!el)return;
