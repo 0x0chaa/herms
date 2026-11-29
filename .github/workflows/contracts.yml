@@ -2,7 +2,7 @@ name: contracts
 
 on:
   push:
-    paths: ["contracts/**", "keeper/**", ".github/workflows/contracts.yml"]
+    paths: ["contracts/**", "keeper/**", "webtest/**", "index.html", ".github/workflows/contracts.yml"]
   pull_request:
     paths: ["contracts/**", "keeper/**"]
   workflow_dispatch:
@@ -47,3 +47,31 @@ jobs:
       - name: Hyperliquid read-only smoke check
         working-directory: keeper
         run: python smoke_hl.py
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Build contracts
+        working-directory: contracts
+        run: |
+          forge install foundry-rs/forge-std --no-git
+          forge build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install deps
+        run: |
+          pip install -r keeper/requirements.txt pytest playwright
+          python -m playwright install --with-deps chromium
+          cd webtest && npm init -y >/dev/null && npm i ethers@6.13.4
+      - name: Start anvil (chain id 99901)
+        run: |
+          anvil --chain-id 99901 --silent &
+          sleep 2
+      - name: Browser end-to-end (web + vault + keeper)
+        run: pytest -q webtest/test_web.py

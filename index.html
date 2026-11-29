@@ -180,6 +180,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .fb select,.fb input{display:block;width:100%;border:0;background:transparent;font:500 22px 'Plus Jakarta Sans',sans-serif;color:#0d1b3d;padding:4px 0;min-height:40px}
 .ro{border:1px solid #d6daf0;background:#f5f7ff;border-radius:16px;padding:16px 22px;margin-bottom:20px}.ro small{display:block;color:#4f5d84;font-size:17px}.ro b{font:500 20px 'JetBrains Mono',monospace}
 .qtabs{display:flex;gap:6px;background:#eef0fa;padding:5px;border-radius:14px;margin-bottom:20px}.qtabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:transparent;font:600 17px 'Plus Jakarta Sans',sans-serif;color:#3d4670;cursor:pointer}.qtabs button[aria-pressed=true]{background:#0d1b3d;color:#fff}
+.qasset small{display:block;color:#4f5d84;font-size:15px;margin:-6px 0 8px}
 .fm p{color:#3d4670;font-size:18px;margin:6px 0 24px}
 .fm .rb{width:100%;min-height:60px;font-size:20px;cursor:pointer}
 .rk{max-width:880px;margin:44px auto 0;background:#e9dcfb;border-radius:44px;padding:clamp(28px,5vw,48px);color:#2d1a5c;font-size:clamp(18px,2.4vw,22px)}
@@ -207,7 +208,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   </div>
   <div class="hcopy">
     <h1>US stocks, live on Elysium</h1>
-    <p>Mint eNVDA with HYPE today. eXYZ100, eSP500, eSNDK, eGOOGL and eMU unlock as $HERMS grows. Every token is backed 1:1 by a live position on Hyperliquid. Prices below are live from Hyperliquid.</p>
+    <p>Mint eNVDA with HYPE or USDC today. eXYZ100, eSP500, eSNDK, eGOOGL and eMU unlock as $HERMS grows. Every token is backed 1:1 by a live position on Hyperliquid. Prices below are live from Hyperliquid.</p>
     <div class="cta"><a class="b1" href="#list">See markets</a><a class="rb" href="#mint">Mint stocks</a></div>
   </div>
   <div class="tape" aria-label="Latest prices"><div id="tape"></div></div>
@@ -305,9 +306,9 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="wrap">
     <h2>How it works</h2>
     <div class="steps">
-      <div><h3>Pay HYPE</h3><p>Pick a stock or index, enter a HYPE amount, and set your price limit.</p></div>
-      <div><h3>Filled in ~1 second</h3><p>The vault opens a position on Hyperliquid through trade.xyz. If the price moves past your limit, your HYPE comes back in full.</p></div>
-      <div><h3>Tokens in your wallet</h3><p>Hold them, use them in Elysium DeFi, or redeem to HYPE 24/7.</p></div>
+      <div><h3>Pay HYPE or USDC</h3><p>Pick a stock or index, enter an amount in HYPE or USDC, and set your price limit.</p></div>
+      <div><h3>Filled in ~1 second</h3><p>The vault opens a position on Hyperliquid through trade.xyz. If the price moves past your limit, your HYPE or USDC comes back in full.</p></div>
+      <div><h3>Tokens in your wallet</h3><p>Hold them, use them in Elysium DeFi, or redeem to HYPE or USDC 24/7.</p></div>
     </div>
     <div class="facts"><span>0.10% fee</span><span>24/7, weekends included</span><span>Backing 1:1</span><span>Chain ID 99901</span></div>
   </div>
@@ -318,13 +319,14 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="fm">
     <h3>Mint your first token</h3>
     <div class="qtabs" role="group" aria-label="Mode"><button type="button" id="qmM" aria-pressed="true">Mint</button><button type="button" id="qmR" aria-pressed="false">Redeem</button></div>
+    <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true">HYPE</button><button type="button" id="qaU" aria-pressed="false">USDC</button></div></div>
     <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1"><label for="qSym">Market</label><select id="qSym"></select></div></div>
     <div class="fb"><span class="lg3" id="qInLg" style="background:#0f3d36;color:#97fce4">H</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
     <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
     <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
     <div class="ro"><small>HYPE price</small><b class="num" id="qHp"></b></div>
     <div class="ro"><small>Your wallet on Elysium</small><b class="num" id="qBal">Not connected</b></div>
-    <p>0.10% fee, 1% price limit. Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your HYPE or tokens back.</p>
+    <p>0.10% fee, 1% price limit. Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your HYPE, USDC or tokens back.</p>
     <button class="rb" id="qGo" type="button">Connect wallet</button>
     <button class="rbw" id="qCancel" type="button" hidden style="width:100%;margin-top:12px;min-height:56px;font-size:18px">Cancel and refund</button>
     <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#3d4670"></div>
@@ -453,62 +455,75 @@ if(eth){eth.on?.('accountsChanged',a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')
  eth.request({method:'eth_accounts'}).then(a=>{if(a&&a[0]){acct=a[0];refreshW()}}).catch(()=>{})}
 $('navW').onclick=()=>acct?$('mint').scrollIntoView({behavior:'smooth'}):connect();
 
-/* ---------- mint / redeem against HermsVault ---------- */
-const VAULT_ADDR='0x01A3bd5c8088DA3C5E545a0017960067Ce6A9bCe';
-const VAULT_ABI=['function requestMint(bytes32 market,uint256 minTokensOut) payable returns (uint256)','function requestRedeem(bytes32 market,uint256 amount,uint256 minHypeOut) returns (uint256)','function cancel(uint256 id)','function getRequest(uint256 id) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint64 createdAt,uint256 amountIn,uint256 minOut))','function tokenOf(bytes32) view returns (address)','function markets(bytes32) view returns (address token,bool open,uint256 position)','function cancelDelay() view returns (uint256)','event MintRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint256 hypeIn,uint256 minTokensOut)','event RedeemRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint256 tokensIn,uint256 minHypeOut)'];
+/* ---------- mint / redeem against HermsVault (HYPE or USDC) ---------- */
+const VAULT_ADDR=''; // set after the v2 deploy
+const USDC_ADDR='0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
+const VAULT_ABI=['function requestMint(bytes32 market,uint256 minTokensOut) payable returns (uint256)','function requestMintUsdc(bytes32 market,uint256 amount,uint256 minTokensOut) returns (uint256)','function requestRedeem(bytes32 market,uint256 amount,uint256 minOut,uint8 payout) returns (uint256)','function cancel(uint256 id)','function getRequest(uint256 id) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function tokenOf(bytes32) view returns (address)','function markets(bytes32) view returns (address token,bool open,uint256 position)','function cancelDelay() view returns (uint256)','event MintRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint8 asset,uint256 amountIn,uint256 minTokensOut)','event RedeemRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint8 asset,uint256 tokensIn,uint256 minOut)'];
 const ERC20=['function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)'];
-const SLIP=0.01;let qmode='mint',tbal=null,mopen=null,pend=null,busy=false;
+const SLIP=0.01;let qmode='mint',qasset='HYPE',tbal=null,ubal=null,mopen=null,pend=null,busy=false;
 const E=window.ethers,vaultOk=!!(E&&/^0x[0-9a-fA-F]{40}$/.test(VAULT_ADDR));
+const DEC={HYPE:18,USDC:6},AID={HYPE:0,USDC:1};
 const mid=m=>E.encodeBytes32String(m.h);
 const prov=()=>new E.BrowserProvider(eth);
-const vR=()=>new E.Contract(VAULT_ADDR,VAULT_ABI,new E.JsonRpcProvider(CHAIN.rpcUrls[0],99901));
+const rpc=()=>new E.JsonRpcProvider(CHAIN.rpcUrls[0],99901);
+const vR=()=>new E.Contract(VAULT_ADDR,VAULT_ABI,rpc());
 const msg=(t,c)=>{$('qMsg').textContent=t;$('qMsg').style.color=c||'#3d4670'};
-const loadTok=async()=>{if(!vaultOk||!acct||!chainOk){tbal=null;mopen=null;return}
- try{const m=M[+$('qSym').value],v=vR(),info=await v.markets(mid(m));mopen=info.open;
-  tbal=info.token===E.ZeroAddress?null:Number(E.formatUnits(await new E.Contract(info.token,ERC20,v.runner).balanceOf(acct),18))}catch(e){tbal=null}qc()};
-const est=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);if(!m.p||!hype)return null;
- return qmode==='mint'?a*hype*.999/m.p:a*m.p/hype*.999};
-const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),o=est();
+const loadTok=async()=>{if(!E||!acct||!chainOk){tbal=null;ubal=null;mopen=null;return}
+ try{ubal=Number(E.formatUnits(await new E.Contract(USDC_ADDR,ERC20,rpc()).balanceOf(acct),6))}catch(e){ubal=null}
+ if(vaultOk)try{const m=M[+$('qSym').value],v=vR(),info=await v.markets(mid(m));mopen=info.open;
+  tbal=info.token===E.ZeroAddress?null:Number(E.formatUnits(await new E.Contract(info.token,ERC20,v.runner).balanceOf(acct),18))}catch(e){tbal=null}
+ qc()};
+const apx=()=>qasset==='HYPE'?hype:1;
+const est=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),p=apx();if(!m.p||!p)return null;
+ return qmode==='mint'?a*p*.999/m.p:a*m.p/p*.999};
+const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),o=est(),A=qasset;
  $('qLg').style.background=m.col;$('qLg').textContent=m.h.slice(0,2);
- $('qAmtL').textContent=qmode==='mint'?'You pay (HYPE)':'You redeem ('+m.s+')';
- $('qInLg').textContent=qmode==='mint'?'H':m.h.slice(0,2);$('qInLg').style.background=qmode==='mint'?'#0f3d36':m.col;$('qInLg').style.color=qmode==='mint'?'#97fce4':'#fff';
- $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,4)+' HYPE';
- $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype)+(qmode==='mint'?' · ≈ $'+fmt(a*hype)+' total':''):'—';
- $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE'+(tbal!=null?' · '+fmt(tbal,4)+' '+m.s:'');
+ $('qaH').setAttribute('aria-pressed',A==='HYPE');$('qaU').setAttribute('aria-pressed',A==='USDC');
+ $('qaL').textContent=qmode==='mint'?'Pay with':'Receive in';
+ $('qAmtL').textContent=qmode==='mint'?'You pay ('+A+')':'You redeem ('+m.s+')';
+ const ic=qmode==='mint'?(A==='HYPE'?['H','#0f3d36','#97fce4']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
+ $('qInLg').textContent=ic[0];$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
+ $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,A==='USDC'?2:4)+' '+A;
+ $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype):'—';
+ $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE'+(ubal!=null?' · '+fmt(ubal,2)+' USDC':'')+(tbal!=null?' · '+fmt(tbal,4)+' '+m.s:'');
+ const have=qmode==='redeem'?tbal:(A==='HYPE'?wbal:ubal);
  const g=$('qGo');g.disabled=busy;
  if(!acct)g.textContent='Connect wallet';
  else if(!chainOk)g.textContent='Switch to Elysium';
  else if(!vaultOk){g.textContent='Mint opens soon';g.disabled=true}
  else if(mopen===false){g.textContent=m.s+' not open yet';g.disabled=true}
  else if(!(a>0)){g.textContent='Enter an amount';g.disabled=true}
- else if(qmode==='mint'&&wbal!=null&&a>wbal){g.textContent='Not enough HYPE';g.disabled=true}
- else if(qmode==='redeem'&&tbal!=null&&a>tbal){g.textContent='Not enough '+m.s;g.disabled=true}
- else g.textContent=busy?'Waiting…':(qmode==='mint'?'Mint '+m.s:'Redeem to HYPE');
+ else if(have!=null&&a>have){g.textContent='Not enough '+(qmode==='redeem'?m.s:A);g.disabled=true}
+ else g.textContent=busy?'Waiting…':(qmode==='mint'?'Mint '+m.s+' with '+A:'Redeem to '+A);
  $('qCancel').hidden=!(pend&&pend.canCancel);
  $('navW').textContent=acct?short(acct):'Connect wallet';
 };
-const setQ=v=>{qmode=v;$('qmM').setAttribute('aria-pressed',v==='mint');$('qmR').setAttribute('aria-pressed',v==='redeem');$('qAmt').value=v==='mint'?1:(tbal?+tbal.toFixed(4):0);qc()};
+const setQ=v=>{qmode=v;$('qmM').setAttribute('aria-pressed',v==='mint');$('qmR').setAttribute('aria-pressed',v==='redeem');$('qAmt').value=v==='mint'?(qasset==='HYPE'?1:50):(tbal?+tbal.toFixed(4):0);qc()};
+const setA=v=>{qasset=v;if(qmode==='mint')$('qAmt').value=v==='HYPE'?1:50;qc()};
 $('qmM').onclick=()=>setQ('mint');$('qmR').onclick=()=>setQ('redeem');
+$('qaH').onclick=()=>setA('HYPE');$('qaU').onclick=()=>setA('USDC');
 $('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');
 $('qSym').onchange=()=>{loadTok();qc()};$('qAmt').oninput=qc;
 const watch=async id=>{const v=vR();const delay=Number(await v.cancelDelay());pend={id,canCancel:false};
  const tick=async()=>{try{const r=await v.getRequest(id),st=Number(r.status);
   if(st===2){msg('Filled. Check your wallet.','#2f9e6f');pend=null;busy=false;refreshW();loadTok();return}
-  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?'HYPE':'tokens')+' were returned.','#c2414b');pend=null;busy=false;refreshW();loadTok();return}
+  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?(Number(r.asset)===0?'HYPE':'USDC'):'tokens')+' were returned.','#c2414b');pend=null;busy=false;refreshW();loadTok();return}
   const age=Date.now()/1000-Number(r.createdAt);pend.canCancel=age>=delay;
   msg(pend.canCancel?'Still waiting on the keeper. You can cancel and get a refund.':'Request #'+id+' filed. Waiting for the fill on Hyperliquid…');qc()}catch(e){}
   setTimeout(tick,4000)};tick()};
+const ensureAllow=async(token,amt,label,signer)=>{const t=new E.Contract(token,ERC20,signer);
+ if((await t.allowance(acct,VAULT_ADDR))<amt){msg('Approve '+label+' in your wallet…');await (await t.approve(VAULT_ADDR,amt)).wait()}};
 $('qGo').onclick=async()=>{
  if(!acct)return connect();
  if(!chainOk){try{await switchChain()}catch(e){}return refreshW()}
- const m=M[+$('qSym').value],a=$('qAmt').value,o=est();if(!vaultOk||o==null)return;
+ const m=M[+$('qSym').value],a=$('qAmt').value,o=est(),A=qasset;if(!vaultOk||o==null)return;
  busy=true;qc();
  try{const signer=await prov().getSigner(),v=new E.Contract(VAULT_ADDR,VAULT_ABI,signer);let tx;
-  if(qmode==='mint'){const min=E.parseUnits((o*(1-SLIP)).toFixed(18),18);msg('Confirm in your wallet…');
-   tx=await v.requestMint(mid(m),min,{value:E.parseUnits(a,18)})}
-  else{const amt=E.parseUnits(a,18),tok=new E.Contract(await v.tokenOf(mid(m)),ERC20,signer);
-   if((await tok.allowance(acct,VAULT_ADDR))<amt){msg('Approve '+m.s+' in your wallet…');await (await tok.approve(VAULT_ADDR,amt)).wait()}
-   const min=E.parseUnits((o*(1-SLIP)).toFixed(18),18);msg('Confirm in your wallet…');tx=await v.requestRedeem(mid(m),amt,min)}
+  if(qmode==='mint'){const min=E.parseUnits((o*(1-SLIP)).toFixed(18),18);
+   if(A==='HYPE'){msg('Confirm in your wallet…');tx=await v.requestMint(mid(m),min,{value:E.parseUnits(a,18)})}
+   else{const amt=E.parseUnits((+a).toFixed(6),6);await ensureAllow(USDC_ADDR,amt,'USDC',signer);msg('Confirm in your wallet…');tx=await v.requestMintUsdc(mid(m),amt,min)}}
+  else{const amt=E.parseUnits(a,18);await ensureAllow(await v.tokenOf(mid(m)),amt,m.s,signer);
+   const min=E.parseUnits((o*(1-SLIP)).toFixed(DEC[A]),DEC[A]);msg('Confirm in your wallet…');tx=await v.requestRedeem(mid(m),amt,min,AID[A])}
   msg('Sending…');const rc=await tx.wait();
   const ev=rc.logs.map(l=>{try{return v.interface.parseLog(l)}catch(e){return null}}).find(x=>x&&(x.name==='MintRequested'||x.name==='RedeemRequested'));
   if(ev)watch(Number(ev.args.id));else{busy=false;msg('Sent.')}

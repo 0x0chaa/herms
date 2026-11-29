@@ -5,3 +5,5 @@ contracts/broadcast/
 .env
 keeper/keeper-journal.json
 __pycache__/
+webtest/node_modules/
+webtest/package*.json
