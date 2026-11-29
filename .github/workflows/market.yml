@@ -11,9 +11,13 @@ on:
         description: "true to open, false to close"
         required: true
         default: "true"
+      vault:
+        description: "Vault address (leave as is for the current vault)"
+        required: true
+        default: "0x123fa5d1206D249bBa12bC398F5F1a16A53C4345"
 
 env:
-  VAULT: "0x123fa5d1206D249bBa12bC398F5F1a16A53C4345"
+  VAULT: ${{ github.event.inputs.vault }}
   RPC: "https://rpc.elysium.kinetiq.xyz"
 
 jobs:
@@ -25,6 +29,7 @@ jobs:
         run: |
           case "${{ github.event.inputs.market }}" in NVDA|GOOGL|SP500|XYZ100|MU|SNDK) ;; *) echo "unknown market"; exit 1;; esac
           case "${{ github.event.inputs.open }}" in true|false) ;; *) echo "open must be true or false"; exit 1;; esac
+          case "$VAULT" in 0x123fa5d1206D249bBa12bC398F5F1a16A53C4345|0x01A3bd5c8088DA3C5E545a0017960067Ce6A9bCe) ;; *) echo "unknown vault"; exit 1;; esac
       - name: Send
         env:
           DEPLOYER_KEY: ${{ secrets.DEPLOYER_KEY }}
