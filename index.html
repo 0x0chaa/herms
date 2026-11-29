@@ -193,6 +193,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .ft a{display:block;color:#fff;text-decoration:none;font-size:19px;padding:8px 0}.ft a:hover{text-decoration:underline}
 .ft small{grid-column:1/-1;color:#8b95b8;font-size:14px}
 @media(max-width:600px){.lst .q{font-size:14px}.lst div{padding:18px}.lst em{display:none}}
+.lg,.lg2,.lg3{position:relative;overflow:hidden}.lg img,.lg2 img,.lg3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -395,15 +396,16 @@ const hist=async m=>{
 };
 
 /* ---------- ticker + list ---------- */
-const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}">${m.h.slice(0,2)}</b>${m.s} <em class="num">${m.p==null?'—':fmt(m.p)}</em><i class="${(m.c??0)>=0?'u':'d'}">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'%'}</i></span>`).join('');$('tape').innerHTML=h+h};
-const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${m.h.slice(0,2)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">${px(m)} ${chg(m)}</span></div>`}).join('')};
+const LOGO=sym=>`${sym.slice(0,2)}<img src="logos/${sym}.png" alt="" loading="lazy" onerror="this.remove()">`;
+const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}">${LOGO(m.h)}</b>${m.s} <em class="num">${m.p==null?'—':fmt(m.p)}</em><i class="${(m.c??0)>=0?'u':'d'}">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'%'}</i></span>`).join('');$('tape').innerHTML=h+h};
+const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">${px(m)} ${chg(m)}</span></div>`}).join('')};
 
 /* ---------- feature cards with 24h sparkline ---------- */
 const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Elysium.'},{m:M[3],t:'the tech-100 index in one token, priced every second.'},{m:TS,t:'mint it at 3 a.m. if you like.'},{m:M[2],t:'the whole index, one token.'}];
 const spark=m=>{const a=m.hist;if(!a)return '<svg viewBox="0 0 410 90"></svg>';const mn=Math.min(...a),mx=Math.max(...a)||1,r=(mx-mn)||1;
  const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#c2414b';
  return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#c9cdea" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
-const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${m.h.slice(0,2)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span>${m.s}</span><span>1 ${m.h} long</span></div></div>`).join('')};
+const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span>${m.s}</span><span>1 ${m.h} long</span></div></div>`).join('')};
 
 /* ---------- reserves: vaults not deployed yet ---------- */
 const res=()=>{$('resT').innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class="r num">0</td><td class="r num">0</td><td class="r num">—</td><td style="color:var(--mut)">Vault not deployed</td></tr>`).join('')};
@@ -427,7 +429,7 @@ const ladder=()=>{
  if(nx){$('nx').innerHTML=`Next: <b>${nx.s}</b> at ${k(nx.t)}`;$('nbar').style.width=(mcap/nx.t*100).toFixed(1)+'%';$('togo').textContent=mcap?k(nx.t-mcap)+' to go':''}
  const st=Math.max(0,(ni<0?L.length:ni)-2),show=full?L:L.slice(st,st+5);
  $('ms').innerHTML=show.map(x=>{const done=mcap>=x.t,on=x===nx,pc=x.t?Math.min(100,mcap/x.t*100):100;
-  return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${x.s.slice(1,3)}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">${x.t?'at <b>'+k(x.t)+'</b>':'<b>Live at launch</b>'}</div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Herms':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
+  return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${LOGO(x.s.slice(1))}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">${x.t?'at <b>'+k(x.t)+'</b>':'<b>Live at launch</b>'}</div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Herms':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
 };
 $('ladder').onclick=()=>{full=!full;$('ladder').setAttribute('aria-expanded',full);$('ladder').textContent=full?'Show fewer':'See the full ladder';ladder()};
 $('buy').onclick=e=>e.preventDefault();
@@ -478,12 +480,12 @@ const apx=()=>qasset==='HYPE'?hype:1;
 const est=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),p=apx();if(!m.p||!p)return null;
  return qmode==='mint'?a*p*.999/m.p:a*m.p/p*.999};
 const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),o=est(),A=qasset;
- $('qLg').style.background=m.col;$('qLg').textContent=m.h.slice(0,2);
+ $('qLg').style.background=m.col;$('qLg').innerHTML=LOGO(m.h);
  $('qaH').setAttribute('aria-pressed',A==='HYPE');$('qaU').setAttribute('aria-pressed',A==='USDC');
  $('qaL').textContent=qmode==='mint'?'Pay with':'Receive in';
  $('qAmtL').textContent=qmode==='mint'?'You pay ('+A+')':'You redeem ('+m.s+')';
  const ic=qmode==='mint'?(A==='HYPE'?['H','#0f3d36','#97fce4']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
- $('qInLg').textContent=ic[0];$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
+ $('qInLg').innerHTML=qmode==='mint'?ic[0]:LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
  $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,A==='USDC'?2:4)+' '+A;
  $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype):'—';
  $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE'+(ubal!=null?' · '+fmt(ubal,2)+' USDC':'')+(tbal!=null?' · '+fmt(tbal,4)+' '+m.s:'');
