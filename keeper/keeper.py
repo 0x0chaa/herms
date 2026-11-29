@@ -132,14 +132,22 @@ class Keeper:
         self.journal.next = first_open if first_open is not None else count
         return done
 
-    def run_forever(self, interval: float = 3.0) -> None:
+    def run_forever(self, interval: float = 3.0, watcher=None) -> None:
+        last_watch = 0.0
         while True:
+            ok = True
             try:
                 n = self.run_once()
                 if n:
                     log.info("settled %d request(s)", n)
             except Exception:
+                ok = False
                 log.exception("loop error")
+            if watcher:
+                watcher.loop_result(ok)
+                if time.time() - last_watch >= 60:
+                    last_watch = time.time()
+                    watcher.tick()
             time.sleep(interval)
 
     # ------------------------------------------------------------- one request
@@ -249,7 +257,24 @@ def main() -> None:
         account=os.environ["HL_ACCOUNT"],
         testnet=os.environ.get("HL_TESTNET") == "1",
     )
-    Keeper(cfg, venue).run_forever(float(os.environ.get("INTERVAL", "3")))
+    keeper = Keeper(cfg, venue)
+
+    from watch import WatchConfig, Watcher, telegram_sender
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    notify = telegram_sender(tg_token, tg_chat) if tg_token and tg_chat else None
+    watcher = Watcher(keeper, WatchConfig(
+        herms_token=os.environ.get("HERMS_TOKEN") or None,
+        herms_pool=os.environ.get("HERMS_POOL") or None,
+        quote=os.environ.get("HERMS_QUOTE", "HYPE"),
+        state_path=os.environ.get("WATCH_STATE", "watch-state.json"),
+        admin_url=os.environ.get("ADMIN_URL", "/admin"),
+    ), notify)
+    if notify:
+        try:
+            notify("✅ Herms keeper started" + ("" if watcher.token else " ($HERMS not set yet: milestone alerts off)"))
+        except Exception:
+            log.exception("telegram test message failed")
+    keeper.run_forever(float(os.environ.get("INTERVAL", "3")), watcher)
 
 
 if __name__ == "__main__":
