@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herms app</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Herms app: markets table, unlocks, tape, portfolio, backing, developers. Light, like the reference app, in Herms colours. */
+:root{--bg:#faf7f5;--card:#fff;--ink:#1d0a0e;--mut:#6f5a5e;--line:#efe4e2;--ac:#5a0f1c;--ok:#1f8a5b;--okbg:#e3f6ec;--bad:#c2414b;--soft:#f6eeec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+a{color:inherit}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{position:sticky;top:0;z-index:20;padding:14px max(3vw,10px) 8px;background:linear-gradient(var(--bg) 70%,transparent)}
+.pill{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:#fff;box-shadow:0 8px 30px #5a0f1c14}
+.pill b{display:flex;align-items:center;gap:8px;font:800 22px 'Plus Jakarta Sans';margin-right:auto;text-decoration:none}.pill b img{width:22px;flex:none}
+.xb{width:44px;height:44px;border-radius:50%;border:2px solid #3b2a7a;display:grid;place-items:center;flex:none}
+.ob{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font:700 15px 'Plus Jakarta Sans';text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink);white-space:nowrap}
+.rb{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Plus Jakarta Sans';color:#fff;border:3px solid transparent;cursor:pointer;white-space:nowrap;background:linear-gradient(#1c1e24,#2a2d35) padding-box,linear-gradient(90deg,#f7d86b,#7ee8a9,#6fa8ff,#c38cff) border-box}
+.tabs{display:flex;gap:4px;justify-content:center;margin:10px auto 0;width:max-content;max-width:100%;overflow-x:auto;background:#fff;padding:5px;border-radius:999px;box-shadow:0 6px 20px #5a0f1c10}
+.tabs a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut)}
+.tabs a[aria-current=page]{background:var(--ink);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:16px max(3vw,10px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:10px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 20px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;font:600 15px 'Plus Jakarta Sans';cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+input.search{min-height:44px;border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;font:16px 'Plus Jakarta Sans';flex:1 1 220px;max-width:320px;background:#fff}
+.tw{background:var(--card);border-radius:22px;box-shadow:0 10px 40px #5a0f1c0f;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+.tn div{margin-top:4px}.tn b{white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600;text-align:right;padding:16px 14px;background:linear-gradient(90deg,#f6eef3,#f1f6f8)}
+th:first-child,td:first-child{text-align:left}
+td{padding:14px;border-top:1px solid var(--line);text-align:right;font-size:15px}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fcf8f7}
+.tk{display:flex;align-items:center;gap:12px}.tk b{font-size:17px}.tk small{color:var(--mut);font-size:14px}
+.lg{position:relative;overflow:hidden;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px 'Plus Jakarta Sans';flex:none}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
+.badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-live{background:var(--okbg);color:var(--ok)}.b-soon{background:var(--soft);color:var(--mut)}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px #5a0f1c0d}
+.card h3{margin:0 0 4px;font-size:18px}
+.k{color:var(--mut);font-size:13px}.v{font:600 22px 'JetBrains Mono',monospace}
+.barw{height:10px;border-radius:999px;background:#f1e6e4;overflow:hidden;margin:10px 0 6px}.barw i{display:block;height:100%;background:linear-gradient(90deg,#c2414b,#f0c3c0)}
+.feed .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}.feed .row:first-child{border-top:0}
+pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.6 'JetBrains Mono',monospace}
+.addr{font:13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.chart{height:220px;position:relative}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+@media(max-width:600px){.pill .ob{display:none}.tabs{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="top">
+  <nav class="pill">
+    <b><a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none"><img src="logo-dark.png" alt="">Herms</a></b>
+    <a class="xb" href="https://x.com/hermstocks" target="_blank" rel="noopener" aria-label="Herms on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+    <a class="ob" href="#backing">Reserves</a>
+    <button class="rb" id="conn" type="button">Connect wallet</button>
+  </nav>
+  <div class="tabs" role="navigation" aria-label="App sections">
+    <a href="#markets">Markets</a><a href="#unlocks">Unlocks</a><a href="#tape">Tape</a><a href="#portfolio">Portfolio</a><a href="#backing">Backing</a><a href="#developers">Developers</a>
+  </div>
+</div>
+<main id="view"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+{
+const VAULT='0x123fa5d1206D249bBa12bC398F5F1a16A53C4345';
+const USDC='0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
+const RPC='https://rpc.elysium.kinetiq.xyz';
+const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[RPC],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
+// Herms markets. t = $HERMS market cap unlock target (keep in sync with index.html and keeper/watch.py).
+const T=[
+ {h:'NVDA',n:'NVIDIA',k:'stock',t:7e3,col:'#2f9e44'},{h:'XYZ100',n:'Nasdaq-100',k:'index',t:15e3,col:'#7048e8'},
+ {h:'SP500',n:'S&P 500',k:'index',t:30e3,col:'#1b2350'},{h:'SNDK',n:'Sandisk',k:'stock',t:50e3,col:'#c2255c'},
+ {h:'GOOGL',n:'Alphabet',k:'stock',t:85e3,col:'#1a73e8'},{h:'MU',n:'Micron',k:'stock',t:120e3,col:'#e8590c'},
+ {h:'AMZN',n:'Amazon',k:'stock',t:150e3,col:'#f08c00'},{h:'MSFT',n:'Microsoft',k:'stock',t:250e3,col:'#1971c2'},
+ {h:'AMD',n:'AMD',k:'stock',t:400e3,col:'#c92a2a'},{h:'COIN',n:'Coinbase',k:'stock',t:600e3,col:'#3b5bdb'},
+ {h:'HOOD',n:'Robinhood',k:'stock',t:800e3,col:'#2b8a3e'},{h:'PLTR',n:'Palantir',k:'stock',t:1e6,col:'#343a40'},
+ {h:'TSLA',n:'Tesla',k:'stock',t:1.5e6,col:'#e03131'},{h:'AAPL',n:'Apple',k:'stock',t:2.5e6,col:'#495057'},
+ {h:'META',n:'Meta',k:'stock',t:4e6,col:'#1c7ed6'}];
+const VABI=['function markets(bytes32) view returns (address token,bool open,uint256 position)','function reserves(bytes32) view returns (uint256 supply,uint256 position,address account)','function requestCount() view returns (uint256)','function getRequest(uint256) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function hlAccount() view returns (address)','function feeBps() view returns (uint256)'];
+const ERC=['function balanceOf(address) view returns (uint256)'];
+const $=id=>document.getElementById(id),E=window.ethers,eth=window.ethereum;
+const fmt=(v,d=2)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const big=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+fmt(v);
+const kk=v=>v>=1e6?'$'+(+(v/1e6).toFixed(2))+'M':'$'+(+(v/1e3).toFixed(1))+'K';
+const short=a=>a.slice(0,6)+'…'+a.slice(-4);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOGO=(sym,col)=>`<span class="lg" style="background:${col}">${sym.slice(0,2)}<img src="logos/${sym}.png" alt="" loading="lazy" onerror="this.remove()"></span>`;
+const rpc=E?new E.JsonRpcProvider(RPC,99901):null;
+const vault=E?new E.Contract(VAULT,VABI,rpc):null;
+const id32=h=>E.encodeBytes32String(h);
+let hype=null,stamp=null,live=false,acct=null,mcap=0;
+const ctx={};T.forEach(m=>{m.p=null;m.c=null;m.f=null;m.oi=null;m.vol=null;m.open=false;m.token=null;m.supply=0;m.pos=0});
+
+/* ---------- data ---------- */
+const HL='https://api.hyperliquid.xyz/info';
+const post=b=>fetch(HL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const pull=async()=>{
+ try{const [meta,cx]=await post({type:'metaAndAssetCtxs',dex:'xyz'});const map={};
+  meta.universe.forEach((u,i)=>map[u.name.replace(/^xyz:/,'')]=cx[i]);
+  T.forEach(m=>{const c=map[m.h];if(!c||!+c.markPx)return;m.p=+c.markPx;m.c=+c.prevDayPx?(m.p/+c.prevDayPx-1)*100:null;
+   m.f=c.funding!=null?(+c.funding)*24*365*100:null;m.oi=(+c.openInterest||0)*m.p;m.vol=+c.dayNtlVlm||0});
+  try{const mids=await post({type:'allMids'});if(+mids.HYPE)hype=+mids.HYPE}catch(e){}
+  live=true;stamp=new Date()}catch(e){live=false}
+};
+const chain=async()=>{if(!vault)return;
+ await Promise.all(T.map(async m=>{try{const r=await vault.markets(id32(m.h));m.open=r.open;m.token=r.token===E.ZeroAddress?null:r.token;
+  if(m.token){const s=await vault.reserves(id32(m.h));m.supply=+E.formatEther(s.supply);m.pos=+E.formatEther(s.position)}}catch(e){}}))};
+
+/* ---------- views ---------- */
+const status=m=>m.open?'<span class="badge b-live">● Live</span>':`<span class="badge b-soon">Unlocks at ${kk(m.t)}</span>`;
+let filt='all',q='';
+const V={
+markets(){return `<h1>Markets</h1><p class="sub">Live from Hyperliquid's trade.xyz markets. Wall Street closes; these don't. <span id="stamp"></span></p>
+ <div class="bar"><div class="seg" role="group" aria-label="Filter"><button data-f="all" aria-pressed="${filt==='all'}">All</button><button data-f="stock" aria-pressed="${filt==='stock'}">Stocks</button><button data-f="index" aria-pressed="${filt==='index'}">Indexes</button></div>
+ <input class="search" id="q" placeholder="Search name or ticker" value="${esc(q)}" aria-label="Search"></div>
+ <div class="tw"><table><thead><tr><th>Token</th><th>Price</th><th>24h</th><th>Holding cost / yr</th><th>Open on market</th><th>24h volume</th><th>Vault</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p class="note">Holding cost is the Hyperliquid funding rate, annualised. Tap a row for details.</p>`},
+unlocks(){const ni=T.findIndex(x=>!x.open&&mcap<x.t),nx=T[ni];
+ return `<h1>Unlocks</h1><p class="sub">Every $HERMS milestone opens a new stock. When $HERMS closes an hour above a milestone, that market opens on Herms.</p>
+ <div class="card" style="margin-bottom:14px"><div class="k">$HERMS market cap</div><div class="v">${mcap?kk(mcap):'Not launched'}</div>
+ ${nx?`<div class="k" style="margin-top:8px">Next: <b>e${nx.h}</b> at ${kk(nx.t)}</div><div class="barw"><i style="width:${Math.min(100,mcap/nx.t*100)}%"></i></div>`:''}</div>
+ <div class="cards">${T.map(m=>`<div class="card"><div class="tk">${LOGO(m.h,m.col)}<div><h3>e${m.h}</h3><small class="k">${m.n}</small></div></div>
+ <div class="k" style="margin-top:12px">${m.open?'Open on Herms':'Unlocks at '+kk(m.t)}</div><div class="barw"><i style="width:${m.open?100:Math.min(100,mcap/m.t*100)}%"></i></div></div>`).join('')}</div>`},
+tape(){return `<h1>Tape</h1><p class="sub">Latest mints and redemptions on the Herms vault, straight from Elysium.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
+portfolio(){return `<h1>Portfolio</h1><p class="sub">Your Herms tokens on Elysium, valued at live Hyperliquid prices.</p><div id="pf" class="card"><div class="empty">${acct?'Loading…':'Connect your wallet to see your tokens.'}</div></div>`},
+backing(){return `<h1>Backing</h1><p class="sub">Every token out on Elysium against the position held on Hyperliquid. Read it yourself from <span class="addr">reserves()</span> on the vault.</p>
+ <div class="tw"><table style="min-width:600px"><thead><tr><th>Token</th><th>Tokens out</th><th>Position on Hyperliquid</th><th>Ratio</th><th>Value</th></tr></thead><tbody id="bk"></tbody></table></div>
+ <div class="card" style="margin-top:14px"><div class="k">Vault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">Hyperliquid account holding the positions</div><div class="addr" id="hla">…</div></div>`},
+developers(){return `<h1>Developers</h1><p class="sub">Read vault data straight from Elysium (chain id 99901).</p>
+ <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
+ <pre>import { createPublicClient, http, stringToHex } from "viem";
+
+const client = createPublicClient({ transport: http("${RPC}") });
+const [supply, position, account] = await client.readContract({
+  address: "${VAULT}",
+  abi: [{ type: "function", name: "reserves", stateMutability: "view",
+          inputs: [{ type: "bytes32" }],
+          outputs: [{ type: "uint256" }, { type: "uint256" }, { type: "address" }] }],
+  functionName: "reserves",
+  args: [stringToHex("NVDA", { size: 32 })],
+});</pre>`},
+token(h){const m=T.find(x=>x.h===h);if(!m)return V.markets();
+ return `<p><a href="#markets">← All markets</a></p><div class="tk">${LOGO(m.h,m.col)}<div><h1 style="margin:0">e${m.h}</h1><small class="k">${m.n} · ${m.k}</small></div></div>
+ <div class="cards" style="margin-top:16px"><div class="card"><div class="k">Price</div><div class="v" id="tp">${m.p?'$'+fmt(m.p):'—'}</div><div class="${(m.c??0)>=0?'up':'dn'} num">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'% 24h'}</div></div>
+ <div class="card"><div class="k">Holding cost / yr</div><div class="v">${m.f==null?'—':(m.f>=0?'+':'')+m.f.toFixed(1)+'%'}</div></div>
+ <div class="card"><div class="k">Open on market</div><div class="v">${m.oi==null?'—':big(m.oi)}</div></div>
+ <div class="card"><div class="k">Vault</div><div style="margin-top:6px">${status(m)}</div><div class="k" style="margin-top:8px">Tokens out ${fmt(m.supply,4)}</div></div></div>
+ <div class="card" style="margin-top:14px"><div class="k">Last 24 hours</div><div class="chart" id="ch"></div></div>
+ <p style="margin-top:16px">${m.open?`<a class="rb" style="text-decoration:none;display:inline-flex;align-items:center" href="/#mint">Mint e${m.h}</a>`:`<span class="badge b-soon">Minting opens when $HERMS reaches ${kk(m.t)}</span>`}</p>`}
+};
+
+const rows=()=>{const el=$('rows');if(!el)return;const s=q.trim().toLowerCase();
+ const list=T.filter(m=>(filt==='all'||m.k===filt)&&(!s||m.h.toLowerCase().includes(s)||m.n.toLowerCase().includes(s)))
+  .sort((a,b)=>(b.open-a.open)||((b.vol||0)-(a.vol||0)));
+ el.innerHTML=list.length?list.map(m=>`<tr data-h="${m.h}"><td><div class="tk">${LOGO(m.h,m.col)}<div class="tn"><b>e${m.h}</b> <small>${m.n}</small><div>${status(m)}</div></div></div></td>
+  <td class="num">${m.p==null?'—':fmt(m.p)}</td><td class="num ${(m.c??0)>=0?'up':'dn'}">${m.c==null?'—':(m.c>=0?'+':'')+m.c.toFixed(2)+'%'}</td>
+  <td class="num">${m.f==null?'—':(m.f>=0?'+':'')+m.f.toFixed(1)+'%'}</td><td class="num">${m.oi==null?'—':big(m.oi)}</td><td class="num">${m.vol==null?'—':big(m.vol)}</td>
+  <td class="${m.open?'up':''}">${m.open?'Live':'Opening soon'}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No markets match.</td></tr>';
+ const st=$('stamp');if(st)st.textContent=live?'Updated '+stamp.toLocaleTimeString()+'.':'Live prices could not load right now.'};
+const backing=()=>{const el=$('bk');if(!el)return;const ls=T.filter(m=>m.token);
+ el.innerHTML=ls.length?ls.map(m=>`<tr><td><div class="tk">${LOGO(m.h,m.col)}<b>e${m.h}</b></div></td><td class="num">${fmt(m.supply,4)}</td><td class="num">${fmt(m.pos,4)}</td>
+  <td class="num ${m.supply&&Math.abs(m.pos/m.supply-1)>0.01?'dn':'up'}">${m.supply?(m.pos/m.supply).toFixed(4):'—'}</td><td class="num">${m.p?'$'+fmt(m.supply*m.p):'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Loading…</td></tr>';
+ if(vault&&$('hla'))vault.hlAccount().then(a=>{$('hla').textContent=a}).catch(()=>{})};
+const feed=async()=>{const el=$('feed');if(!el||!vault)return;
+ try{const n=Number(await vault.requestCount());if(!n){el.innerHTML='<div class="empty">No activity yet.</div>';return}
+  const ids=[...Array(Math.min(n,25)).keys()].map(i=>n-1-i);const rs=await Promise.all(ids.map(i=>vault.getRequest(i)));
+  el.innerHTML=rs.map((r,i)=>{const sym=E.decodeBytes32String(r.market),mint=Number(r.kind)===0,asset=Number(r.asset)===0?'HYPE':'USDC';
+   const amt=mint?fmt(+E.formatUnits(r.amountIn,asset==='HYPE'?18:6),asset==='HYPE'?4:2)+' '+asset:fmt(+E.formatEther(r.amountIn),4)+' e'+esc(sym);
+   const st=['','Pending','Filled','Cancelled'][Number(r.status)]||'';
+   return `<div class="row"><span><b>${mint?'Mint':'Redeem'}</b> e${esc(sym)} · <span class="num">${amt}</span></span><span class="k">${short(r.user)} · ${st} · ${new Date(Number(r.createdAt)*1000).toLocaleString()}</span></div>`}).join('')}
+ catch(e){el.innerHTML='<div class="empty">Could not read the vault right now.</div>'}};
+const portfolio=async()=>{const el=$('pf');if(!el)return;if(!acct){el.innerHTML='<div class="empty">Connect your wallet to see your tokens.</div>';return}
+ try{const held=await Promise.all(T.filter(m=>m.token).map(async m=>({m,b:+E.formatEther(await new E.Contract(m.token,ERC,rpc).balanceOf(acct))})));
+  const has=held.filter(x=>x.b>0);const total=has.reduce((s,x)=>s+(x.m.p||0)*x.b,0);
+  el.innerHTML=`<div class="k">Total value</div><div class="v">$${fmt(total)}</div>`+(has.length?has.map(({m,b})=>`<div class="row" style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)"><div class="tk">${LOGO(m.h,m.col)}<b>e${m.h}</b></div><span class="num">${fmt(b,4)} · $${fmt(b*(m.p||0))}</span></div>`).join(''):'<div class="empty">No Herms tokens in '+short(acct)+' yet.</div>')}
+ catch(e){el.innerHTML='<div class="empty">Could not read balances right now.</div>'}};
+const chart=async h=>{const el=$('ch');if(!el)return;
+ try{const now=Date.now(),c=await post({type:'candleSnapshot',req:{coin:'xyz:'+h,interval:'15m',startTime:now-864e5,endTime:now}});
+  const a=c.map(k=>+k.c);if(a.length<2)throw 0;const W=el.clientWidth,H=el.clientHeight,mn=Math.min(...a),mx=Math.max(...a),r=(mx-mn)||1;
+  const pts=a.map((y,i)=>`${(i/(a.length-1)*W).toFixed(1)},${(10+(1-(y-mn)/r)*(H-20)).toFixed(1)}`).join(' ');const col=a[a.length-1]>=a[0]?'#1f8a5b':'#c2414b';
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2"/></svg>`}
+ catch(e){el.innerHTML='<div class="empty">Chart unavailable.</div>'}};
+
+/* ---------- router ---------- */
+const route=()=>{const hsh=(location.hash||'#markets').slice(1);const [page,arg]=hsh.split('-');const v=V[page]?page:'markets';
+ document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='token'?'markets':v)));
+ if(v!=='markets'||true)document.querySelectorAll('.tabs a').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
+ $('view').innerHTML=v==='token'?V.token(arg):V[v]();if(v==='token')window.scrollTo(0,0);
+ if(v==='markets')rows();if(v==='backing')backing();if(v==='tape')feed();if(v==='portfolio')portfolio();if(v==='token')chart(arg);};
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;route();return}
+ const tr=e.target.closest('tr[data-h]');if(tr)location.hash='token-'+tr.dataset.h});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;rows()}});
+window.addEventListener('hashchange',route);
+
+/* ---------- wallet ---------- */
+const setAcct=a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a||'')?a:null;$('conn').textContent=acct?short(acct):'Connect wallet';if((location.hash||'').startsWith('#portfolio'))portfolio()};
+$('conn').onclick=async()=>{if(!eth){alertBox();return}
+ try{const a=await eth.request({method:'eth_requestAccounts'});
+  if((await eth.request({method:'eth_chainId'}))!==CHAIN.chainId){try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN.chainId}]})}catch(e){if(e&&e.code===4902)await eth.request({method:'wallet_addEthereumChain',params:[CHAIN]})}}
+  setAcct(a[0])}catch(e){}};
+const alertBox=()=>{const v=$('view');const d=document.createElement('p');d.className='note';d.textContent='No wallet found. Open this page in your wallet app browser.';v.prepend(d)};
+if(eth){eth.on?.('accountsChanged',a=>setAcct(a[0]));eth.request({method:'eth_accounts'}).then(a=>a&&a[0]&&setAcct(a[0])).catch(()=>{})}
+
+/* ---------- start ---------- */
+route();
+const refresh=async()=>{await Promise.all([pull(),chain()]);const h=(location.hash||'#markets').slice(1);
+ if(h.startsWith('markets')||!h)rows();else if(h.startsWith('backing'))backing();else if(h.startsWith('unlocks'))route()};
+refresh();setInterval(refresh,10000);
+}
+</script>
+</body>
+</html>
