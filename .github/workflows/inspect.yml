@@ -1,0 +1,38 @@
+name: inspect
+
+# Read-only status check: vault reserves on Elysium and the Hyperliquid account's xyz positions.
+on:
+  workflow_dispatch:
+    inputs:
+      hl_account:
+        description: "Hyperliquid account address"
+        required: true
+
+env:
+  VAULT: "0x123fa5d1206D249bBa12bC398F5F1a16A53C4345"
+  RPC: "https://rpc.elysium.kinetiq.xyz"
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Vault
+        run: |
+          echo "requests: $(cast call $VAULT 'requestCount()(uint256)' --rpc-url $RPC)"
+          echo "hlAccount: $(cast call $VAULT 'hlAccount()(address)' --rpc-url $RPC)"
+          echo "reserves(NVDA) supply,position,account:"
+          cast call $VAULT 'reserves(bytes32)(uint256,uint256,address)' $(cast format-bytes32-string NVDA) --rpc-url $RPC
+          echo "request 0:"
+          cast call $VAULT 'getRequest(uint256)((address,bytes32,uint8,uint8,uint8,uint64,uint256,uint256))' 0 --rpc-url $RPC
+      - name: Hyperliquid
+        run: |
+          A="${{ github.event.inputs.hl_account }}"
+          for dex in "" "xyz"; do
+            echo "== clearinghouseState dex='$dex'"
+            curl -s https://api.hyperliquid.xyz/info -H 'content-type: application/json' \
+              -d "{\"type\":\"clearinghouseState\",\"user\":\"$A\",\"dex\":\"$dex\"}" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("accountValue", d.get("marginSummary",{}).get("accountValue")); [print(p["position"]["coin"], p["position"]["szi"], p["position"].get("entryPx")) for p in d.get("assetPositions",[])]'
+          done
+          echo "== recent fills"
+          curl -s https://api.hyperliquid.xyz/info -H 'content-type: application/json' \
+            -d "{\"type\":\"userFills\",\"user\":\"$A\"}" | python3 -c 'import json,sys; [print(f["coin"], f["side"], f["sz"], f["px"], f["dir"]) for f in json.load(sys.stdin)[:10]]'
