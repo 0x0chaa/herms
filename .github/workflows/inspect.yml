@@ -19,6 +19,9 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
       - name: Vault
         run: |
+          for v in 0x123fa5d1206D249bBa12bC398F5F1a16A53C4345 0x01A3bd5c8088DA3C5E545a0017960067Ce6A9bCe; do
+            echo "vault $v owner: $(cast call $v 'owner()(address)' --rpc-url $RPC) pending: $(cast call $v 'pendingOwner()(address)' --rpc-url $RPC)"
+          done
           echo "requests: $(cast call $VAULT 'requestCount()(uint256)' --rpc-url $RPC)"
           echo "hlAccount: $(cast call $VAULT 'hlAccount()(address)' --rpc-url $RPC)"
           echo "reserves(NVDA) supply,position,account:"
