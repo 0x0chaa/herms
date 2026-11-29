@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brisk trading-floor confidence, plain words, numbers first.
+   IDEA: an exchange ticker tape — prices run across the page like printed tape.
+   PICTURE: the working mint ticket, large, with a live tape band above it.
+   COLOUR and TYPE: cobalt field, white, coral accent; Archivo 800 titles, tabular numbers.
+   LAYOUT: tape band → title → mint ticket + market list → reserves → how it works → API → risks → footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0b1230,#eef1ff);--mut:light-dark(#4a5378,#a8b0d6);--line:light-dark(#dfe3f3,#22305e);--card:light-dark(#f4f6ff,#111b45);--co:#1a3cff;--co2:light-dark(#e7ecff,#18266a);--ac:#ff5a36;--up:light-dark(#0a7d4f,#45d69a);--dn:light-dark(#c4321a,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+/* hero: banknote engraving — guilloché lines + engraved bell */
+.hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;flex-direction:column;color:#fff;background:#2a070c}
+.hero:after{content:"";position:absolute;top:0;right:0;bottom:0;width:auto;aspect-ratio:675/1200;background:url(hero.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#1a0407b3,transparent 25%);pointer-events:none}
+@media(max-width:800px){.hero:after{width:100%;aspect-ratio:auto;background-position:center bottom;-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 80%);mask-image:linear-gradient(180deg,transparent 30%,#000 80%)}}
+.guil,.bell{display:none}.guil{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.bell{position:absolute;right:-4%;bottom:40px;height:88%;max-height:760px;aspect-ratio:400/470;opacity:.95}
+@media(max-width:700px){.bell{right:-30%;height:66%;opacity:.55}}
+.pill{position:relative;z-index:2;margin:18px max(4vw,14px) 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:#ffffffcc;backdrop-filter:blur(8px);color:#0d1b3d}
+.pill b{display:flex;align-items:center;gap:10px;font:800 26px/1 'Plus Jakarta Sans',Archivo,sans-serif;margin-right:auto;letter-spacing:-.02em}
+.pill svg{flex:none}.rb{white-space:nowrap}
+@media(max-width:600px){.pill{padding-left:16px;gap:8px}.pill b{font-size:21px}.pill .rb{padding:0 18px;font-size:16px}.xb{width:44px;height:44px}}
+.xb{width:48px;height:48px;border-radius:50%;border:2px solid #3b2a7a;display:grid;place-items:center;color:#0d1b3d}
+.rb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 18px 'Plus Jakarta Sans',Archivo,sans-serif;text-decoration:none;color:#fff;border:3px solid transparent;background:linear-gradient(#1c1e24,#2a2d35) padding-box,linear-gradient(90deg,#f7d86b,#7ee8a9,#6fa8ff,#c38cff) border-box}
+.hcopy{position:relative;z-index:2;padding:clamp(40px,8vh,100px) max(5vw,20px) 30px;max-width:760px;flex:1}
+.hcopy h1{font:700 clamp(48px,9vw,96px)/1.02 'Plus Jakarta Sans',Archivo,sans-serif;letter-spacing:-.035em;background:linear-gradient(90deg,#f6ece0,#f0c3c0 55%,#e88a92);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:28px}
+.hcopy p{font-size:clamp(18px,2.2vw,22px);line-height:1.45;color:#fff;max-width:34ch;margin-bottom:34px;text-shadow:0 1px 12px #1a040799}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.b1{display:inline-flex;align-items:center;min-height:64px;padding:0 44px;border-radius:999px;font:700 20px 'Plus Jakarta Sans',sans-serif;text-decoration:none;color:#3a0c14;background:linear-gradient(90deg,#f8ede4,#f4d9d6)}
+.cta .rb{min-height:64px;padding:0 40px;font-size:20px}
+.tape{position:relative;z-index:2;overflow:hidden;white-space:nowrap;background:linear-gradient(0deg,#1a0407e6,#1a040766)}
+.tape div{display:inline-block;padding:18px 0;animation:run 45s linear infinite}
+.tape span{display:inline-flex;align-items:center;gap:10px;margin-right:48px;font:700 22px 'Plus Jakarta Sans',sans-serif}
+.tape em{font:400 22px 'Plus Jakarta Sans',sans-serif;font-style:normal;opacity:.9}
+.tape i{font:500 15px 'JetBrains Mono',monospace;font-style:normal}.tape .u{color:#b5ffd8}.tape .d{color:#ffc9bd}
+.tape .lg{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo;color:#fff;border:2px solid #ffffffaa}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape div{animation:none}}
+#mint h2{margin-bottom:6px}#mint .lead{color:var(--mut);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ticket{background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 var(--ac)}
+.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:12px;margin-bottom:18px}
+.tabs button{flex:1}
+button,.btn{font:600 16px Archivo,sans-serif;min-height:44px;border-radius:10px;border:0;cursor:pointer;padding:0 16px;background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.tabs button[aria-pressed=true]{background:var(--co);color:#fff}
+label{display:block;font-size:14px;color:var(--mut);margin:0 0 6px}
+.field{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.field input{flex:1;font:700 26px Archivo,sans-serif;border:0;background:transparent;color:var(--ink);width:100%}
+.field select,.field .unit{font:700 16px Archivo,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;padding:0 10px}
+.field .unit{display:flex;align-items:center}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);padding:4px 0}
+.row b{color:var(--ink);font-weight:600}
+.go{width:100%;background:var(--ac);color:#fff;font-size:18px;margin-top:14px;min-height:52px}
+.go:disabled{opacity:.5;cursor:not-allowed}
+.msg{min-height:22px;font-size:14px;margin-top:10px}
+.mk{background:var(--card);border-radius:18px;padding:8px}
+.mk button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;align-items:center;padding:10px 12px;min-height:60px}
+.mk button[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--co)}
+.logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.mk small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.px{text-align:right}.chg{font-size:13px}
+.soon{padding:10px 14px;color:var(--mut);font-size:14px}
+.fig{position:relative;height:120px;margin:4px 0 12px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.res{background:var(--co2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.r,th.r{text-align:right}
+.ok{color:var(--up);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:4px solid var(--co);padding-top:14px}
+.steps h3{margin:0 0 6px;font-size:20px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.facts span{background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600}
+pre{background:#0b1230;color:#dfe5ff;border-radius:14px;padding:18px;font:14px/1.6 'JetBrains Mono',monospace}
+.copy{background:var(--co);color:#fff;margin-bottom:10px}
+.risk{background:var(--ac);color:#fff}
+.risk ul{margin:0;padding-left:20px;max-width:75ch}.risk li{margin-bottom:8px}
+footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* unlock ladder */
+.unl{background:light-dark(#e3f6f8,#07102e);padding:clamp(20px,3vw,40px) max(3vw,10px)}
+.unl .in{max-width:880px;margin:0 auto;border-radius:6px;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px);color:#eef1ff;background:repeating-linear-gradient(-28deg,transparent 0 22px,#ffffff10 22px 23.5px),#0c0f3a}
+.unl .eb{color:#79e0c8;font-weight:600;margin-bottom:10px}
+.unl h2{font:700 clamp(34px,6vw,56px)/1.06 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin-bottom:22px;color:#fff}
+.unl .lead2{font-size:clamp(17px,2.2vw,21px);color:#c9cdea;max-width:42ch;margin-bottom:36px}
+.mc small{display:block;color:#aab0d8;font-size:17px}
+.mc .big{font:700 clamp(48px,9vw,72px)/1.1 'JetBrains Mono',monospace;letter-spacing:-.04em;margin:6px 0}
+.mc .pct{color:#7fe0c8;font-size:19px;margin-bottom:24px}
+.nx{color:#aab0d8;font-size:18px;margin-bottom:12px}.nx b{color:#fff}
+.bar{height:18px;border-radius:999px;background:#ffffff14;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3f8fd8,#79e6c8)}
+.togo{font:15px 'JetBrains Mono',monospace;color:#aab0d8;margin:14px 0 34px}
+.ms{display:grid;gap:22px}
+.ms article{border-radius:28px;padding:26px 28px;background:#ffffff0d;border:1px solid #ffffff12}
+.ms article.on{background:#14244f;border-color:#79e0c8aa}
+.ms article.lk{opacity:.62}
+.ms header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.ms .lg2{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 17px Archivo;color:#fff;flex:none}
+.ms h3{margin:0;font:700 24px 'Plus Jakarta Sans',sans-serif}.ms header small{display:block;color:#aab0d8;font-size:17px}
+.ms .lock{margin-left:auto;flex:none}
+.ms .at{font-size:20px;color:#c9cdea;margin-bottom:16px}.ms .at b{font:700 26px 'JetBrains Mono',monospace;color:#fff;letter-spacing:-.03em}
+.ms .bar{height:12px;margin-bottom:16px}
+.ms .st{font-size:18px;color:#aab0d8}.ms .on .st{color:#79e0c8}.ms .done .st{color:#a6ef6a}
+.ucta{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin:44px 0 30px}
+.ucta .rb{min-height:64px;padding:0 34px;font-size:20px}
+.rbw{display:inline-flex;align-items:center;min-height:64px;padding:0 34px;border-radius:999px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#0c0f3a;border:3px solid transparent;cursor:pointer;background:linear-gradient(#fff,#eef0f6) padding-box,linear-gradient(90deg,#f7d86b,#7ee8a9,#6fa8ff,#c38cff) border-box}
+.unl .fine{color:#9aa0c8;font-size:15px;max-width:60ch;margin:0}
+
+/* fixed pill nav */
+.pill{position:fixed;top:0;left:0;right:0;z-index:50;margin:14px max(3vw,10px) 0;box-shadow:0 8px 30px #0b1f5c26}
+.hero{padding-top:84px}
+/* light sections */
+.lt{background:linear-gradient(180deg,#f5f7ff,#eef3ff);color:#0d1b3d;padding:clamp(40px,6vw,80px) max(4vw,14px)}
+.lt .in2{max-width:880px;margin:0 auto}
+.lt h2{font:500 clamp(36px,6.5vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#0d1b3d;margin-bottom:30px}
+.fc{border-radius:44px;padding:clamp(28px,5vw,52px) clamp(22px,5vw,56px) 40px;margin-top:36px;background:linear-gradient(160deg,#dcf3ff,#e6e8fb 60%,#e9e4fb);position:relative}
+.fc .t{font:500 clamp(26px,4.6vw,40px)/1.4 'Plus Jakarta Sans',sans-serif;color:#4f5d84;max-width:15em;margin:0 0 36px;padding-right:64px}.fc .t b{color:#0d1b3d;font-weight:700}
+.arw{position:absolute;top:clamp(24px,4vw,44px);right:clamp(20px,4vw,48px);width:56px;height:56px;border-radius:50%;border:1.5px solid #a99ce8;display:grid;place-items:center;color:#4a3bb0;text-decoration:none;font-size:22px}
+.qc{background:#fff;border-radius:28px;padding:26px 28px 18px;max-width:440px;margin:0 auto;box-shadow:0 20px 50px #5a6ad022}
+.qc .h{display:flex;align-items:center;gap:12px;font:600 19px 'Plus Jakarta Sans',sans-serif}.qc .h span:last-child{margin-left:auto;font:15px 'JetBrains Mono',monospace}
+.qc .lg3{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 11px Archivo}
+.qc .p{font:600 clamp(36px,7vw,48px)/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin:8px 0 10px}
+.qc svg{width:100%;height:90px;display:block}
+.prs{position:relative;display:flex;justify-content:space-between;gap:10px;margin-top:-8px;flex-wrap:wrap}
+.prs span{background:#ffffffcc;border:1px solid #d8dcf5;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#2d3566;box-shadow:0 6px 20px #6fa8ff22}
+.up{color:#2f9e6f}.dn{color:#c2414b}
+.aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#ffffff0c 9px 10px),linear-gradient(180deg,#11284f,#1d3a68 70%,#2a4f80)}
+.aft h2{font:500 clamp(36px,6.5vw,58px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin-bottom:24px;color:#fff}
+.aft p{font-size:clamp(18px,2.4vw,22px);color:#d6def2;max-width:30ch}
+.when{display:flex;flex-wrap:wrap;gap:18px 40px;margin:30px 0 34px;font:600 22px 'Plus Jakarta Sans',sans-serif;color:#cdf7e6}
+.when span{display:flex;align-items:center;gap:12px}
+.moon{display:block;width:100%;height:auto;margin-top:10px}
+.lst{position:relative;max-width:880px;margin:0 auto;display:grid;gap:30px;padding:30px 0}
+.lst:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:120px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#b7b9f04d 0 1px,transparent 1px 4px);border-radius:60px}
+.lst div{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 14px 40px #5a6ad01c;width:min(680px,92%)}
+.lst div:nth-child(even){margin-left:auto}
+.lst b{font:700 20px 'Plus Jakarta Sans',sans-serif}.lst em{font-style:normal;color:#2d3566;font-size:18px}
+.lst .q{margin-left:auto;font:16px 'JetBrains Mono',monospace;white-space:nowrap;text-align:right}
+.lst .lg3{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px Archivo;flex:none}
+.stt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;margin-top:40px}
+.stt b{display:block;font:500 clamp(50px,10vw,96px)/1 'DM Serif Display',Georgia,serif;letter-spacing:-.03em;background:linear-gradient(90deg,#8a4fd8,#5b4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stt span{display:block;font:500 clamp(20px,3vw,28px)/1.4 'Plus Jakarta Sans',sans-serif;margin-top:12px}
+.chk{max-width:880px;margin:0 auto;border-radius:10px;text-align:center;color:#fff;padding:clamp(40px,7vw,72px) clamp(20px,5vw,48px);background:repeating-radial-gradient(circle at 0 30%,transparent 0 12px,#ffffff0b 12px 13px),linear-gradient(180deg,#0c0f3a 60%,#24407a)}
+.chk h2{font:500 clamp(38px,7vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#fff;margin-bottom:24px}
+.chk p{margin:0 auto 36px;font-size:clamp(18px,2.4vw,22px);color:#d6daf2;max-width:32ch}
+.chk .cta{align-items:center}
+.cw{margin-top:48px;text-align:left;background:#0f1117;border-radius:30px;overflow:hidden}
+.cw .ch{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 26px;border-bottom:1px solid #ffffff14;font:15px 'JetBrains Mono',monospace;color:#9aa0b8}
+.cw pre{margin:0;border-radius:0;background:transparent;padding:22px 26px}
+.cw .copy{margin:0 26px 22px}
+.kw{color:#c38cff}.st2{color:#7fe0c8}.cm{color:#6b7394}
+.own{position:relative;overflow:hidden;padding:clamp(60px,10vw,120px) max(4vw,14px) clamp(40px,6vw,80px);background:repeating-linear-gradient(-24deg,transparent 0 16px,#ffffff10 16px 17px),linear-gradient(135deg,#2a5a98,#3f86c9 50%,#5fc2d6 80%,#7be0c8)}
+.own h2{max-width:880px;margin:0 auto 44px;font:500 clamp(40px,7.5vw,68px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#9be86a,#9fe9e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fm{max-width:880px;margin:0 auto;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#8de08a,#79e0c8 40%,#6fa8ff 70%,#c38cff) border-box;border:12px solid transparent;border-radius:60px 60px 40px 40px;padding:clamp(28px,5vw,52px);color:#0d1b3d}
+.fm h3{font:500 clamp(32px,6vw,46px)/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0 0 30px}
+.fb{display:flex;align-items:center;gap:18px;border:1.5px solid #0d1b3d;border-radius:16px;padding:14px 18px;margin-bottom:20px}
+.fb .lg3{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 14px Archivo;flex:none}
+.fb label{margin:0;font-size:17px;color:#4f5d84}
+.fb select,.fb input{display:block;width:100%;border:0;background:transparent;font:500 22px 'Plus Jakarta Sans',sans-serif;color:#0d1b3d;padding:4px 0;min-height:40px}
+.ro{border:1px solid #d6daf0;background:#f5f7ff;border-radius:16px;padding:16px 22px;margin-bottom:20px}.ro small{display:block;color:#4f5d84;font-size:17px}.ro b{font:500 20px 'JetBrains Mono',monospace}
+.fm p{color:#3d4670;font-size:18px;margin:6px 0 24px}
+.fm .rb{width:100%;min-height:60px;font-size:20px;cursor:pointer}
+.rk{max-width:880px;margin:44px auto 0;background:#e9dcfb;border-radius:44px;padding:clamp(28px,5vw,48px);color:#2d1a5c;font-size:clamp(18px,2.4vw,22px)}
+.rk p{margin:0 0 26px;max-width:none}
+.rk summary{font:700 24px 'Plus Jakarta Sans',sans-serif;color:#7c4fd8;cursor:pointer;list-style:none}.rk summary::-webkit-details-marker{display:none}
+.rk ul{margin:20px 0 0;padding-left:20px;font-size:17px}.rk li{margin-bottom:8px}
+.ft{background:#071530;color:#fff;border-radius:44px 44px 0 0;padding:clamp(40px,6vw,64px) max(5vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.ft .brand{display:flex;align-items:center;gap:12px;font:800 32px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.ft .brand svg{flex:none}.ft h4{margin:0 0 20px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#cdf7e6}
+.ft a{display:block;color:#fff;text-decoration:none;font-size:19px;padding:8px 0}.ft a:hover{text-decoration:underline}
+.ft small{grid-column:1/-1;color:#8b95b8;font-size:14px}
+@media(max-width:600px){.lst .q{font-size:14px}.lst div{padding:18px}.lst em{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+  <svg class="guil" id="guil" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg class="bell" id="bell" viewBox="0 0 400 470" aria-hidden="true"></svg>
+  <div class="pill">
+    <b><img src="logo-dark.png" alt="" width="28" height="40" style="flex:none">Herms</b>
+    <a class="xb" href="https://x.com" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+    <a class="rb" href="#mint">Open app</a>
+  </div>
+  <div class="hcopy">
+    <h1>US stocks, live on Elysium</h1>
+    <p>Mint eNVDA, eGOOGL, eSP500, eXYZ100, eMU and eSNDK with HYPE today, with more opening soon. Every token is backed 1:1 by a live position on Hyperliquid.</p>
+    <div class="cta"><a class="b1" href="#list">See markets</a><a class="rb" href="#mint">Mint stocks</a></div>
+  </div>
+  <div class="tape" aria-label="Latest prices"><div id="tape"></div></div>
+</header>
+
+<section class="unl" id="unlocks">
+  <div class="in">
+    <div class="eb">$HERMS unlocks</div>
+    <h2>Every $HERMS milestone opens a new stock</h2>
+    <p class="lead2">When $HERMS's market cap closes an hour above a milestone, that stock opens on Herms within 48 hours. Its Hyperliquid margin is funded by $HERMS fees.</p>
+    <div class="mc"><small>$HERMS market cap</small><div class="big num" id="mcap"></div><div class="pct" id="mpct"></div></div>
+    <div class="nx" id="nx"></div>
+    <div class="bar"><i id="nbar"></i></div>
+    <div class="togo" id="togo"></div>
+    <div class="ms" id="ms"></div>
+    <div class="ucta">
+      <a class="rb" href="#unlocks" id="buy">Buy $HERMS on Montra</a>
+      <button class="rbw" id="ladder" aria-expanded="false">See the full ladder</button>
+    </div>
+    <p class="fine">$HERMS is the project token, not a stock token: nothing backs it. Milestones count hourly closes only. Market cap and token here are demo values.</p>
+  </div>
+</section>
+
+<section class="lt" id="markets">
+  <div class="in2">
+    <h2>Every big name, one token each</h2>
+    <a class="rb" href="#list" style="min-height:64px;padding:0 36px;font-size:20px">Explore markets</a>
+    <div id="feat"></div>
+  </div>
+</section>
+
+<section class="lt" style="padding-top:0">
+  <div class="aft">
+    <h2>Open when Wall Street isn't</h2>
+    <p>The New York Stock Exchange closes at four. Hyperliquid's stock markets don't, so minting and redeeming never stop.</p>
+    <div class="when">
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#cdf7e6"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg>Nights</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#cdf7e6"><rect x="3" y="5" width="18" height="16" rx="2"/><rect x="7" y="2" width="2" height="5" rx="1"/><rect x="15" y="2" width="2" height="5" rx="1"/></svg>Weekends</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#cdf7e6"><path d="M4 21l5-13 8 8z"/><circle cx="17" cy="5" r="1.6"/><circle cx="20" cy="10" r="1.3"/><circle cx="13" cy="3" r="1.2"/></svg>Holidays</span>
+    </div>
+    <a class="rbw" href="#mint" style="text-decoration:none">Mint after hours</a>
+    <svg class="moon" id="moon" viewBox="0 0 600 340" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section class="lt" id="list" style="padding-top:20px">
+  <div class="lst" id="lst"></div>
+  <p class="note" style="text-align:center;color:#4f5d84">Sample prices, updated every few seconds in this demo.</p>
+</section>
+
+<section class="lt" style="background:linear-gradient(180deg,#eef9fb,#f3f2ff)">
+  <div class="in2">
+    <h2 style="margin-bottom:24px">Billions already trade on these markets</h2>
+    <p style="font-size:clamp(18px,2.4vw,21px);color:#2d3566">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Elysium as tokens you hold in your own wallet.</p>
+    <div class="stt">
+      <div><b>$2.1B</b><span>open on these markets</span></div>
+      <div><b>$248M</b><span>traded in 24 hours</span></div>
+      <div><b>34</b><span>stocks and indexes</span></div>
+      <div><b>24/7</b><span>minting hours</span></div>
+    </div>
+    <p class="note" style="color:#4f5d84;margin-top:26px">Figures here are sample values for the demo.</p>
+  </div>
+</section>
+
+<section class="lt" id="api" style="padding-top:0">
+  <div class="chk">
+    <h2>Check the backing yourself</h2>
+    <p>Every vault answers one call: tokens out, shares held on Hyperliquid, and the account that holds them.</p>
+    <div class="cta"><a class="b1" href="#reserves">Open reserves</a><a class="rb" href="#code" style="min-height:64px;padding:0 40px;font-size:20px">Developer API</a></div>
+    <div class="cw">
+      <div class="ch"><span>check-backing.ts</span><span>viem · Elysium 99901</span></div>
+      <pre id="code"><span class="kw">import</span> { createPublicClient, http } <span class="kw">from</span> <span class="st2">"viem"</span>;
+
+<span class="kw">const</span> client = createPublicClient({ transport: http(ELYSIUM_RPC) });
+<span class="kw">const</span> r = <span class="kw">await</span> client.readContract({
+  address: VAULT_bNVDA, abi, functionName: <span class="st2">"reserves"</span>,
+});
+<span class="cm">// r.supply   → tokens out on Elysium</span>
+<span class="cm">// r.position → shares held on Hyperliquid</span>
+<span class="cm">// r.account  → the account that holds them</span></pre>
+      <button class="copy" id="cp">Copy example</button>
+    </div>
+  </div>
+</section>
+
+<section class="band res" id="reserves">
+  <div class="wrap">
+    <h2>Reserves: every token has a position behind it</h2>
+    <p>Token supply on Elysium compared with position size on Hyperliquid. Anyone can verify it by reading the <code>reserves()</code> function on the vault.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Token</th><th class="r">Supply</th><th class="r">HL position</th><th class="r">Ratio</th><th>Status</th></tr></thead><tbody id="resT"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>Pay HYPE</h3><p>Pick a stock or index, enter a HYPE amount, and set your price limit.</p></div>
+      <div><h3>Filled in ~1 second</h3><p>The vault opens a position on Hyperliquid through trade.xyz. If the price moves past your limit, your HYPE comes back in full.</p></div>
+      <div><h3>Tokens in your wallet</h3><p>Hold them, use them in Elysium DeFi, or redeem to HYPE 24/7.</p></div>
+    </div>
+    <div class="facts"><span>0.10% fee</span><span>24/7, weekends included</span><span>Backing 1:1</span><span>Chain ID 99901</span></div>
+  </div>
+</section>
+
+<section class="own" id="mint">
+  <h2>Own the market after the bell</h2>
+  <div class="fm">
+    <h3>Mint your first token</h3>
+    <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1"><label for="qSym">Market</label><select id="qSym"></select></div></div>
+    <div class="fb"><span class="lg3" style="background:#0f3d36;color:#97fce4">H</span><div style="flex:1"><label for="qAmt">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" value="25"></div></div>
+    <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
+    <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
+    <div class="ro"><small>HYPE price</small><b class="num" id="qHp"></b></div>
+    <p>0.10% fee. Your order fills on Hyperliquid in about a second; if the price moves past your limit, your HYPE comes back.</p>
+    <button class="rb" id="qGo">Mint now</button>
+    <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#3d4670"></div>
+  </div>
+  <div class="rk">
+    <p>Tokens track Hyperliquid perpetuals, not shares at a broker. No votes, no dividends. Not available to US persons.</p>
+    <details><summary>Read the risks ›</summary><ul>
+      <li>Holding cost follows the hourly funding rate.</li>
+      <li>Margin sits in a single Hyperliquid account held by the team.</li>
+      <li>Contracts are still in testing.</li>
+      <li>$HERMS is the project token and nothing backs it.</li>
+    </ul></details>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="brand"><img src="logo-light.png" alt="" width="34" height="50" style="flex:none">Herms</div>
+  <div><h4>Markets</h4><a href="#mint">eNVDA</a><a href="#mint">eXYZ100</a><a href="#mint">eSP500</a><a href="#mint">eGOOGL</a><a href="#list">All markets</a><a href="#unlocks">Next unlocks</a></div>
+  <div><h4>Backing</h4><a href="#reserves">Reserves</a><a href="#how">How minting works</a><a href="#api">Developer API</a></div>
+  <div><h4>Built on</h4><a href="#top">Elysium</a><a href="https://hyperliquid.xyz">Hyperliquid</a><a href="https://trade.xyz">trade.xyz</a></div>
+  <small>© 2026 Herms · demo project. Prices, figures and tokens on this page are sample values.</small>
+</footer>
+
+
+<script>
+{
+const M=[
+ {s:'eNVDA',n:'NVIDIA',p:182.40,c:1.82,col:'#2f9e44',sup:1204.55},
+ {s:'eGOOGL',n:'Alphabet',p:241.15,c:-0.64,col:'#1a73e8',sup:860.10},
+ {s:'eSP500',n:'S&P 500 index',p:6712.30,c:0.41,col:'#0b1230',sup:142.88},
+ {s:'eXYZ100',n:'Tech 100 index',p:24480.90,c:0.77,col:'#7048e8',sup:38.20},
+ {s:'eMU',n:'Micron',p:118.62,c:-1.21,col:'#e8590c',sup:2310.00},
+ {s:'eSNDK',n:'Sandisk',p:64.05,c:2.36,col:'#c2255c',sup:3980.40}
+];
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+let hype=38.40,mode='mint',sel=0,bal={HYPE:200};M.forEach(m=>bal[m.s]=0);
+try{const b=JSON.parse(localStorage.getItem('herms-bal-hype')||'null');if(b)bal=Object.assign(bal,b)}catch(e){}
+const save=()=>{try{localStorage.setItem('herms-bal-hype',JSON.stringify(bal))}catch(e){}};
+
+const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}">${m.s.slice(1,3)}</b>${m.s} <em class="num">${m.p.toFixed(2)}</em><i class="${m.c>=0?'u':'d'}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</i></span>`).join('');$('tape').innerHTML=h+h};
+/* guilloché background: layered sine waves like banknote security print */
+{let p='';const W=1200,H=900;for(let k=0;k<46;k++){let d='';const y0=k*22-60,a=18+9*Math.sin(k*.5),f=.006+k*.00008,ph=k*.35;for(let x=0;x<=W;x+=12){const y=y0+a*Math.sin(x*f+ph)+x*.18;d+=(x?'L':'M')+x+' '+y.toFixed(1)}p+=`<path d="${d}"/>`}
+ const g=$('guil');g.setAttribute('viewBox','0 0 1200 900');g.innerHTML=`<g fill="none" stroke="#dbe9ff" stroke-width=".8">${p}</g>`}
+/* engraved bell: hatch lines clipped to the bell, heavier hatching in the shadow side */
+{const body='M200 52C148 52 118 92 116 150L110 266C106 326 78 356 44 388L356 388C322 356 294 326 290 266L284 150C282 92 252 52 200 52Z';
+ let h='',s='',c='';for(let y=40;y<470;y+=4.2)h+=`<path d="M0 ${y.toFixed(1)}Q200 ${(y+10).toFixed(1)} 400 ${y.toFixed(1)}"/>`;
+ for(let x=-400;x<400;x+=5.5)s+=`<path d="M${x} 470L${x+400} 0"/>`;
+ for(let r=6;r<120;r+=7)c+=`<ellipse cx="200" cy="396" rx="${160-r*0}" ry="${24}" transform="translate(0 ${r*.0})" />`;
+ $('bell').innerHTML=`<defs><clipPath id="cb"><path d="${body}"/><ellipse cx="200" cy="392" rx="164" ry="24"/></clipPath><clipPath id="cs"><path d="M262 60C300 120 300 220 300 280S330 360 360 392L200 420L240 60Z"/><path d="M40 392C70 360 100 330 108 270L118 150C120 110 134 80 160 64L120 100L80 380Z"/></clipPath><clipPath id="ck"><circle cx="200" cy="432" r="26"/></clipPath><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".55"/><stop offset=".45" stop-color="#9fd0ff" stop-opacity=".05"/><stop offset="1" stop-color="#0b1f5c" stop-opacity=".45"/></linearGradient></defs>
+ <path d="M178 54C176 18 224 18 222 54" fill="none" stroke="#0f2a6e" stroke-width="10"/><path d="M178 54C176 18 224 18 222 54" fill="none" stroke="#7fb6ef" stroke-width="2"/>
+ <g clip-path="url(#ck)"><rect x="160" y="400" width="80" height="70" fill="#1d4a9a"/><g stroke="#5f9be0" stroke-width="1.3">${h}</g></g><circle cx="200" cy="432" r="26" fill="none" stroke="#0b1f5c" stroke-width="3"/>
+ <g clip-path="url(#cb)"><rect width="400" height="470" fill="#2f6cc0"/><g fill="none" stroke="#0e2b70" stroke-width="1.4">${h}</g><rect width="400" height="470" fill="url(#gl)"/></g>
+ <g clip-path="url(#cs)"><g clip-path="url(#cb)"><g stroke="#0b1f5c" stroke-width="1.6">${s}</g></g></g>
+ <path d="${body}" fill="none" stroke="#0b1f5c" stroke-width="3"/><ellipse cx="200" cy="390" rx="160" ry="22" fill="none" stroke="#0b1f5c" stroke-width="3"/><ellipse cx="200" cy="384" rx="150" ry="16" fill="none" stroke="#9fd0ff" stroke-width="1.2" opacity=".7"/>
+ <path d="M150 120C146 180 142 260 132 320" fill="none" stroke="#cfe6ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`}
+const res=()=>{$('resT').innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class="r num">${fmt(m.sup)}</td><td class="r num">${fmt(m.sup)}</td><td class="r num">1.0000</td><td class="ok">Backed</td></tr>`).join('')};
+
+$('cp').onclick=()=>{navigator.clipboard.writeText($('code').textContent).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy it from the box'});setTimeout(()=>$('cp').textContent='Copy example',1800)};
+
+setInterval(()=>{M.forEach(m=>{const d=(Math.random()-0.5)*0.0016;m.p*=1+d;m.c+=d*100});tape()},4000);
+tape();res();
+/* unlock ladder (demo values) */
+const L=[
+ {s:'eNVDA',n:'NVIDIA',t:10e3,col:'#2f9e44'},{s:'eXYZ100',n:'Tech 100 index',t:20e3,col:'#7048e8'},
+ {s:'eSP500',n:'S&P 500 index',t:40e3,col:'#0b1230'},{s:'eSNDK',n:'Sandisk',t:70e3,col:'#c2255c'},
+ {s:'eGOOGL',n:'Alphabet',t:90e3,col:'#1a73e8'},{s:'eMU',n:'Micron',t:110e3,col:'#e8590c'},
+ {s:'eAMZN',n:'Amazon',t:150e3,col:'#f08c00'},{s:'eMSFT',n:'Microsoft',t:250e3,col:'#1971c2'},
+ {s:'eAMD',n:'AMD',t:400e3,col:'#c92a2a'},{s:'eCOIN',n:'Coinbase',t:600e3,col:'#3b5bdb'},
+ {s:'eHOOD',n:'Robinhood',t:800e3,col:'#2b8a3e'},{s:'ePLTR',n:'Palantir',t:1e6,col:'#343a40'},
+ {s:'eTSLA',n:'Tesla',t:1.5e6,col:'#e03131'},{s:'eAAPL',n:'Apple',t:2.5e6,col:'#495057'},{s:'eMETA',n:'Meta',t:4e6,col:'#1c7ed6'}];
+let mcap=112400,open0=1077900/1e6,full=false;
+const k=v=>v>=1e6?'$'+(+(v/1e6).toFixed(2))+'M':'$'+(+(v/1e3).toFixed(1))+'K';
+const lockI='<svg class="lock" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#aab0d8" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+const okI='<svg class="lock" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a6ef6a" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>';
+const ladder=()=>{
+ const ni=L.findIndex(x=>mcap<x.t),nx=L[ni];
+ $('mcap').textContent=k(mcap);$('mpct').textContent='+'+((mcap/6934-1)*100).toFixed(1)+'% today';
+ if(nx){$('nx').innerHTML=`Next: <b>${nx.s}</b> at ${k(nx.t)}`;$('nbar').style.width=(mcap/nx.t*100).toFixed(1)+'%';$('togo').textContent=k(nx.t-mcap)+' to go'}
+ else{$('nx').textContent='Every listed milestone is open';$('nbar').style.width='100%';$('togo').textContent=''}
+ const ni2=L.findIndex(x=>mcap<x.t),st=Math.max(0,(ni2<0?L.length:ni2)-2);const show=full?L:L.slice(st,st+5);
+ $('ms').innerHTML=show.map((x,i)=>{const done=mcap>=x.t,on=x===L[ni],pc=Math.min(100,mcap/x.t*100);
+  return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${x.s.slice(1,3)}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">at <b>${k(x.t)}</b></div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Herms':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
+};
+$('ladder').onclick=()=>{full=!full;$('ladder').setAttribute('aria-expanded',full);$('ladder').textContent=full?'Show fewer':'See the full ladder';ladder()};
+$('buy').onclick=e=>{e.preventDefault();$('buy').textContent='Demo only, no live token';setTimeout(()=>$('buy').textContent='Buy $HERMS on Montra',2000)};
+setInterval(()=>{mcap=Math.max(20000,mcap*(1+(Math.random()-0.42)*0.02));ladder()},3000);
+ladder();
+
+/* feature cards, list, moon, quick mint */
+const ex={eNVDA:'1 NVDA long',eXYZ100:'1 XYZ100 long',eSP500:'1 SP500 long'};
+const F=[{i:0,t:'the most traded stock on Hyperliquid, now a token on Elysium.'},{i:3,t:'the tech-100 index in one token, priced every second.'},{i:6,t:'mint it at 3 a.m. if you like.',x:{s:'eTSLA',n:'Tesla',p:399.63,c:.11,col:'#e03131'}},{i:2,t:'the whole index, one token.'}];
+const spark=()=>{let v=50,a=[];for(let i=0;i<70;i++){v+=(Math.random()-.5)*7;a.push(v)}a.push(a[a.length-1]+6);const mn=Math.min(...a),mx=Math.max(...a);const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/(mx-mn))*74).toFixed(1)}`);const l=pts[pts.length-1].split(',');return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${pts[0].split(',')[1]}" y2="${pts[0].split(',')[1]}" stroke="#c9cdea" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="#3c9a6a" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#3c9a6a"/></svg>`};
+const feat=()=>{$('feat').innerHTML=F.map(f=>{const m=f.x||M[f.i];return `<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${f.t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${m.s.slice(1,3)}</span><span>${m.n}</span><span class="${m.c>=0?'up':'dn'}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</span></div><div class="p num">$${fmt(m.p)}</div>${spark()}</div><div class="prs"><span>${m.s}</span><span>1 ${m.s.slice(1)} long</span></div></div>`}).join('')};
+const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${m.s.slice(1,3)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">$${fmt(m.p)} <span class="${m.c>=0?'up':'dn'}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</span></span></div>`}).join('')};
+{let h='';for(let y=0;y<340;y+=3.2)h+=`<line x1="0" y1="${y}" x2="600" y2="${y}"/>`;let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
+ $('moon').innerHTML=`<defs><clipPath id="mc"><path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z"/></clipPath><clipPath id="hc"><path d="M0 340L0 250Q150 180 300 200T600 230L600 340Z"/></clipPath></defs>
+ <g clip-path="url(#hc)"><g fill="none" stroke="#c38cff" stroke-opacity=".5" stroke-width="1">${r}</g><g stroke="#7fe0c8" stroke-opacity=".35" stroke-width="1">${h}</g></g>
+ <g clip-path="url(#mc)"><rect width="600" height="340" fill="#e9dcfb"/><g stroke="#6a4fc0" stroke-width="1.2">${h}</g></g>
+ <path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z" fill="none" stroke="#e9dcfb" stroke-width="2"/>
+ ${[[90,60],[180,110],[260,40],[380,90],[560,60],[120,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#cdf7e6"/>`).join('')}`}
+$('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');
+const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);$('qLg').style.background=m.col;$('qLg').textContent=m.s.slice(1,3);$('qOut').textContent=fmt(a*hype*.999/m.p,4)+' '+m.s;$('qPx').textContent='$'+fmt(m.p);$('qHp').textContent='$'+fmt(hype)+' · ≈ $'+fmt(a*hype)+' total'};
+$('qSym').onchange=qc;$('qAmt').oninput=qc;
+$('qGo').onclick=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0);
+ if(!(a>0)){$('qMsg').textContent='Enter a HYPE amount.';return}
+ if(a>bal.HYPE){$('qMsg').textContent='Insufficient demo balance ('+fmt(bal.HYPE,4)+' HYPE).';return}
+ const out=a*hype*.999/m.p;$('qGo').disabled=true;$('qMsg').style.color='#3d4670';$('qMsg').textContent='Sending order to Hyperliquid…';
+ setTimeout(()=>{bal.HYPE-=a;bal[m.s]+=out;m.sup+=out;save();res();$('qGo').disabled=false;$('qMsg').style.color='#2f9e6f';$('qMsg').textContent='Filled: +'+fmt(out,4)+' '+m.s+' · demo balance '+fmt(bal.HYPE,4)+' HYPE'},1000)};
+feat();lst();qc();setInterval(()=>{lst();qc()},4000);
+
+}
+</script>
+</body>
+</html>
