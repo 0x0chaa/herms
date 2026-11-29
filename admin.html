@@ -110,7 +110,7 @@ const load=async()=>{
   const kv=$('kv');kv.innerHTML='';
   [['Owner',owner],['Pending owner',pend===E.ZeroAddress?'none':pend],['Keeper',keeper],['Treasury',treasury],['Hyperliquid account',hl],['Paused',paused?'yes':'no'],['Fee',Number(fee)/100+'%'],['Fees held',fees],['Requests',String(reqs)]].forEach(([k,x])=>{txt(kv,k);txt(kv,x)});
   $('pause').textContent=paused?'Unpause':'Pause';
-  const mks=$('mks');mks.innerHTML='';
+  const mks=document.createElement('div');
   for(let i=0;i<Number(n);i++){const id=await v.marketIds(i),m=await v.markets(id),name=E.decodeBytes32String(id);
    const row=document.createElement('div');row.className='mk';
    const left=document.createElement('div');const b=document.createElement('b');b.textContent='e'+name;left.appendChild(b);
@@ -120,7 +120,8 @@ const load=async()=>{
    const r=document.createElement('div');r.className='row';r.style.flex='0 0 auto';r.append(pill,btn);
    row.append(left,r);mks.appendChild(row)}
   if(!Number(n))mks.textContent='No markets.';
-  gate();
+  $('mks').replaceChildren(...mks.childNodes.length?mks.childNodes:[document.createTextNode('No markets.')]);
+  gate();$('conn').disabled=false;
  }catch(e){msg('Could not read the vault: '+(e.shortMessage||e.message),true)}
 };
 const gate=()=>{
@@ -143,8 +144,9 @@ const connect=async()=>{
 };
 const send=async(label,fn)=>{
  try{msg(label+': confirm in your wallet…');const s=await new E.BrowserProvider(eth).getSigner();const v=new E.Contract(V(),ABI,s);
-  const tx=await fn(v);msg(label+': sending…');await tx.wait();msg(label+': done ✓');await load()}
- catch(e){msg(label+' failed: '+(e.shortMessage||e.message),true)}
+  document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const tx=await fn(v);msg(label+': sending…');await tx.wait();await load();msg(label+': done ✓')}
+ catch(e){msg(label+' failed: '+(e.shortMessage||e.message),true);gate();$('conn').disabled=false}
 };
 $('conn').onclick=connect;$('vsel').onchange=load;
 $('mks').onclick=e=>{const b=e.target.closest('.tog');if(!b)return;const open=b.dataset.open==='1';const name=E.decodeBytes32String(b.dataset.id);
