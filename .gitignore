@@ -3,3 +3,5 @@ contracts/cache/
 contracts/lib/
 contracts/broadcast/
 .env
+keeper/keeper-journal.json
+__pycache__/

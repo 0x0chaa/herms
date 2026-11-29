@@ -1,0 +1,43 @@
+"""Minimal HermsVault ABI used by the keeper. CI checks it against the compiled contract."""
+
+_REQUEST = {
+    "type": "tuple",
+    "name": "",
+    "components": [
+        {"name": "user", "type": "address"},
+        {"name": "market", "type": "bytes32"},
+        {"name": "kind", "type": "uint8"},
+        {"name": "status", "type": "uint8"},
+        {"name": "createdAt", "type": "uint64"},
+        {"name": "amountIn", "type": "uint256"},
+        {"name": "minOut", "type": "uint256"},
+    ],
+}
+
+
+def _fn(name, inputs, outputs=(), mutability="nonpayable"):
+    return {
+        "type": "function",
+        "name": name,
+        "stateMutability": mutability,
+        "inputs": [{"name": n, "type": t} for n, t in inputs],
+        "outputs": list(outputs),
+    }
+
+
+VAULT_ABI = [
+    _fn("requestCount", [], [{"name": "", "type": "uint256"}], "view"),
+    _fn("getRequest", [("id", "uint256")], [_REQUEST], "view"),
+    _fn("feeBps", [], [{"name": "", "type": "uint256"}], "view"),
+    _fn("keeper", [], [{"name": "", "type": "address"}], "view"),
+    _fn("marketCount", [], [{"name": "", "type": "uint256"}], "view"),
+    _fn("marketIds", [("i", "uint256")], [{"name": "", "type": "bytes32"}], "view"),
+    _fn("tokenOf", [("market", "bytes32")], [{"name": "", "type": "address"}], "view"),
+    _fn("fulfillMint", [("id", "uint256"), ("tokensOut", "uint256")]),
+    _fn("fulfillRedeem", [("id", "uint256"), ("hypeOut", "uint256")], mutability="payable"),
+    _fn("cancel", [("id", "uint256")]),
+    _fn("reportPosition", [("market", "bytes32"), ("position", "uint256")]),
+]
+
+MINT, REDEEM = 0, 1
+PENDING = 1
