@@ -12,7 +12,7 @@
    PICTURE: the working mint ticket, large, with a live tape band above it.
    COLOUR and TYPE: cobalt field, white, coral accent; Archivo 800 titles, tabular numbers.
    LAYOUT: tape band → title → mint ticket + market list → reserves → how it works → API → risks → footer. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0b1230,#eef1ff);--mut:light-dark(#4a5378,#a8b0d6);--line:light-dark(#dfe3f3,#22305e);--card:light-dark(#f4f6ff,#111b45);--co:#1a3cff;--co2:light-dark(#e7ecff,#18266a);--ac:#ff5a36;--up:light-dark(#0a7d4f,#45d69a);--dn:light-dark(#c4321a,#ff8a70)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#200101);--ink:light-dark(#200101,#f6ece8);--mut:light-dark(#6f5a5e,#c9a9a4);--line:light-dark(#efe4e2,#4a1520);--card:light-dark(#faf5f2,#2a070c);--co:#5a0f1c;--co2:light-dark(#f6ece8,#3a0c14);--ac:#c2414b;--up:light-dark(#0a7d4f,#45d69a);--dn:light-dark(#c4321a,#ff8a70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -32,12 +32,12 @@ a{color:inherit}
 .guil,.bell{display:none}.guil{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
 .bell{position:absolute;right:-4%;bottom:40px;height:88%;max-height:760px;aspect-ratio:400/470;opacity:.95}
 @media(max-width:700px){.bell{right:-30%;height:66%;opacity:.55}}
-.pill{position:relative;z-index:2;margin:18px max(4vw,14px) 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:#ffffffcc;backdrop-filter:blur(8px);color:#0d1b3d}
+.pill{position:relative;z-index:2;margin:18px max(4vw,14px) 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:#ffffffcc;backdrop-filter:blur(8px);color:#2a070c}
 .pill b{display:flex;align-items:center;gap:10px;font:800 26px/1 'Plus Jakarta Sans',Archivo,sans-serif;margin-right:auto;letter-spacing:-.02em}
 .pill svg{flex:none}.rb{white-space:nowrap}
 @media(max-width:600px){.pill{padding-left:16px;gap:8px}.pill b{font-size:21px}.pill .rb{padding:0 18px;font-size:16px}.xb{width:44px;height:44px}}
-.xb{width:48px;height:48px;border-radius:50%;border:2px solid #3b2a7a;display:grid;place-items:center;color:#0d1b3d}
-.rb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 18px 'Plus Jakarta Sans',Archivo,sans-serif;text-decoration:none;color:#fff;border:3px solid transparent;background:linear-gradient(#1c1e24,#2a2d35) padding-box,linear-gradient(90deg,#f7d86b,#7ee8a9,#6fa8ff,#c38cff) border-box}
+.xb{width:48px;height:48px;border-radius:50%;border:2px solid #5a0f1c;display:grid;place-items:center;color:#2a070c}
+.rb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 18px 'Plus Jakarta Sans',Archivo,sans-serif;text-decoration:none;color:#fff;border:3px solid transparent;background:linear-gradient(#2a070c,#3a0c14) padding-box,linear-gradient(90deg,#f6d8a8,#e8b87c,#e88a92,#c2414b) border-box}
 .hcopy{position:relative;z-index:2;padding:clamp(40px,8vh,100px) max(5vw,20px) 30px;max-width:760px;flex:1}
 .hcopy h1{font:700 clamp(48px,9vw,96px)/1.02 'Plus Jakarta Sans',Archivo,sans-serif;letter-spacing:-.035em;background:linear-gradient(90deg,#f6ece0,#f0c3c0 55%,#e88a92);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:28px}
 .hcopy p{font-size:clamp(18px,2.2vw,22px);line-height:1.45;color:#fff;max-width:34ch;margin-bottom:34px;text-shadow:0 1px 12px #1a040799}
@@ -48,10 +48,18 @@ a{color:inherit}
 .tape div{display:inline-block;padding:18px 0;animation:run 45s linear infinite}
 .tape span{display:inline-flex;align-items:center;gap:10px;margin-right:48px;font:700 22px 'Plus Jakarta Sans',sans-serif}
 .tape em{font:400 22px 'Plus Jakarta Sans',sans-serif;font-style:normal;opacity:.9}
-.tape i{font:500 15px 'JetBrains Mono',monospace;font-style:normal}.tape .u{color:#b5ffd8}.tape .d{color:#ffc9bd}
+.tape i{font:500 15px 'JetBrains Mono',monospace;font-style:normal}.tape .u{color:#f6d8c8}.tape .d{color:#ffc9bd}
 .tape .lg{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo;color:#fff;border:2px solid #ffffffaa}
 @keyframes run{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tape div{animation:none}}
+.lnow{position:relative;z-index:2;display:grid;gap:12px;padding:6px max(3vw,12px) 22px}
+.lc{display:flex;align-items:stretch;text-decoration:none;color:#2a070c;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#fbefe8,#f6e0da 60%,#f0d0c8);box-shadow:0 10px 30px #1a040755;min-height:84px}
+.lc .ll{flex:none;width:120px;display:grid;place-items:center;text-align:center;font:500 19px/1.2 'Plus Jakarta Sans',sans-serif;padding:0 10px;border-right:7px solid #3a0c14;background:linear-gradient(90deg,#fff5ef,#f8e6df)}
+.lc .lr{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 18px}
+.lc b{font:700 17px 'Plus Jakarta Sans',sans-serif}.lc small{font-size:15px;color:#5a4448}
+.lc .ca{font-family:'JetBrains Mono',monospace;font-size:14px}.lc .ca code{color:#2a070c;font-family:inherit}
+.lc button{border:0;background:transparent;cursor:pointer;font-size:16px;color:#5a4448;margin-left:6px;min-height:28px}
+@media(min-width:900px){.lnow{grid-template-columns:1fr 1fr}}
 #mint h2{margin-bottom:6px}#mint .lead{color:var(--mut);margin-bottom:24px}
 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:stretch}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -91,7 +99,7 @@ td.r,th.r{text-align:right}
 .steps h3{margin:0 0 6px;font-size:20px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .facts span{background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600}
-pre{background:#0b1230;color:#dfe5ff;border-radius:14px;padding:18px;font:14px/1.6 'JetBrains Mono',monospace}
+pre{background:#200101;color:#f3e6e2;border-radius:14px;padding:18px;font:14px/1.6 'JetBrains Mono',monospace}
 .copy{background:var(--co);color:#fff;margin-bottom:10px}
 .risk{background:var(--ac);color:#fff}
 .risk ul{margin:0;padding-left:20px;max-width:75ch}.risk li{margin-bottom:8px}
@@ -99,99 +107,99 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 
 /* unlock ladder */
-.unl{background:light-dark(#e3f6f8,#07102e);padding:clamp(20px,3vw,40px) max(3vw,10px)}
-.unl .in{max-width:880px;margin:0 auto;border-radius:6px;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px);color:#eef1ff;background:repeating-linear-gradient(-28deg,transparent 0 22px,#ffffff10 22px 23.5px),#0c0f3a}
-.unl .eb{color:#79e0c8;font-weight:600;margin-bottom:10px}
+.unl{background:light-dark(#f3e6e2,#1c0306);padding:clamp(20px,3vw,40px) max(3vw,10px)}
+.unl .in{max-width:880px;margin:0 auto;border-radius:6px;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px);color:#f6ece8;background:repeating-linear-gradient(-28deg,transparent 0 22px,#ffffff10 22px 23.5px),#2a070c}
+.unl .eb{color:#f0c3c0;font-weight:600;margin-bottom:10px}
 .unl h2{font:700 clamp(34px,6vw,56px)/1.06 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin-bottom:22px;color:#fff}
-.unl .lead2{font-size:clamp(17px,2.2vw,21px);color:#c9cdea;max-width:42ch;margin-bottom:36px}
-.mc small{display:block;color:#aab0d8;font-size:17px}
+.unl .lead2{font-size:clamp(17px,2.2vw,21px);color:#e2cfcb;max-width:42ch;margin-bottom:36px}
+.mc small{display:block;color:#c9a9a4;font-size:17px}
 .mc .big{font:700 clamp(48px,9vw,72px)/1.1 'JetBrains Mono',monospace;letter-spacing:-.04em;margin:6px 0}
-.mc .pct{color:#7fe0c8;font-size:19px;margin-bottom:24px}
-.nx{color:#aab0d8;font-size:18px;margin-bottom:12px}.nx b{color:#fff}
+.mc .pct{color:#f0c3c0;font-size:19px;margin-bottom:24px}
+.nx{color:#c9a9a4;font-size:18px;margin-bottom:12px}.nx b{color:#fff}
 .bar{height:18px;border-radius:999px;background:#ffffff14;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3f8fd8,#79e6c8)}
-.togo{font:15px 'JetBrains Mono',monospace;color:#aab0d8;margin:14px 0 34px}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c2414b,#f0c3c0)}
+.togo{font:15px 'JetBrains Mono',monospace;color:#c9a9a4;margin:14px 0 34px}
 .ms{display:grid;gap:22px}
 .ms article{border-radius:28px;padding:26px 28px;background:#ffffff0d;border:1px solid #ffffff12}
-.ms article.on{background:#14244f;border-color:#79e0c8aa}
+.ms article.on{background:#3a0c14;border-color:#f0c3c0aa}
 .ms article.lk{opacity:.62}
 .ms header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
 .ms .lg2{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 17px Archivo;color:#fff;flex:none}
-.ms h3{margin:0;font:700 24px 'Plus Jakarta Sans',sans-serif}.ms header small{display:block;color:#aab0d8;font-size:17px}
+.ms h3{margin:0;font:700 24px 'Plus Jakarta Sans',sans-serif}.ms header small{display:block;color:#c9a9a4;font-size:17px}
 .ms .lock{margin-left:auto;flex:none}
-.ms .at{font-size:20px;color:#c9cdea;margin-bottom:16px}.ms .at b{font:700 26px 'JetBrains Mono',monospace;color:#fff;letter-spacing:-.03em}
+.ms .at{font-size:20px;color:#e2cfcb;margin-bottom:16px}.ms .at b{font:700 26px 'JetBrains Mono',monospace;color:#fff;letter-spacing:-.03em}
 .ms .bar{height:12px;margin-bottom:16px}
-.ms .st{font-size:18px;color:#aab0d8}.ms .on .st{color:#79e0c8}.ms .done .st{color:#a6ef6a}
+.ms .st{font-size:18px;color:#c9a9a4}.ms .on .st{color:#f0c3c0}.ms .done .st{color:#f6ece0}
 .ucta{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin:44px 0 30px}
 .ucta .rb{min-height:64px;padding:0 34px;font-size:20px}
-.rbw{display:inline-flex;align-items:center;min-height:64px;padding:0 34px;border-radius:999px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#0c0f3a;border:3px solid transparent;cursor:pointer;background:linear-gradient(#fff,#eef0f6) padding-box,linear-gradient(90deg,#f7d86b,#7ee8a9,#6fa8ff,#c38cff) border-box}
-.unl .fine{color:#9aa0c8;font-size:15px;max-width:60ch;margin:0}
+.rbw{display:inline-flex;align-items:center;min-height:64px;padding:0 34px;border-radius:999px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#2a070c;border:3px solid transparent;cursor:pointer;background:linear-gradient(#fff,#f3e6e2) padding-box,linear-gradient(90deg,#f6d8a8,#e8b87c,#e88a92,#c2414b) border-box}
+.unl .fine{color:#c9a9a4;font-size:15px;max-width:60ch;margin:0}
 
 /* fixed pill nav */
-.pill{position:fixed;top:0;left:0;right:0;z-index:50;margin:14px max(3vw,10px) 0;box-shadow:0 8px 30px #0b1f5c26}
+.pill{position:fixed;top:0;left:0;right:0;z-index:50;margin:14px max(3vw,10px) 0;box-shadow:0 8px 30px #3a0c1426}
 .hero{padding-top:84px}
 /* light sections */
-.lt{background:linear-gradient(180deg,#f5f7ff,#eef3ff);color:#0d1b3d;padding:clamp(40px,6vw,80px) max(4vw,14px)}
+.lt{background:linear-gradient(180deg,#faf5f2,#f6ece8);color:#2a070c;padding:clamp(40px,6vw,80px) max(4vw,14px)}
 .lt .in2{max-width:880px;margin:0 auto}
-.lt h2{font:500 clamp(36px,6.5vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#0d1b3d;margin-bottom:30px}
-.fc{border-radius:44px;padding:clamp(28px,5vw,52px) clamp(22px,5vw,56px) 40px;margin-top:36px;background:linear-gradient(160deg,#dcf3ff,#e6e8fb 60%,#e9e4fb);position:relative}
-.fc .t{font:500 clamp(26px,4.6vw,40px)/1.4 'Plus Jakarta Sans',sans-serif;color:#4f5d84;max-width:15em;margin:0 0 36px;padding-right:64px}.fc .t b{color:#0d1b3d;font-weight:700}
-.arw{position:absolute;top:clamp(24px,4vw,44px);right:clamp(20px,4vw,48px);width:56px;height:56px;border-radius:50%;border:1.5px solid #a99ce8;display:grid;place-items:center;color:#4a3bb0;text-decoration:none;font-size:22px}
-.qc{background:#fff;border-radius:28px;padding:26px 28px 18px;max-width:440px;margin:0 auto;box-shadow:0 20px 50px #5a6ad022}
+.lt h2{font:500 clamp(36px,6.5vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#2a070c;margin-bottom:30px}
+.fc{border-radius:44px;padding:clamp(28px,5vw,52px) clamp(22px,5vw,56px) 40px;margin-top:36px;background:linear-gradient(160deg,#f6e6e2,#f1e2de 60%,#efdcd8);position:relative}
+.fc .t{font:500 clamp(26px,4.6vw,40px)/1.4 'Plus Jakarta Sans',sans-serif;color:#6f5a5e;max-width:15em;margin:0 0 36px;padding-right:64px}.fc .t b{color:#2a070c;font-weight:700}
+.arw{position:absolute;top:clamp(24px,4vw,44px);right:clamp(20px,4vw,48px);width:56px;height:56px;border-radius:50%;border:1.5px solid #c9a9a4;display:grid;place-items:center;color:#5a0f1c;text-decoration:none;font-size:22px}
+.qc{background:#fff;border-radius:28px;padding:26px 28px 18px;max-width:440px;margin:0 auto;box-shadow:0 20px 50px #5a0f1c22}
 .qc .h{display:flex;align-items:center;gap:12px;font:600 19px 'Plus Jakarta Sans',sans-serif}.qc .h span:last-child{margin-left:auto;font:15px 'JetBrains Mono',monospace}
 .qc .lg3{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 11px Archivo}
 .qc .p{font:600 clamp(36px,7vw,48px)/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin:8px 0 10px}
 .qc svg{width:100%;height:90px;display:block}
 .prs{position:relative;display:flex;justify-content:space-between;gap:10px;margin-top:-8px;flex-wrap:wrap}
-.prs span{background:#ffffffcc;border:1px solid #d8dcf5;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#2d3566;box-shadow:0 6px 20px #6fa8ff22}
-.up{color:#2f9e6f}.dn{color:#c2414b}
-.aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#ffffff0c 9px 10px),linear-gradient(180deg,#11284f,#1d3a68 70%,#2a4f80)}
+.prs span{background:#ffffffcc;border:1px solid #ead9d5;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#4a2a30;box-shadow:0 6px 20px #e88a9222}
+.up{color:#1f8a5b}.dn{color:#c2414b}
+.aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#ffffff0c 9px 10px),linear-gradient(180deg,#3a0c14,#4a1520 70%,#5a1a26)}
 .aft h2{font:500 clamp(36px,6.5vw,58px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin-bottom:24px;color:#fff}
-.aft p{font-size:clamp(18px,2.4vw,22px);color:#d6def2;max-width:30ch}
-.when{display:flex;flex-wrap:wrap;gap:18px 40px;margin:30px 0 34px;font:600 22px 'Plus Jakarta Sans',sans-serif;color:#cdf7e6}
+.aft p{font-size:clamp(18px,2.4vw,22px);color:#ead9d5;max-width:30ch}
+.when{display:flex;flex-wrap:wrap;gap:18px 40px;margin:30px 0 34px;font:600 22px 'Plus Jakarta Sans',sans-serif;color:#f6d8c8}
 .when span{display:flex;align-items:center;gap:12px}
 .moon{display:block;width:100%;height:auto;margin-top:10px}
 .lst{position:relative;max-width:880px;margin:0 auto;display:grid;gap:30px;padding:30px 0}
-.lst:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:120px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#b7b9f04d 0 1px,transparent 1px 4px);border-radius:60px}
-.lst div{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 14px 40px #5a6ad01c;width:min(680px,92%)}
+.lst:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:120px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#e2c4c04d 0 1px,transparent 1px 4px);border-radius:60px}
+.lst div{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 14px 40px #5a0f1c1c;width:min(680px,92%)}
 .lst div:nth-child(even){margin-left:auto}
-.lst b{font:700 20px 'Plus Jakarta Sans',sans-serif}.lst em{font-style:normal;color:#2d3566;font-size:18px}
+.lst b{font:700 20px 'Plus Jakarta Sans',sans-serif}.lst em{font-style:normal;color:#4a2a30;font-size:18px}
 .lst .q{margin-left:auto;font:16px 'JetBrains Mono',monospace;white-space:nowrap;text-align:right}
 .lst .lg3{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px Archivo;flex:none}
 .stt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;margin-top:40px}
-.stt b{display:block;font:500 clamp(50px,10vw,96px)/1 'DM Serif Display',Georgia,serif;letter-spacing:-.03em;background:linear-gradient(90deg,#8a4fd8,#5b4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stt b{display:block;font:500 clamp(50px,10vw,96px)/1 'DM Serif Display',Georgia,serif;letter-spacing:-.03em;background:linear-gradient(90deg,#c2414b,#5a0f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stt span{display:block;font:500 clamp(20px,3vw,28px)/1.4 'Plus Jakarta Sans',sans-serif;margin-top:12px}
-.chk{max-width:880px;margin:0 auto;border-radius:10px;text-align:center;color:#fff;padding:clamp(40px,7vw,72px) clamp(20px,5vw,48px);background:repeating-radial-gradient(circle at 0 30%,transparent 0 12px,#ffffff0b 12px 13px),linear-gradient(180deg,#0c0f3a 60%,#24407a)}
+.chk{max-width:880px;margin:0 auto;border-radius:10px;text-align:center;color:#fff;padding:clamp(40px,7vw,72px) clamp(20px,5vw,48px);background:repeating-radial-gradient(circle at 0 30%,transparent 0 12px,#ffffff0b 12px 13px),linear-gradient(180deg,#2a070c 60%,#4a1520)}
 .chk h2{font:500 clamp(38px,7vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#fff;margin-bottom:24px}
-.chk p{margin:0 auto 36px;font-size:clamp(18px,2.4vw,22px);color:#d6daf2;max-width:32ch}
+.chk p{margin:0 auto 36px;font-size:clamp(18px,2.4vw,22px);color:#ead9d5;max-width:32ch}
 .chk .cta{align-items:center}
-.cw{margin-top:48px;text-align:left;background:#0f1117;border-radius:30px;overflow:hidden}
-.cw .ch{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 26px;border-bottom:1px solid #ffffff14;font:15px 'JetBrains Mono',monospace;color:#9aa0b8}
+.cw{margin-top:48px;text-align:left;background:#170307;border-radius:30px;overflow:hidden}
+.cw .ch{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 26px;border-bottom:1px solid #ffffff14;font:15px 'JetBrains Mono',monospace;color:#b8a09c}
 .cw pre{margin:0;border-radius:0;background:transparent;padding:22px 26px}
 .cw .copy{margin:0 26px 22px}
-.kw{color:#c38cff}.st2{color:#7fe0c8}.cm{color:#6b7394}
-.own{position:relative;overflow:hidden;padding:clamp(60px,10vw,120px) max(4vw,14px) clamp(40px,6vw,80px);background:repeating-linear-gradient(-24deg,transparent 0 16px,#ffffff10 16px 17px),linear-gradient(135deg,#2a5a98,#3f86c9 50%,#5fc2d6 80%,#7be0c8)}
-.own h2{max-width:880px;margin:0 auto 44px;font:500 clamp(40px,7.5vw,68px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#9be86a,#9fe9e0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fm{max-width:880px;margin:0 auto;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#8de08a,#79e0c8 40%,#6fa8ff 70%,#c38cff) border-box;border:12px solid transparent;border-radius:60px 60px 40px 40px;padding:clamp(28px,5vw,52px);color:#0d1b3d}
+.kw{color:#c2414b}.st2{color:#f0c3c0}.cm{color:#8a6f72}
+.own{position:relative;overflow:hidden;padding:clamp(60px,10vw,120px) max(4vw,14px) clamp(40px,6vw,80px);background:repeating-linear-gradient(-24deg,transparent 0 16px,#ffffff10 16px 17px),linear-gradient(135deg,#3a0c14,#7a1a2a 50%,#a33a48 80%,#e8a0a0)}
+.own h2{max-width:880px;margin:0 auto 44px;font:500 clamp(40px,7.5vw,68px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#f6ece0,#f0c3c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fm{max-width:880px;margin:0 auto;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#f6d8a8,#f0c3c0 40%,#e88a92 70%,#c2414b) border-box;border:12px solid transparent;border-radius:60px 60px 40px 40px;padding:clamp(28px,5vw,52px);color:#2a070c}
 .fm h3{font:500 clamp(32px,6vw,46px)/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0 0 30px}
-.fb{display:flex;align-items:center;gap:18px;border:1.5px solid #0d1b3d;border-radius:16px;padding:14px 18px;margin-bottom:20px}
+.fb{display:flex;align-items:center;gap:18px;border:1.5px solid #2a070c;border-radius:16px;padding:14px 18px;margin-bottom:20px}
 .fb .lg3{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 14px Archivo;flex:none}
-.fb label{margin:0;font-size:17px;color:#4f5d84}
-.fb select,.fb input{display:block;width:100%;border:0;background:transparent;font:500 22px 'Plus Jakarta Sans',sans-serif;color:#0d1b3d;padding:4px 0;min-height:40px}
-.ro{border:1px solid #d6daf0;background:#f5f7ff;border-radius:16px;padding:16px 22px;margin-bottom:20px}.ro small{display:block;color:#4f5d84;font-size:17px}.ro b{font:500 20px 'JetBrains Mono',monospace}
-.qtabs{display:flex;gap:6px;background:#eef0fa;padding:5px;border-radius:14px;margin-bottom:20px}.qtabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:transparent;font:600 17px 'Plus Jakarta Sans',sans-serif;color:#3d4670;cursor:pointer}.qtabs button[aria-pressed=true]{background:#0d1b3d;color:#fff}
-.qasset small{display:block;color:#4f5d84;font-size:15px;margin:-6px 0 8px}
-.fm p{color:#3d4670;font-size:18px;margin:6px 0 24px}
+.fb label{margin:0;font-size:17px;color:#6f5a5e}
+.fb select,.fb input{display:block;width:100%;border:0;background:transparent;font:500 22px 'Plus Jakarta Sans',sans-serif;color:#2a070c;padding:4px 0;min-height:40px}
+.ro{border:1px solid #ead9d5;background:#faf5f2;border-radius:16px;padding:16px 22px;margin-bottom:20px}.ro small{display:block;color:#6f5a5e;font-size:17px}.ro b{font:500 20px 'JetBrains Mono',monospace}
+.qtabs{display:flex;gap:6px;background:#f3e6e2;padding:5px;border-radius:14px;margin-bottom:20px}.qtabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:transparent;font:600 17px 'Plus Jakarta Sans',sans-serif;color:#5a4448;cursor:pointer}.qtabs button[aria-pressed=true]{background:#2a070c;color:#fff}
+.qasset small{display:block;color:#6f5a5e;font-size:15px;margin:-6px 0 8px}
+.fm p{color:#5a4448;font-size:18px;margin:6px 0 24px}
 .fm .rb{width:100%;min-height:60px;font-size:20px;cursor:pointer}
-.rk{max-width:880px;margin:44px auto 0;background:#e9dcfb;border-radius:44px;padding:clamp(28px,5vw,48px);color:#2d1a5c;font-size:clamp(18px,2.4vw,22px)}
+.rk{max-width:880px;margin:44px auto 0;background:#f4dcd9;border-radius:44px;padding:clamp(28px,5vw,48px);color:#4a1520;font-size:clamp(18px,2.4vw,22px)}
 .rk p{margin:0 0 26px;max-width:none}
-.rk summary{font:700 24px 'Plus Jakarta Sans',sans-serif;color:#7c4fd8;cursor:pointer;list-style:none}.rk summary::-webkit-details-marker{display:none}
+.rk summary{font:700 24px 'Plus Jakarta Sans',sans-serif;color:#a33a48;cursor:pointer;list-style:none}.rk summary::-webkit-details-marker{display:none}
 .rk ul{margin:20px 0 0;padding-left:20px;font-size:17px}.rk li{margin-bottom:8px}
-.ft{background:#071530;color:#fff;border-radius:44px 44px 0 0;padding:clamp(40px,6vw,64px) max(5vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.ft{background:#1c0306;color:#fff;border-radius:44px 44px 0 0;padding:clamp(40px,6vw,64px) max(5vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 .ft .brand{display:flex;align-items:center;gap:12px;font:800 32px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
-.ft .brand svg{flex:none}.ft h4{margin:0 0 20px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#cdf7e6}
+.ft .brand svg{flex:none}.ft h4{margin:0 0 20px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#f6d8c8}
 .ft a{display:block;color:#fff;text-decoration:none;font-size:19px;padding:8px 0}.ft a:hover{text-decoration:underline}
-.ft small{grid-column:1/-1;color:#8b95b8;font-size:14px}
+.ft small{grid-column:1/-1;color:#c9a9a4;font-size:14px}
 @media(max-width:600px){.lst .q{font-size:14px}.lst div{padding:18px}.lst em{display:none}}
 .lgs{position:relative;overflow:hidden;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 11px Archivo,sans-serif;margin-right:8px;vertical-align:middle}.lgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}.qtabs button{display:inline-flex;align-items:center;justify-content:center}
 .lg,.lg2,.lg3{position:relative;overflow:hidden}.lg img,.lg2 img,.lg3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
@@ -214,6 +222,10 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <div class="cta"><a class="b1" href="/app#markets">See markets</a><a class="rb" href="#mint">Mint stocks</a></div>
   </div>
   <div class="tape" aria-label="Latest prices"><div id="tape"></div></div>
+  <div class="lnow">
+    <a class="lc" href="#mint"><span class="ll">Live now</span><span class="lr"><b id="liveN">Checking markets…</b><small id="liveS">Mint one with HYPE or USDC ›</small></span></a>
+    <a class="lc" id="hcard" href="/app#unlocks"><span class="ll">$HERMS</span><span class="lr"><small class="ca">CA <code id="hca">launching soon</code><button type="button" id="hcopy" hidden aria-label="Copy contract address">⧉</button></small><small id="hbuy">See the unlock ladder ›</small></span></a>
+  </div>
 </header>
 
 <section class="unl" id="unlocks">
@@ -247,9 +259,9 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <h2>Open when Wall Street isn't</h2>
     <p>The New York Stock Exchange closes at four. Hyperliquid's stock markets don't, so minting and redeeming never stop.</p>
     <div class="when">
-      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#cdf7e6"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg>Nights</span>
-      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#cdf7e6"><rect x="3" y="5" width="18" height="16" rx="2"/><rect x="7" y="2" width="2" height="5" rx="1"/><rect x="15" y="2" width="2" height="5" rx="1"/></svg>Weekends</span>
-      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#cdf7e6"><path d="M4 21l5-13 8 8z"/><circle cx="17" cy="5" r="1.6"/><circle cx="20" cy="10" r="1.3"/><circle cx="13" cy="3" r="1.2"/></svg>Holidays</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#f6d8c8"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg>Nights</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#f6d8c8"><rect x="3" y="5" width="18" height="16" rx="2"/><rect x="7" y="2" width="2" height="5" rx="1"/><rect x="15" y="2" width="2" height="5" rx="1"/></svg>Weekends</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#f6d8c8"><path d="M4 21l5-13 8 8z"/><circle cx="17" cy="5" r="1.6"/><circle cx="20" cy="10" r="1.3"/><circle cx="13" cy="3" r="1.2"/></svg>Holidays</span>
     </div>
     <a class="rbw" href="#mint" style="text-decoration:none">Mint after hours</a>
     <svg class="moon" id="moon" viewBox="0 0 600 340" aria-hidden="true"></svg>
@@ -258,20 +270,20 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 
 <section class="lt" id="list" style="padding-top:20px">
   <div class="lst" id="lst"></div>
-  <p class="note live-note" style="text-align:center;color:#4f5d84"></p>
+  <p class="note live-note" style="text-align:center;color:#6f5a5e"></p>
 </section>
 
-<section class="lt" style="background:linear-gradient(180deg,#eef9fb,#f3f2ff)">
+<section class="lt" style="background:linear-gradient(180deg,#faf5f2,#f6ece8)">
   <div class="in2">
     <h2 style="margin-bottom:24px">Billions already trade on these markets</h2>
-    <p style="font-size:clamp(18px,2.4vw,21px);color:#2d3566">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Elysium as tokens you hold in your own wallet.</p>
+    <p style="font-size:clamp(18px,2.4vw,21px);color:#4a2a30">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Elysium as tokens you hold in your own wallet.</p>
     <div class="stt">
       <div><b id="s1">…</b><span>open on these markets</span></div>
       <div><b id="s2">…</b><span>traded in 24 hours</span></div>
       <div><b id="s3">…</b><span>stocks and indexes</span></div>
       <div><b>24/7</b><span>minting hours</span></div>
     </div>
-    <p class="note live-note" style="color:#4f5d84;margin-top:26px"></p>
+    <p class="note live-note" style="color:#6f5a5e;margin-top:26px"></p>
   </div>
 </section>
 
@@ -321,9 +333,9 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="fm">
     <h3>Mint your first token</h3>
     <div class="qtabs" role="group" aria-label="Mode"><button type="button" id="qmM" aria-pressed="true">Mint</button><button type="button" id="qmR" aria-pressed="false">Redeem</button></div>
-    <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true"><span class="lgs" style="background:#0f3d36;color:#97fce4">H<img src="logos/HYPE.png" alt="" onerror="this.remove()"></span>HYPE</button><button type="button" id="qaU" aria-pressed="false"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDC.png" alt="" onerror="this.remove()"></span>USDC</button></div></div>
+    <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true"><span class="lgs" style="background:#3a0c14;color:#f6d8c8">H<img src="logos/HYPE.png" alt="" onerror="this.remove()"></span>HYPE</button><button type="button" id="qaU" aria-pressed="false"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDC.png" alt="" onerror="this.remove()"></span>USDC</button></div></div>
     <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1"><label for="qSym">Market</label><select id="qSym"></select></div></div>
-    <div class="fb"><span class="lg3" id="qInLg" style="background:#0f3d36;color:#97fce4">H</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
+    <div class="fb"><span class="lg3" id="qInLg" style="background:#3a0c14;color:#f6d8c8">H</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
     <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
     <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
     <div class="ro"><small>HYPE price</small><b class="num" id="qHp"></b></div>
@@ -331,7 +343,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <p>0.10% fee, 1% price limit. Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your HYPE, USDC or tokens back.</p>
     <button class="rb" id="qGo" type="button">Connect wallet</button>
     <button class="rbw" id="qCancel" type="button" hidden style="width:100%;margin-top:12px;min-height:56px;font-size:18px">Cancel and refund</button>
-    <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#3d4670"></div>
+    <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#5a4448"></div>
   </div>
   <div class="rk">
     <p>Tokens track Hyperliquid perpetuals, not shares at a broker. No votes, no dividends. Not available to US persons.</p>
@@ -350,7 +362,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div><h4>Backing</h4><a href="/app#backing">Reserves</a><a href="#how">How minting works</a><a href="/app#developers">Developer API</a></div>
   <div><h4>Community</h4><a href="https://x.com/hermstocks" target="_blank" rel="noopener">X · @hermstocks</a></div>
   <div><h4>Built on</h4><a href="#top">Elysium</a><a href="https://hyperliquid.xyz">Hyperliquid</a><a href="https://trade.xyz">trade.xyz</a></div>
-  <small>© 2026 Herms. Market data from Hyperliquid (trade.xyz markets). Mint vault not yet deployed.</small>
+  <small>© 2026 Herms. Market data from Hyperliquid (trade.xyz markets). Vault on Elysium: 0x123f…4345.</small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 
@@ -397,7 +409,7 @@ const hist=async m=>{
 };
 
 /* ---------- ticker + list ---------- */
-const LOGO=(sym,label=sym.slice(0,2))=>`${label}<img src="logos/${sym}.png" alt="" loading="lazy" onerror="this.remove()">`;
+const LOGO=(sym,label=sym.slice(0,2))=>`${label}<img src="logos/${sym}.png" alt="" onerror="this.remove()">`;
 const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}">${LOGO(m.h)}</b>${m.s} <em class="num">${m.p==null?'—':fmt(m.p)}</em><i class="${(m.c??0)>=0?'u':'d'}">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'%'}</i></span>`).join('');$('tape').innerHTML=h+h};
 const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">${px(m)} ${chg(m)}</span></div>`}).join('')};
 
@@ -405,11 +417,17 @@ const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<di
 const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Elysium.'},{m:M[3],t:'the tech-100 index in one token, priced every second.'},{m:TS,t:'mint it at 3 a.m. if you like.'},{m:M[2],t:'the whole index, one token.'}];
 const spark=m=>{const a=m.hist;if(!a)return '<svg viewBox="0 0 410 90"></svg>';const mn=Math.min(...a),mx=Math.max(...a)||1,r=(mx-mn)||1;
  const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#c2414b';
- return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#c9cdea" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
+ return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#e2cfcb" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
 const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span>${m.s}</span><span>1 ${m.h} long</span></div></div>`).join('')};
 
 /* ---------- reserves: vaults not deployed yet ---------- */
-const res=()=>{$('resT').innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class="r num">0</td><td class="r num">0</td><td class="r num">—</td><td style="color:var(--mut)">Vault not deployed</td></tr>`).join('')};
+const res=async()=>{const el=$('resT');if(!el)return;
+ if(!(window.ethers&&/^0x[0-9a-fA-F]{40}$/.test(VAULT_ADDR))){el.innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td style="color:var(--mut)">Loading…</td></tr>`).join('');return}
+ const v=new ethers.Contract(VAULT_ADDR,['function reserves(bytes32) view returns (uint256,uint256,address)','function markets(bytes32) view returns (address,bool,uint256)'],new ethers.JsonRpcProvider(CHAIN.rpcUrls[0],99901));
+ const rows=await Promise.all(M.map(async m=>{try{const id=ethers.encodeBytes32String(m.h);const [r,mk]=await Promise.all([v.reserves(id),v.markets(id)]);
+  const s=+ethers.formatEther(r[0]),p=+ethers.formatEther(r[1]);return {m,s,p,open:mk[1]}}catch(e){return {m,err:1}}}));
+ el.innerHTML=rows.map(({m,s,p,open,err})=>err?`<tr><td><b>${m.s}</b></td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td style="color:var(--mut)">Unavailable</td></tr>`
+  :`<tr><td><b>${m.s}</b></td><td class="r num">${fmt(s,4)}</td><td class="r num">${fmt(p,4)}</td><td class="r num">${s?(p/s).toFixed(4):'—'}</td><td class="${!s||Math.abs(p/s-1)<0.01?'ok':''}">${s?(Math.abs(p/s-1)<0.01?'Backed 1:1':'Check'):(open?'Live, none minted':'Not open yet')}</td></tr>`).join('')};
 
 /* ---------- $HERMS ladder (token not launched: mcap unknown) ---------- */
 const L=[
@@ -485,7 +503,7 @@ const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').valu
  $('qaH').setAttribute('aria-pressed',A==='HYPE');$('qaU').setAttribute('aria-pressed',A==='USDC');
  $('qaL').textContent=qmode==='mint'?'Pay with':'Receive in';
  $('qAmtL').textContent=qmode==='mint'?'You pay ('+A+')':'You redeem ('+m.s+')';
- const ic=qmode==='mint'?(A==='HYPE'?['H','#0f3d36','#97fce4']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
+ const ic=qmode==='mint'?(A==='HYPE'?['H','#3a0c14','#f6d8c8']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
  $('qInLg').innerHTML=qmode==='mint'?(A==='HYPE'?LOGO('HYPE','H'):LOGO('USDC','$')):LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
  $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,A==='USDC'?2:4)+' '+A;
  $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype):'—';
@@ -552,6 +570,22 @@ const render=()=>{
 };
 $('cp').onclick=()=>{navigator.clipboard.writeText($('code').textContent).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy it from the box'});setTimeout(()=>$('cp').textContent='Copy example',1800)};
 
+
+/* ---------- Live now + $HERMS cards ---------- */
+const HERMS_CA=''; // $HERMS contract address once launched
+const HERMS_BUY=''; // Montra page for $HERMS once launched
+const liveCount=async()=>{
+ if(!E||!vaultOk){$('liveN').textContent='Markets open as $HERMS grows';$('liveS').textContent='eNVDA unlocks first at $7K ›';return}
+ try{const v=vR();const open=(await Promise.all(M.map(m=>v.markets(mid(m)).then(r=>r.open).catch(()=>false)))).filter(Boolean).length;
+  $('liveN').textContent=open?open+(open===1?' stock is':' stocks are')+' open on Elysium':'No stocks open yet';
+  $('liveS').textContent=open?'Mint one with HYPE or USDC ›':'eNVDA unlocks first at $7K $HERMS market cap ›';
+  if(!open)$('liveN').parentElement.parentElement.setAttribute('href','/app#unlocks')}catch(e){}};
+if(/^0x[0-9a-fA-F]{40}$/.test(HERMS_CA)){
+ $('hca').textContent=HERMS_CA.slice(0,10)+'…'+HERMS_CA.slice(-6);$('hcopy').hidden=false;
+ $('hcopy').onclick=e=>{e.preventDefault();navigator.clipboard.writeText(HERMS_CA).then(()=>{$('hcopy').textContent='✓'},()=>{});setTimeout(()=>$('hcopy').textContent='⧉',1500)};
+ if(HERMS_BUY){$('hcard').href=HERMS_BUY;$('hcard').target='_blank';$('hcard').rel='noopener';$('hbuy').textContent='Buy on Montra ›'}}
+liveCount();setInterval(liveCount,60000);
+setInterval(res,30000);
 res();ladder();render();pull();F.forEach(f=>hist(f.m));
 setInterval(pull,10000);setInterval(refreshW,30000);
 }
