@@ -6,7 +6,7 @@
 <title>Herms app</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Herms app: markets table, unlocks, tape, portfolio, backing, developers. Light, like the reference app, in Herms colours. */
+/* Herms app: markets table, unlocks, activity, portfolio, backing, developers. Light, like the reference app, in Herms colours. */
 :root{--bg:#faf7f5;--card:#fff;--ink:#1d0a0e;--mut:#6f5a5e;--line:#efe4e2;--ac:#5a0f1c;--ok:#1f8a5b;--okbg:#e3f6ec;--bad:#c2414b;--soft:#f6eeec}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
@@ -65,7 +65,7 @@ pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:
     <button class="rb" id="conn" type="button">Connect wallet</button>
   </nav>
   <div class="tabs" role="navigation" aria-label="App sections">
-    <a href="#markets">Markets</a><a href="#unlocks">Unlocks</a><a href="#tape">Tape</a><a href="#portfolio">Portfolio</a><a href="#backing">Backing</a><a href="#developers">Developers</a>
+    <a href="#markets">Markets</a><a href="#unlocks">Unlocks</a><a href="#activity">Herms</a><a href="#portfolio">Portfolio</a><a href="#backing">Backing</a><a href="#developers">Developers</a>
   </div>
 </div>
 <main id="view"></main>
@@ -76,6 +76,7 @@ pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:
 const VAULT='0x123fa5d1206D249bBa12bC398F5F1a16A53C4345';
 const USDC='0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
 const RPC='https://rpc.elysium.kinetiq.xyz';
+const FEED_FROM=2; // requests 0-1 were the team's launch tests; still on-chain, hidden from the feed
 const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[RPC],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
 // Herms markets. t = $HERMS market cap unlock target (keep in sync with index.html and keeper/watch.py).
 const T=[
@@ -132,7 +133,7 @@ unlocks(){const ni=T.findIndex(x=>!x.open&&mcap<x.t),nx=T[ni];
  ${nx?`<div class="k" style="margin-top:8px">Next: <b>e${nx.h}</b> at ${kk(nx.t)}</div><div class="barw"><i style="width:${Math.min(100,mcap/nx.t*100)}%"></i></div>`:''}</div>
  <div class="cards">${T.map(m=>`<div class="card"><div class="tk">${LOGO(m.h,m.col)}<div><h3>e${m.h}</h3><small class="k">${m.n}</small></div></div>
  <div class="k" style="margin-top:12px">${m.open?'Open on Herms':'Unlocks at '+kk(m.t)}</div><div class="barw"><i style="width:${m.open?100:Math.min(100,mcap/m.t*100)}%"></i></div></div>`).join('')}</div>`},
-tape(){return `<h1>Tape</h1><p class="sub">Latest mints and redemptions on the Herms vault, straight from Elysium.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
+activity(){return `<h1>Herms activity</h1><p class="sub">Latest mints and redemptions on the Herms vault, straight from Elysium.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
 portfolio(){return `<h1>Portfolio</h1><p class="sub">Your Herms tokens on Elysium, valued at live Hyperliquid prices.</p><div id="pf" class="card"><div class="empty">${acct?'Loading…':'Connect your wallet to see your tokens.'}</div></div>`},
 backing(){return `<h1>Backing</h1><p class="sub">Every token out on Elysium against the position held on Hyperliquid. Read it yourself from <span class="addr">reserves()</span> on the vault.</p>
  <div class="tw"><table style="min-width:600px"><thead><tr><th>Token</th><th>Tokens out</th><th>Position on Hyperliquid</th><th>Ratio</th><th>Value</th></tr></thead><tbody id="bk"></tbody></table></div>
@@ -173,8 +174,8 @@ const backing=()=>{const el=$('bk');if(!el)return;const ls=T.filter(m=>m.token);
   <td class="num ${m.supply&&Math.abs(m.pos/m.supply-1)>0.01?'dn':'up'}">${m.supply?(m.pos/m.supply).toFixed(4):'—'}</td><td class="num">${m.p?'$'+fmt(m.supply*m.p):'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Loading…</td></tr>';
  if(vault&&$('hla'))vault.hlAccount().then(a=>{$('hla').textContent=a}).catch(()=>{})};
 const feed=async()=>{const el=$('feed');if(!el||!vault)return;
- try{const n=Number(await vault.requestCount());if(!n){el.innerHTML='<div class="empty">No activity yet.</div>';return}
-  const ids=[...Array(Math.min(n,25)).keys()].map(i=>n-1-i);const rs=await Promise.all(ids.map(i=>vault.getRequest(i)));
+ try{const n=Number(await vault.requestCount());if(n<=FEED_FROM){el.innerHTML='<div class="empty">No activity yet.</div>';return}
+  const ids=[...Array(Math.min(n-FEED_FROM,25)).keys()].map(i=>n-1-i);const rs=await Promise.all(ids.map(i=>vault.getRequest(i)));
   el.innerHTML=rs.map((r,i)=>{const sym=E.decodeBytes32String(r.market),mint=Number(r.kind)===0,asset=Number(r.asset)===0?'HYPE':'USDC';
    const amt=mint?fmt(+E.formatUnits(r.amountIn,asset==='HYPE'?18:6),asset==='HYPE'?4:2)+' '+asset:fmt(+E.formatEther(r.amountIn),4)+' e'+esc(sym);
    const st=['','Pending','Filled','Cancelled'][Number(r.status)]||'';
@@ -197,7 +198,7 @@ const route=()=>{const hsh=(location.hash||'#markets').slice(1);const [page,arg]
  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='token'?'markets':v)));
  if(v!=='markets'||true)document.querySelectorAll('.tabs a').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
  $('view').innerHTML=v==='token'?V.token(arg):V[v]();if(v==='token')window.scrollTo(0,0);
- if(v==='markets')rows();if(v==='backing')backing();if(v==='tape')feed();if(v==='portfolio')portfolio();if(v==='token')chart(arg);};
+ if(v==='markets')rows();if(v==='backing')backing();if(v==='activity')feed();if(v==='portfolio')portfolio();if(v==='token')chart(arg);};
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;route();return}
  const tr=e.target.closest('tr[data-h]');if(tr)location.hash='token-'+tr.dataset.h});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;rows()}});
