@@ -454,7 +454,7 @@ if(eth){eth.on?.('accountsChanged',a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')
 $('navW').onclick=()=>acct?$('mint').scrollIntoView({behavior:'smooth'}):connect();
 
 /* ---------- mint / redeem against HermsVault ---------- */
-const VAULT_ADDR=''; // set after deploy, e.g. '0x1234...'
+const VAULT_ADDR='0x01A3bd5c8088DA3C5E545a0017960067Ce6A9bCe';
 const VAULT_ABI=['function requestMint(bytes32 market,uint256 minTokensOut) payable returns (uint256)','function requestRedeem(bytes32 market,uint256 amount,uint256 minHypeOut) returns (uint256)','function cancel(uint256 id)','function getRequest(uint256 id) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint64 createdAt,uint256 amountIn,uint256 minOut))','function tokenOf(bytes32) view returns (address)','function markets(bytes32) view returns (address token,bool open,uint256 position)','function cancelDelay() view returns (uint256)','event MintRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint256 hypeIn,uint256 minTokensOut)','event RedeemRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint256 tokensIn,uint256 minHypeOut)'];
 const ERC20=['function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)'];
 const SLIP=0.01;let qmode='mint',tbal=null,mopen=null,pend=null,busy=false;
