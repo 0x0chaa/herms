@@ -1,0 +1,15 @@
+name: devapi-check
+# Runs the developer snippet from the website against Elysium mainnet.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["devapi/**", "index.html", "app.html"]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: cd devapi && npm init -y >/dev/null && npm i viem@2 >/dev/null && node check.mjs

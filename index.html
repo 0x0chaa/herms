@@ -295,16 +295,21 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <p>Every vault answers one call: tokens out, shares held on Hyperliquid, and the account that holds them.</p>
     <div class="cta"><a class="b1" href="#reserves">Open reserves</a><a class="rb" href="#code" style="min-height:64px;padding:0 40px;font-size:20px">Developer API</a></div>
     <div class="cw">
-      <div class="ch"><span>check-backing.ts</span><span>viem · Elysium 99901</span></div>
-      <pre id="code"><span class="kw">import</span> { createPublicClient, http } <span class="kw">from</span> <span class="st2">"viem"</span>;
+      <div class="ch"><span>check-backing.ts</span><span>viem · Elysium 99901 · copy and run</span></div>
+      <pre id="code"><span class="kw">import</span> { createPublicClient, http, stringToHex } <span class="kw">from</span> <span class="st2">"viem"</span>;
 
-<span class="kw">const</span> client = createPublicClient({ transport: http(ELYSIUM_RPC) });
-<span class="kw">const</span> r = <span class="kw">await</span> client.readContract({
-  address: VAULT_bNVDA, abi, functionName: <span class="st2">"reserves"</span>,
+<span class="kw">const</span> client = createPublicClient({ transport: http(<span class="st2">"https://rpc.elysium.kinetiq.xyz"</span>) });
+<span class="kw">const</span> [supply, position, account] = <span class="kw">await</span> client.readContract({
+  address: <span class="st2">"0x123fa5d1206D249bBa12bC398F5F1a16A53C4345"</span>, <span class="cm">// HermsVault</span>
+  abi: [{ type: <span class="st2">"function"</span>, name: <span class="st2">"reserves"</span>, stateMutability: <span class="st2">"view"</span>,
+          inputs: [{ type: <span class="st2">"bytes32"</span> }],
+          outputs: [{ type: <span class="st2">"uint256"</span> }, { type: <span class="st2">"uint256"</span> }, { type: <span class="st2">"address"</span> }] }],
+  functionName: <span class="st2">"reserves"</span>,
+  args: [stringToHex(<span class="st2">"NVDA"</span>, { size: 32 })],
 });
-<span class="cm">// r.supply   → tokens out on Elysium</span>
-<span class="cm">// r.position → shares held on Hyperliquid</span>
-<span class="cm">// r.account  → the account that holds them</span></pre>
+<span class="cm">// supply   → eNVDA out on Elysium (18 decimals)</span>
+<span class="cm">// position → NVDA held on Hyperliquid (18 decimals)</span>
+<span class="cm">// account  → the Hyperliquid account that holds it</span></pre>
       <button class="copy" id="cp">Copy example</button>
     </div>
   </div>

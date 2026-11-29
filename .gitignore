@@ -7,3 +7,5 @@ keeper/keeper-journal.json
 __pycache__/
 webtest/node_modules/
 webtest/package*.json
+devapi/node_modules/
+devapi/package*.json

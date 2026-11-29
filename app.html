@@ -160,7 +160,7 @@ backing(){return `<h1>Backing</h1><p class="sub">Every token out on Elysium agai
  <div class="tw"><table style="min-width:600px"><thead><tr><th>Token</th><th>Tokens out</th><th>Position on Hyperliquid</th><th>Ratio</th><th>Value</th></tr></thead><tbody id="bk"></tbody></table></div>
  <div class="card" style="margin-top:14px"><div class="k">Vault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">Hyperliquid account holding the positions</div><div class="addr" id="hla">…</div></div>`},
 developers(){return `<h1>Developers</h1><p class="sub">Read vault data straight from Elysium (chain id 99901).</p>
- <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
+ <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $HERMS milestone)</div><div class="addr">0xeaF4db574DAbB9f9C4fC549F6ba53ad233BA71CB</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
  <pre>import { createPublicClient, http, stringToHex } from "viem";
 
 const client = createPublicClient({ transport: http("${RPC}") });
@@ -171,7 +171,10 @@ const [supply, position, account] = await client.readContract({
           outputs: [{ type: "uint256" }, { type: "uint256" }, { type: "address" }] }],
   functionName: "reserves",
   args: [stringToHex("NVDA", { size: 32 })],
-});</pre>`},
+});
+// supply   → eNVDA out on Elysium (18 decimals)
+// position → NVDA held on Hyperliquid (18 decimals)
+// account  → the Hyperliquid account that holds it</pre>`},
 token(h){const m=/^[A-Z0-9]{1,20}$/.test(h||'')?ensure(h):null;if(!m)return V.markets();
  return `<p><a href="#markets">← All markets</a></p><div class="tk">${LOGO(m.h,m.col)}<div><h1 style="margin:0">e${m.h}</h1><small class="k">${m.n} · ${m.k}</small></div></div>
  <div class="cards" style="margin-top:16px"><div class="card"><div class="k">Price</div><div class="v" id="tp">${m.p?'$'+fmt(m.p):'—'}</div><div class="${(m.c??0)>=0?'up':'dn'} num">${m.c==null?'':(m.c>=0?'+':'')+m.c.toFixed(2)+'% 24h'}</div></div>
