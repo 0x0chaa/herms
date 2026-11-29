@@ -98,7 +98,8 @@ const msg=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'warn':''};
 const short=a=>a.slice(0,6)+'…'+a.slice(-4);
 const rpc=()=>new E.JsonRpcProvider(CHAIN.rpcUrls[0],99901);
 const V=()=>$('vsel').value;
-const vr=()=>new E.Contract(V(),[...ABI,...OPT],rpc());
+let useWallet=false;
+const vr=()=>new E.Contract(V(),[...ABI,...OPT],useWallet&&eth?new E.BrowserProvider(eth):rpc());
 const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test(a);
 const txt=(el,t)=>{const s=document.createElement('span');s.textContent=t;el.appendChild(s)};
 
@@ -122,15 +123,16 @@ const load=async()=>{
   if(!Number(n))mks.textContent='No markets.';
   $('mks').replaceChildren(...mks.childNodes.length?mks.childNodes:[document.createTextNode('No markets.')]);
   gate();$('conn').disabled=false;
- }catch(e){msg('Could not read the vault: '+(e.shortMessage||e.message),true)}
+ }catch(e){if(!useWallet&&eth){useWallet=true;return load()}st={};gate();msg('Could not read the vault: '+(e.shortMessage||e.message),true)}
 };
 const gate=()=>{
  const isOwner=acct&&st.owner&&acct.toLowerCase()===st.owner.toLowerCase();
  const isPending=acct&&st.pend&&acct.toLowerCase()===st.pend.toLowerCase();
  document.querySelectorAll('.tog,#amGo,#pause,#fees,#setGo,#propose').forEach(b=>b.disabled=!isOwner);
  $('accept').disabled=!isPending;
- $('who').textContent=!acct?'Connect the owner wallet to make changes.':isOwner?'Connected as owner '+short(acct)+'.':isPending?'Connected as pending owner. You can accept ownership.':'Connected wallet '+short(acct)+' is not the owner. Read-only.';
- $('who').className=acct&&!isOwner&&!isPending?'warn':'';
+ $('who').textContent=!acct?'Connect the owner wallet to make changes.':!st.owner?'Reading the vault… if this stays, reload the page.':isOwner?'Connected as owner '+short(acct)+'.':isPending?'Connected as pending owner. You can accept ownership.':'Connected wallet '+short(acct)+' is not the owner. Read-only.';
+ $('who').className=acct&&st.owner&&!isOwner&&!isPending?'warn':'';
+ if(acct&&st.owner&&!isOwner&&!isPending)$('who').textContent+=' Owner is '+short(st.owner)+'.';
  $('conn').textContent=acct?short(acct):'Connect wallet';
 };
 const connect=async()=>{
@@ -140,7 +142,7 @@ const connect=async()=>{
    try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN.chainId}]})}
    catch(e){if(e&&e.code===4902)await eth.request({method:'wallet_addEthereumChain',params:[CHAIN]});else throw e}}
  }catch(e){return msg('Wallet request cancelled.',true)}
- gate();
+ gate();load();
 };
 const send=async(label,fn)=>{
  try{msg(label+': confirm in your wallet…');const s=await new E.BrowserProvider(eth).getSigner();const v=new E.Contract(V(),ABI,s);
