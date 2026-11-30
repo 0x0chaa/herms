@@ -523,11 +523,11 @@ const switchChain=async()=>{
 const connect=async()=>{
  if(!eth){$('qMsg').textContent='No wallet found. Open this page in MetaMask, Rabby or another wallet browser.';$('mint').scrollIntoView({behavior:'smooth'});return}
  try{const a=await eth.request({method:'eth_requestAccounts'});acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')?a[0]:null;
-  if(acct&&(await eth.request({method:'eth_chainId'}))!==CHAIN.chainId)await switchChain();}catch(e){$('qMsg').textContent='Wallet request was cancelled.'}
+}catch(e){$('qMsg').textContent='Wallet request was cancelled.'}
  refreshW();
 };
-if(eth){eth.on?.('accountsChanged',a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')?a[0]:null;refreshW()});eth.on?.('chainChanged',()=>refreshW());
- eth.request({method:'eth_accounts'}).then(a=>{if(a&&a[0]){acct=a[0];refreshW()}}).catch(()=>{})}
+// no auto-connect: the wallet links only when the visitor taps Connect (one prompt); the network switch is asked at mint time
+if(eth){eth.on?.('accountsChanged',a=>{if(!acct)return;acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')?a[0]:null;refreshW()});eth.on?.('chainChanged',()=>{if(acct)refreshW()})}
 $('navW').onclick=()=>acct?$('mint').scrollIntoView({behavior:'smooth'}):connect();
 
 /* ---------- mint / redeem against HermsVault (HYPE or USDC) ---------- */

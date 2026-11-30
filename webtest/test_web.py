@@ -110,6 +110,8 @@ def page(chain):
         pg.goto("http://localhost:8123/")
         try:
             pg.wait_for_function("document.getElementById('qPx').textContent.includes('200')")
+            pg.wait_for_timeout(500)
+            assert pg.inner_text("#qBal") == "Not connected", "wallet must not auto-connect"
             pg.click("#navW")
             pg.wait_for_function("document.getElementById('qBal').textContent.includes('USDC')")
         except Exception:

@@ -249,10 +249,10 @@ window.addEventListener('hashchange',route);
 const setAcct=a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a||'')?a:null;$('conn').textContent=acct?short(acct):'Connect wallet';if((location.hash||'').startsWith('#portfolio'))portfolio()};
 $('conn').onclick=async()=>{if(!eth){alertBox();return}
  try{const a=await eth.request({method:'eth_requestAccounts'});
-  if((await eth.request({method:'eth_chainId'}))!==CHAIN.chainId){try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN.chainId}]})}catch(e){if(e&&e.code===4902)await eth.request({method:'wallet_addEthereumChain',params:[CHAIN]})}}
   setAcct(a[0])}catch(e){}};
 const alertBox=()=>{const v=$('view');const d=document.createElement('p');d.className='note';d.textContent='No wallet found. Open this page in your wallet app browser.';v.prepend(d)};
-if(eth){eth.on?.('accountsChanged',a=>setAcct(a[0]));eth.request({method:'eth_accounts'}).then(a=>a&&a[0]&&setAcct(a[0])).catch(()=>{})}
+// no auto-connect: the wallet links only when the visitor taps Connect
+if(eth){eth.on?.('accountsChanged',a=>{if(acct)setAcct(a[0])})}
 
 /* ---------- start ---------- */
 route();
