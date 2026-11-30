@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.png">
-<title>Herms app</title>
+<title>Zapstocks app</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Herms app: markets table, unlocks, activity, portfolio, backing, developers. Light, like the reference app, in Herms colours. */
-:root{--bg:#fbf8ef;--card:#fff;--ink:#1a1306;--mut:#6f6248;--line:#efe7d2;--ac:#7a5408;--ok:#1f8a5b;--okbg:#e3f6ec;--bad:#c4321a;--soft:#f7f0dc}
+/* Zapstocks app: markets table, unlocks, activity, portfolio, backing, developers. Light, like the reference app, in Zapstocks colours. */
+:root{--bg:#f5f8ff;--card:#fff;--ink:#071a4a;--mut:#4a5a86;--line:#dbe3f5;--ac:#0047cc;--ok:#1f8a5b;--okbg:#e3f6ec;--bad:#c4321a;--soft:#e8eefc}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
 a{color:inherit}
 .num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
 .top{position:sticky;top:0;z-index:20;padding:14px max(3vw,10px) 8px;background:linear-gradient(var(--bg) 70%,transparent)}
-.pill{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:#fff;box-shadow:0 8px 30px #7a540814}
+.pill{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:#fff;box-shadow:0 8px 30px #0047cc14}
 .pill b{display:flex;align-items:center;gap:8px;font:800 22px 'Plus Jakarta Sans';margin-right:auto;text-decoration:none}.pill b img{height:24px;width:auto;flex:none}
 .xb{width:44px;height:44px;border-radius:50%;border:2px solid #3b2a7a;display:grid;place-items:center;flex:none}
 .ob{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font:700 15px 'Plus Jakarta Sans';text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink);white-space:nowrap}
-.rb{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Plus Jakarta Sans';color:#fff;border:3px solid transparent;cursor:pointer;white-space:nowrap;background:linear-gradient(#1c1e24,#2a2d35) padding-box,linear-gradient(90deg,#f7d86b,#7ee8a9,#6fa8ff,#c38cff) border-box}
-.tabs{display:flex;gap:4px;justify-content:center;margin:10px auto 0;width:max-content;max-width:100%;overflow-x:auto;background:#fff;padding:5px;border-radius:999px;box-shadow:0 6px 20px #7a540810}
+.rb{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Plus Jakarta Sans';color:#fff;border:3px solid transparent;cursor:pointer;white-space:nowrap;background:linear-gradient(#1c1e24,#2a2d35) padding-box,linear-gradient(90deg,#8fb4ff,#7ee8a9,#6fa8ff,#c38cff) border-box}
+.tabs{display:flex;gap:4px;justify-content:center;margin:10px auto 0;width:max-content;max-width:100%;overflow-x:auto;background:#fff;padding:5px;border-radius:999px;box-shadow:0 6px 20px #0047cc10}
 .tabs a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut)}
 .tabs a[aria-current=page]{background:var(--ink);color:#fff}
 main{max-width:1200px;margin:0 auto;padding:16px max(3vw,10px) 60px}
@@ -30,13 +30,13 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:10px 0 6px;letter-spaci
 .seg button{flex:none;border:0;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;font:600 15px 'Plus Jakarta Sans';cursor:pointer;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 input.search{min-height:44px;border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;font:16px 'Plus Jakarta Sans';flex:1 1 220px;max-width:320px;background:#fff}
-.tw{background:var(--card);border-radius:22px;box-shadow:0 10px 40px #7a54080f;overflow-x:auto}
+.tw{background:var(--card);border-radius:22px;box-shadow:0 10px 40px #0047cc0f;overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:760px}
 .tn div{margin-top:4px}.tn b{white-space:nowrap}
-th{font-size:13px;color:var(--mut);font-weight:600;text-align:right;padding:16px 14px;background:linear-gradient(90deg,#f6eef3,#f1f6f8)}
+th{font-size:13px;color:var(--mut);font-weight:600;text-align:right;padding:16px 14px;background:linear-gradient(90deg,#e8eefc,#f1f6f8)}
 th:first-child,td:first-child{text-align:left}
 td{padding:14px;border-top:1px solid var(--line);text-align:right;font-size:15px}
-tbody tr{cursor:pointer}tbody tr:hover{background:#fcf8f7}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f5f8ff}
 .tk{display:flex;align-items:center;gap:12px}.tk b{font-size:17px}.tk small{color:var(--mut);font-size:14px}
 .lg{position:relative;overflow:hidden;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px 'Plus Jakarta Sans';flex:none}
 .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
@@ -45,43 +45,43 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#fcf8f7}
 .up{color:var(--ok)}.dn{color:var(--bad)}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px #7a54080d}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px #0047cc0d}
 .card h3{margin:0 0 4px;font-size:18px}
 .k{color:var(--mut);font-size:13px}.v{font:600 22px 'JetBrains Mono',monospace}
-.barw{height:10px;border-radius:999px;background:#f1e9d4;overflow:hidden;margin:10px 0 6px}.barw i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#f5d27a)}
+.barw{height:10px;border-radius:999px;background:#dfe6f7;overflow:hidden;margin:10px 0 6px}.barw i{display:block;height:100%;background:linear-gradient(90deg,#d9381e,#8fb4ff)}
 .feed .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}.feed .row:first-child{border-top:0}
-pre{background:#120a02;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.6 'JetBrains Mono',monospace}
+pre{background:#071a4a;color:#eef3ff;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.6 'JetBrains Mono',monospace}
 .addr{font:13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
 .chart{height:220px;position:relative}.chart svg{position:absolute;inset:0;width:100%;height:100%}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 @media(max-width:600px){.pill .ob{display:none}.tabs{justify-content:flex-start}}
 
 /* ===== COMIC THEME ===== */
-:root{--ink-k:#120a02;--hal:radial-gradient(#120a0222 1.2px,transparent 1.6px) 0 0/10px 10px}
+:root{--ink-k:#071a4a;--hal:radial-gradient(#071a4a22 1.2px,transparent 1.6px) 0 0/10px 10px}
 h1,h2,h3,.hcopy h1,.rk summary{font-family:Bangers,'Plus Jakarta Sans',sans-serif!important;letter-spacing:.02em!important;font-weight:400!important}
 body{background-image:var(--hal)}
 .pill,.lc,.ticket,.fc,.ms>*,.qc,.prs span,.card,.tw,.tabs,.own,.fm,.rk,.ft,.mk,.unl .ms>*,.chart,pre,.seg,input,select{border:3px solid var(--ink-k)!important;box-shadow:6px 6px 0 var(--ink-k)!important}
 .rb,.rbw,.go,.xb,.ob,.cta a,.ucta a,.seg button,.qtabs button,.tabs a,button{font-family:Bangers,sans-serif!important;letter-spacing:.06em!important;font-weight:400!important;border:3px solid var(--ink-k)!important;box-shadow:4px 4px 0 var(--ink-k)!important;transition:transform .08s,box-shadow .08s!important}
 .rb:hover,.rbw:hover,.go:hover,.xb:hover,button:hover,.tabs a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink-k)!important}
 .rb:active,.rbw:active,.go:active,button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink-k)!important}
-.tabs a[aria-current=page],.seg button[aria-pressed=true]{background:#ffc21a!important;color:var(--ink-k)!important}
+.tabs a[aria-current=page],.seg button[aria-pressed=true]{background:#0047cc!important;color:#fff!important}
 
-body{background-color:#fff6d6!important}
-h1{font-size:clamp(44px,7vw,76px)!important;color:#120a02;text-shadow:4px 4px 0 #ffc21a}
-.card,.tw{background:#fffaeb!important}
+body{background-color:#eef3ff!important}
+h1{font-size:clamp(44px,7vw,76px)!important;color:#071a4a;text-shadow:4px 4px 0 #0047cc}
+.card,.tw{background:#ffffff!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="top">
   <nav class="pill">
-    <b><a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none"><img src="logo-dark.png" alt="">Herms</a></b>
-    <a class="xb" href="https://x.com/hermstocks" target="_blank" rel="noopener" aria-label="Herms on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+    <b><a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none"><img src="zap-logo-128.png" alt="">Zapstocks</a></b>
+    <a class="xb" href="https://x.com/hermstocks" target="_blank" rel="noopener" aria-label="Zapstocks on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
     <a class="ob" href="#backing">Reserves</a>
     <button class="rb" id="conn" type="button">Connect wallet</button>
   </nav>
   <div class="tabs" role="navigation" aria-label="App sections">
-    <a href="#markets">Markets</a><a href="#unlocks">Unlocks</a><a href="#activity">Herms</a><a href="#portfolio">Portfolio</a><a href="#backing">Backing</a><a href="#developers">Developers</a>
+    <a href="#markets">Markets</a><a href="#unlocks">Unlocks</a><a href="#activity">Zapstocks</a><a href="#portfolio">Portfolio</a><a href="#backing">Backing</a><a href="#developers">Developers</a>
   </div>
 </div>
 <main id="view"></main>
@@ -94,7 +94,7 @@ const USDC='0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
 const RPC='https://rpc.elysium.kinetiq.xyz';
 const FEED_FROM=2; // requests 0-1 were the team's launch tests; still on-chain, hidden from the feed
 const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[RPC],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
-// Herms markets. t = $HERMS market cap unlock target (keep in sync with index.html and keeper/watch.py).
+// Zapstocks markets. t = $ZAP market cap unlock target (keep in sync with index.html and keeper/watch.py).
 const T=[
  {h:'NVDA',n:'NVIDIA',k:'stock',t:7e3,col:'#2f9e44'},{h:'XYZ100',n:'Nasdaq-100',k:'index',t:15e3,col:'#7048e8'},
  {h:'SP500',n:'S&P 500',k:'index',t:30e3,col:'#1b2350'},{h:'SNDK',n:'Sandisk',k:'stock',t:50e3,col:'#c2255c'},
@@ -120,7 +120,7 @@ const NAMES={NVDA:'NVIDIA',GOOGL:'Alphabet',MU:'Micron',SNDK:'Sandisk',AMZN:'Ama
 const GROUP={XYZ100:'index',SP500:'index',JP225:'index',KR200:'index',NIFTY:'index',
  GOLD:'commodity',SILVER:'commodity',CL:'commodity',BRENTOIL:'commodity',COPPER:'commodity',NATGAS:'commodity',PLATINUM:'commodity',PALLADIUM:'commodity',HO:'commodity',
  EUR:'fx',JPY:'fx',GBP:'fx',SOXL:'etf',SOXS:'etf',EWY:'etf',KORU:'etf',TLT:'etf',SMH:'etf',TQQQ:'etf',EWZ:'etf',EWT:'etf',EWJ:'etf',XBI:'etf',URNM:'etf',XLE:'etf',MAGS:'etf'};
-const PAL=['#2f9e44','#7048e8','#1b2350','#c2255c','#1a73e8','#e8590c','#f08c00','#1971c2','#c92a2a','#3b5bdb','#2b8a3e','#343a40','#e03131','#495057','#1c7ed6','#7a5408','#0b7285','#862e9c'];
+const PAL=['#2f9e44','#7048e8','#1b2350','#c2255c','#1a73e8','#e8590c','#f08c00','#1971c2','#c92a2a','#3b5bdb','#2b8a3e','#343a40','#e03131','#495057','#1c7ed6','#0047cc','#0b7285','#862e9c'];
 const colFor=h=>{let x=0;for(const c of h)x=(x*31+c.charCodeAt(0))>>>0;return PAL[x%PAL.length]};
 const ensure=h=>{let m=T.find(x=>x.h===h);if(!m){m={h,n:NAMES[h]||h,k:GROUP[h]||'stock',t:null,col:colFor(h),p:null,c:null,f:null,oi:null,vol:null,open:false,token:null,supply:0,pos:0};T.push(m)}return m};
 const VABI=['function markets(bytes32) view returns (address token,bool open,uint256 position)','function marketCount() view returns (uint256)','function marketIds(uint256) view returns (bytes32)','function reserves(bytes32) view returns (uint256 supply,uint256 position,address account)','function requestCount() view returns (uint256)','function getRequest(uint256) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function hlAccount() view returns (address)','function feeBps() view returns (uint256)'];
@@ -165,18 +165,18 @@ markets(){return `<h1>Markets</h1><p class="sub"><span id="cnt"></span>Live from
  <div class="tw"><table><thead><tr><th>Token</th><th>Price</th><th>24h</th><th>Holding cost / yr</th><th>Open on market</th><th>24h volume</th><th>Vault</th></tr></thead><tbody id="rows"></tbody></table></div>
  <p class="note">Holding cost is the Hyperliquid funding rate, annualised. Tap a row for details.</p>`},
 unlocks(){const L=T.filter(x=>x.t),ni=L.findIndex(x=>!x.open&&mcap<x.t),nx=L[ni];
- return `<h1>Unlocks</h1><p class="sub">Every $HERMS milestone opens a new stock. When $HERMS closes an hour above a milestone, that market opens on Herms.</p>
- <div class="card" style="margin-bottom:14px"><div class="k">$HERMS market cap</div><div class="v">${mcap?kk(mcap):'Not launched'}</div>
+ return `<h1>Unlocks</h1><p class="sub">Every $ZAP milestone opens a new stock. When $ZAP closes an hour above a milestone, that market opens on Zapstocks.</p>
+ <div class="card" style="margin-bottom:14px"><div class="k">$ZAP market cap</div><div class="v">${mcap?kk(mcap):'Not launched'}</div>
  ${nx?`<div class="k" style="margin-top:8px">Next: <b>e${nx.h}</b> at ${kk(nx.t)}</div><div class="barw"><i style="width:${Math.min(100,mcap/nx.t*100)}%"></i></div>`:''}</div>
  <div class="cards">${T.filter(m=>m.t).map(m=>`<div class="card"><div class="tk">${LOGO(m.h,m.col)}<div><h3>e${m.h}</h3><small class="k">${m.n}</small></div></div>
- <div class="k" style="margin-top:12px">${m.open?'Open on Herms':'Unlocks at '+kk(m.t)}</div><div class="barw"><i style="width:${m.open?100:Math.min(100,mcap/m.t*100)}%"></i></div></div>`).join('')}</div>`},
-activity(){return `<h1>Herms activity</h1><p class="sub">Latest mints and redemptions on the Herms vault, straight from Elysium.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
-portfolio(){return `<h1>Portfolio</h1><p class="sub">Your Herms tokens on Elysium, valued at live Hyperliquid prices.</p><div id="pf" class="card"><div class="empty">${acct?'Loading…':'Connect your wallet to see your tokens.'}</div></div>`},
+ <div class="k" style="margin-top:12px">${m.open?'Open on Zapstocks':'Unlocks at '+kk(m.t)}</div><div class="barw"><i style="width:${m.open?100:Math.min(100,mcap/m.t*100)}%"></i></div></div>`).join('')}</div>`},
+activity(){return `<h1>Zapstocks activity</h1><p class="sub">Latest mints and redemptions on the Zapstocks vault, straight from Elysium.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
+portfolio(){return `<h1>Portfolio</h1><p class="sub">Your Zapstocks tokens on Elysium, valued at live Hyperliquid prices.</p><div id="pf" class="card"><div class="empty">${acct?'Loading…':'Connect your wallet to see your tokens.'}</div></div>`},
 backing(){return `<h1>Backing</h1><p class="sub">Every token out on Elysium against the position held on Hyperliquid. Read it yourself from <span class="addr">reserves()</span> on the vault.</p>
  <div class="tw"><table style="min-width:600px"><thead><tr><th>Token</th><th>Tokens out</th><th>Position on Hyperliquid</th><th>Ratio</th><th>Value</th></tr></thead><tbody id="bk"></tbody></table></div>
  <div class="card" style="margin-top:14px"><div class="k">Vault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">Hyperliquid account holding the positions</div><div class="addr" id="hla">…</div></div>`},
 developers(){return `<h1>Developers</h1><p class="sub">Read vault data straight from Elysium (chain id 99901).</p>
- <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $HERMS milestone)</div><div class="addr">0xeaF4db574DAbB9f9C4fC549F6ba53ad233BA71CB</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
+ <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $ZAP milestone)</div><div class="addr">0xeaF4db574DAbB9f9C4fC549F6ba53ad233BA71CB</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
  <pre>import { createPublicClient, http, stringToHex } from "viem";
 
 const client = createPublicClient({ transport: http("${RPC}") });
@@ -198,7 +198,7 @@ token(h){const m=/^[A-Z0-9]{1,20}$/.test(h||'')?ensure(h):null;if(!m)return V.ma
  <div class="card"><div class="k">Open on market</div><div class="v">${m.oi==null?'—':big(m.oi)}</div></div>
  <div class="card"><div class="k">Vault</div><div style="margin-top:6px">${status(m)}</div><div class="k" style="margin-top:8px">Tokens out ${fmt(m.supply,4)}</div></div></div>
  <div class="card" style="margin-top:14px"><div class="k">Last 24 hours</div><div class="chart" id="ch"></div></div>
- <p style="margin-top:16px">${m.open?`<a class="rb" style="text-decoration:none;display:inline-flex;align-items:center" href="/#mint">Mint e${m.h}</a>`:(m.t?`<span class="badge b-soon">Minting opens when $HERMS reaches ${kk(m.t)}</span>`:'<span class="badge b-soon">Opening soon on Herms</span>')}</p>`}
+ <p style="margin-top:16px">${m.open?`<a class="rb" style="text-decoration:none;display:inline-flex;align-items:center" href="/#mint">Mint e${m.h}</a>`:(m.t?`<span class="badge b-soon">Minting opens when $ZAP reaches ${kk(m.t)}</span>`:'<span class="badge b-soon">Opening soon on Zapstocks</span>')}</p>`}
 };
 
 const rows=()=>{const el=$('rows');if(!el)return;const s=q.trim().toLowerCase();
@@ -225,7 +225,7 @@ const feed=async()=>{const el=$('feed');if(!el||!vault)return;
 const portfolio=async()=>{const el=$('pf');if(!el)return;if(!acct){el.innerHTML='<div class="empty">Connect your wallet to see your tokens.</div>';return}
  try{const held=await Promise.all(T.filter(m=>m.token).map(async m=>({m,b:+E.formatEther(await new E.Contract(m.token,ERC,rpc).balanceOf(acct))})));
   const has=held.filter(x=>x.b>0);const total=has.reduce((s,x)=>s+(x.m.p||0)*x.b,0);
-  el.innerHTML=`<div class="k">Total value</div><div class="v">$${fmt(total)}</div>`+(has.length?has.map(({m,b})=>`<div class="row" style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)"><div class="tk">${LOGO(m.h,m.col)}<b>e${m.h}</b></div><span class="num">${fmt(b,4)} · $${fmt(b*(m.p||0))}</span></div>`).join(''):'<div class="empty">No Herms tokens in '+short(acct)+' yet.</div>')}
+  el.innerHTML=`<div class="k">Total value</div><div class="v">$${fmt(total)}</div>`+(has.length?has.map(({m,b})=>`<div class="row" style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)"><div class="tk">${LOGO(m.h,m.col)}<b>e${m.h}</b></div><span class="num">${fmt(b,4)} · $${fmt(b*(m.p||0))}</span></div>`).join(''):'<div class="empty">No Zapstocks tokens in '+short(acct)+' yet.</div>')}
  catch(e){el.innerHTML='<div class="empty">Could not read balances right now.</div>'}};
 const chart=async h=>{const el=$('ch');if(!el)return;
  try{const now=Date.now(),c=await post({type:'candleSnapshot',req:{coin:'xyz:'+h,interval:'15m',startTime:now-864e5,endTime:now}});

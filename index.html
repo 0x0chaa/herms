@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Herms · US stocks on Elysium</title>
-<meta name="theme-color" content="#0f0b05">
+<title>Zapstocks · US stocks on Elysium</title>
+<meta name="theme-color" content="#071a4a">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Herms v3 — "comic-book trading terminal": black ink, gold paper, halftone, panels. */
-:root{--k:#0f0b05;--y:#ffc21a;--y2:#ffd85c;--p:#fff6dc;--p2:#fbecc0;--m:#6b5a36;--up:#14a05c;--dn:#d9381e;--bg:var(--p);--ink:var(--k);--mut:var(--m);--line:#0f0b0522;--card:#fff;--ac:var(--y);
- --sh:6px 6px 0 var(--k);--b:3px solid var(--k);--hal:radial-gradient(#0f0b0518 1.3px,transparent 1.7px) 0 0/11px 11px}
+/* Zapstocks — "comic-book trading terminal": navy ink, blue paper, halftone, panels. */
+:root{--k:#071a4a;--y:#0047cc;--yl:#8fb4ff;--y2:#3d7bff;--p:#f1f5ff;--p2:#dbe6ff;--m:#4a5a86;--up:#14a05c;--dn:#d9381e;--bg:var(--p);--ink:var(--k);--mut:var(--m);--line:#071a4a22;--card:#fff;--ac:var(--y);
+ --sh:6px 6px 0 var(--k);--b:3px solid var(--k);--hal:radial-gradient(#071a4a18 1.3px,transparent 1.7px) 0 0/11px 11px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--p) var(--hal);color:var(--k);font:16px/1.55 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}img{max-width:100%}
@@ -20,38 +20,38 @@ h1,h2,h3,.bang{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spac
 .num{white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 section{padding:clamp(56px,8vw,104px) 0;position:relative}
-.kick{display:inline-block;font:700 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;background:var(--k);color:var(--y);padding:6px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:18px}
+.kick{display:inline-block;font:700 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;background:var(--y);color:#fff;padding:6px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:18px}
 .h2{font-size:clamp(44px,7vw,88px)}
 .h2 em{font-style:normal;color:var(--y);-webkit-text-stroke:2.5px var(--k);paint-order:stroke fill;text-shadow:4px 4px 0 var(--k)}
-.lead{font-size:clamp(17px,2vw,20px);max-width:620px;color:#3b3220}
+.lead{font-size:clamp(17px,2vw,20px);max-width:620px;color:#24345e}
 .panel{background:#fff;border:var(--b);border-radius:20px;box-shadow:var(--sh)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:14px;border:var(--b);box-shadow:4px 4px 0 var(--k);background:var(--y);color:var(--k);font:22px/1 Bangers,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn{color:#fff!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:14px;border:var(--b);box-shadow:4px 4px 0 var(--k);background:var(--y);color:var(--k);font:22px/1 Bangers,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--k)}
 .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--k)}
-.btn.w{background:#fff}.btn.k{background:var(--k);color:var(--y)}
+.btn.w{background:#fff;color:var(--k)!important}.btn.k{color:var(--yl)!important}.btn.k{background:var(--k);color:var(--yl)}
 .btn.k{box-shadow:4px 4px 0 var(--y)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:60;background:var(--k);color:var(--p);border-bottom:3px solid var(--y)}
 .nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font:30px Bangers,sans-serif;letter-spacing:.05em;color:var(--y);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font:30px Bangers,sans-serif;letter-spacing:.05em;color:#fff;text-decoration:none}
 .brand img{height:40px;width:auto}
 .nav nav{display:flex;gap:4px;margin-left:12px}
-.nav nav a{text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px;color:#f1e4c0}
-.nav nav a:hover{background:#ffffff14;color:var(--y)}
+.nav nav a{text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px;color:#dfe8ff}
+.nav nav a:hover{background:#ffffff14;color:var(--yl)}
 .nav .sp{flex:1}
-.xb{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:2px solid #f1e4c055;color:var(--p)}
-.xb:hover{border-color:var(--y);color:var(--y)}
+.xb{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:2px solid #dfe8ff55;color:var(--p)}
+.xb:hover{border-color:var(--yl);color:var(--yl)}
 .nav .btn{min-height:44px;font-size:19px;padding:0 18px;box-shadow:3px 3px 0 #fff3}
 @media(max-width:900px){.nav nav{display:none}}
 
 /* hero */
-.hero{background:var(--k) radial-gradient(#ffc21a26 1.4px,transparent 1.8px) 0 0/12px 12px;color:var(--p);padding:clamp(36px,6vw,72px) 0 0;overflow:hidden}
+.hero{background:var(--k) radial-gradient(#4d86ff26 1.4px,transparent 1.8px) 0 0/12px 12px;color:var(--p);padding:clamp(36px,6vw,72px) 0 0;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(64px,10.5vw,150px);color:var(--y);-webkit-text-stroke:3px var(--k);paint-order:stroke fill;text-shadow:7px 7px 0 #000,7px 7px 0 2px var(--y)}
+.hero h1{font-size:clamp(64px,10.5vw,150px);color:var(--yl);-webkit-text-stroke:3px var(--k);paint-order:stroke fill;text-shadow:7px 7px 0 #000,7px 7px 0 2px var(--y)}
 .hero h1 span{display:block;color:var(--p)}
-.hero h1 .tilt{display:inline-block;background:var(--y);color:var(--k);-webkit-text-stroke:0;text-shadow:none;padding:2px 16px 0;border:3px solid var(--k);box-shadow:6px 6px 0 var(--p);transform:rotate(-3deg);margin:10px 0 6px;border-radius:10px}
+.hero h1 .tilt{display:inline-block;background:var(--y);color:#fff;-webkit-text-stroke:0;text-shadow:none;padding:2px 16px 0;border:3px solid var(--k);box-shadow:6px 6px 0 var(--p);transform:rotate(-3deg);margin:10px 0 6px;border-radius:10px}
 .bub{position:relative;margin:30px 0 26px;background:var(--p);color:var(--k);border:3px solid var(--k);border-radius:24px;padding:16px 20px;box-shadow:6px 6px 0 var(--y);max-width:560px;font-size:17px}
 .bub:before{content:"";position:absolute;left:38px;top:-20px;border:10px solid transparent;border-bottom:14px solid var(--p);filter:drop-shadow(0 -3px 0 var(--k))}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px}
@@ -64,16 +64,16 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .stick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(36px,5vw,56px)}
 .lc{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--k);background:var(--p);border:3px solid var(--k);border-radius:16px;padding:12px 16px;box-shadow:5px 5px 0 var(--y);min-width:0;transition:transform .08s}
 .lc:hover{transform:translate(-2px,-2px)}
-.lc .ll{flex:none;font:20px Bangers,sans-serif;letter-spacing:.05em;background:var(--k);color:var(--y);padding:6px 10px;border-radius:10px}
+.lc .ll{flex:none;font:20px Bangers,sans-serif;letter-spacing:.05em;background:var(--k);color:var(--yl);padding:6px 10px;border-radius:10px}
 .lc .lr{display:flex;flex-direction:column;min-width:0}
-.lc .lr b{font-weight:700}.lc small{color:#5a4c30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .lr b{font-weight:700}.lc small{color:#3d4f7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lc code{font-size:12px}
 #hcopy{border:0;background:none;cursor:pointer;font-size:14px;padding:0 4px}
-.tape{margin-top:clamp(40px,6vw,64px);background:var(--y);color:var(--k);border-block:3px solid var(--k);overflow:hidden;transform:rotate(-1.2deg) scale(1.03);box-shadow:0 6px 0 #000}
+.tape{margin-top:clamp(40px,6vw,64px);background:var(--y);color:#fff;border-block:3px solid var(--k);overflow:hidden;transform:rotate(-1.2deg) scale(1.03);box-shadow:0 6px 0 #000}
 #tape{display:flex;width:max-content;animation:run 34s linear infinite;padding:12px 0}
-#tape span{display:flex;align-items:center;gap:10px;padding:0 22px;font:700 17px 'Space Grotesk';border-right:2px dashed #0f0b0555}
+#tape span{display:flex;align-items:center;gap:10px;padding:0 22px;font:700 17px 'Space Grotesk';border-right:2px dashed #071a4a55}
 #tape em{font:600 15px 'JetBrains Mono';font-style:normal}
-#tape i{font:600 14px 'JetBrains Mono';font-style:normal}#tape i.u{color:#0a6b3a}#tape i.d{color:#a3200c}
+#tape i{font:600 14px 'JetBrains Mono';font-style:normal}#tape i.u{color:#7dffb4}#tape i.d{color:#ffb3a3}
 @keyframes run{to{transform:translateX(-50%)}}
 .lg,.lg2,.lg3,.lgs{position:relative;overflow:hidden;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px 'Space Grotesk';flex:none;border:2px solid var(--k)}
 .lg{width:34px;height:34px}.lg2{width:54px;height:54px;font-size:16px}.lg3{width:44px;height:44px}
@@ -85,7 +85,7 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .stats{padding:clamp(48px,6vw,72px) 0 0}
 .stt{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .stt div{background:#fff;border:var(--b);border-radius:18px;box-shadow:var(--sh);padding:20px 22px}
-.stt div:nth-child(2){background:var(--y)}.stt div:nth-child(4){background:var(--k);color:var(--y)}
+.stt div:nth-child(2){background:var(--y);color:#fff}.stt div:nth-child(4){background:var(--k);color:var(--yl)}
 .stt b{display:block;font:clamp(36px,4.6vw,56px)/1 Bangers,sans-serif;letter-spacing:.03em}
 .stt span{font-weight:600}
 .live-note{font:13px 'JetBrains Mono',monospace;color:var(--m);margin-top:14px}
@@ -97,14 +97,14 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .fm h3{font-size:42px;margin-bottom:14px}
 .qtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .qtabs button{min-height:48px;border:3px solid var(--k);border-radius:12px;background:var(--p);font:21px Bangers,sans-serif;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.qtabs button[aria-pressed=true]{background:var(--k);color:var(--y)}
+.qtabs button[aria-pressed=true]{background:var(--k);color:var(--yl)}
 .qasset small{display:block;font:600 12px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;color:var(--m);margin-bottom:6px}
 .fb{display:flex;align-items:center;gap:12px;border:3px solid var(--k);border-radius:14px;padding:10px 14px;margin-bottom:10px;background:var(--p)}
 .fb label{display:block;font:600 12px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;color:var(--m)}
 .fb select,.fb input{width:100%;border:0;background:transparent;font:700 20px 'Space Grotesk';color:var(--k);padding:2px 0;outline:none}
-.ro{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:2px dashed #0f0b0522}
+.ro{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:2px dashed #071a4a22}
 .ro small{color:var(--m)}
-.fm p{font-size:14px;color:#4a3d22}
+.fm p{font-size:14px;color:#2c3d6a}
 #qGo{width:100%;min-height:60px;font-size:26px}
 #qCancel{width:100%;margin-top:12px}
 #qMsg{min-height:24px;margin-top:12px;font-size:15px}
@@ -117,14 +117,14 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .up{color:var(--up)}.dn{color:var(--dn)}
 .rk{margin-top:20px;padding:18px 20px;background:var(--k);color:var(--p);border-radius:18px;border:3px solid var(--k);box-shadow:6px 6px 0 var(--y)}
 .rk p{margin:0 0 6px}
-.rk summary{cursor:pointer;font:22px Bangers,sans-serif;letter-spacing:.05em;color:var(--y);list-style:none}
+.rk summary{cursor:pointer;font:22px Bangers,sans-serif;letter-spacing:.05em;color:var(--yl);list-style:none}
 .rk summary::-webkit-details-marker{display:none}
 @media(max-width:900px){.term{grid-template-columns:1fr}}
 
 /* unlocks — level map */
-.unl{background:var(--y) radial-gradient(#0f0b0530 1.5px,transparent 2px) 0 0/12px 12px;border-block:3px solid var(--k)}
+.unl{background:#cfdcff radial-gradient(#0047cc30 1.5px,transparent 2px) 0 0/12px 12px;border-block:3px solid var(--k)}
 .mtop{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:28px}
-.mc{background:var(--k);color:var(--y);border:3px solid var(--k);border-radius:20px;padding:18px 24px;box-shadow:6px 6px 0 #fff;min-width:280px}
+.mc{background:var(--k);color:var(--yl);border:3px solid var(--k);border-radius:20px;padding:18px 24px;box-shadow:6px 6px 0 #fff;min-width:280px}
 .mc small{color:var(--p);font:600 12px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.1em}
 .mc .big{font:clamp(40px,5vw,60px)/1 Bangers,sans-serif;letter-spacing:.03em;margin-top:4px}
 .mc .pct{color:var(--p);font-size:14px}
@@ -144,11 +144,11 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .ms .bar{height:12px;border-width:2px}
 .ms .st{font:700 13px 'Space Grotesk';text-transform:uppercase;letter-spacing:.06em}
 .ms article.on{background:var(--k);color:var(--p);box-shadow:6px 6px 0 #fff;transform:translateY(-6px) rotate(-1deg)}
-.ms article.on small{color:#d8c79c}.ms article.on .st{color:var(--y)}
+.ms article.on small{color:#b8c8f0}.ms article.on .st{color:var(--yl)}
 .ms article.done{background:#dff6e8}
 .ms article.lk{opacity:.92}
 .ucta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.fine{font-size:13px;color:#3b3220;max-width:760px;margin-top:18px}
+.fine{font-size:13px;color:#24345e;max-width:760px;margin-top:18px}
 @media(max-width:1100px){.ms{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.ms{grid-template-columns:1fr 1fr}.mtop{grid-template-columns:1fr}.mc{min-width:0}}
 @media(max-width:430px){.ms{grid-template-columns:1fr}}
@@ -156,11 +156,11 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 /* featured panels */
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,30px);margin-top:34px}
 .fc{position:relative;background:#fff;border:3px solid var(--k);border-radius:22px;box-shadow:var(--sh);padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:16px}
-.fc:nth-child(1){background:var(--k);color:var(--p)}.fc:nth-child(4){background:var(--y)}
+.fc:nth-child(1){background:var(--k);color:var(--p)}.fc:nth-child(4){background:var(--y);color:#fff}.fc:nth-child(4) .arw{color:var(--k)}
 .fc .t{font-size:clamp(19px,2.2vw,24px);margin:0;padding-right:48px;line-height:1.3}
 .fc .t b{font-family:Bangers,sans-serif;font-weight:400;font-size:1.5em;letter-spacing:.04em;display:block}
-.fc:nth-child(1) .t b{color:var(--y)}
-.arw{position:absolute;top:18px;right:18px;width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--k);border-radius:12px;background:var(--y);color:var(--k);text-decoration:none;font-weight:700;box-shadow:3px 3px 0 var(--k)}
+.fc:nth-child(1) .t b{color:var(--yl)}
+.arw{position:absolute;top:18px;right:18px;width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--k);border-radius:12px;background:var(--y);color:#fff;text-decoration:none;font-weight:700;box-shadow:3px 3px 0 var(--k)}
 .fc:nth-child(1) .arw{box-shadow:3px 3px 0 var(--y)}
 .fc:nth-child(4) .arw{background:#fff}
 .qc{background:var(--p);color:var(--k);border:3px solid var(--k);border-radius:16px;padding:14px}
@@ -173,10 +173,10 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr}}
 
 /* after hours */
-.aft{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;background:var(--k) radial-gradient(#ffc21a22 1.4px,transparent 1.8px) 0 0/12px 12px;color:var(--p);border:3px solid var(--k);border-radius:28px;box-shadow:10px 10px 0 var(--y);padding:clamp(26px,4vw,52px)}
-.aft .h2{color:var(--y)}
+.aft{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;background:var(--k) radial-gradient(#4d86ff22 1.4px,transparent 1.8px) 0 0/12px 12px;color:var(--p);border:3px solid var(--k);border-radius:28px;box-shadow:10px 10px 0 var(--y);padding:clamp(26px,4vw,52px)}
+.aft .h2{color:var(--yl)}
 .when{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px}
-.when span{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--y);color:var(--y);border-radius:999px;padding:8px 14px;font-weight:700}
+.when span{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--y);color:var(--yl);border-radius:999px;padding:8px 14px;font-weight:700}
 .when svg{width:22px;height:22px}.when svg *{fill:var(--y)}
 #moon{width:100%;height:auto;display:block}
 @media(max-width:860px){.aft{grid-template-columns:1fr}}
@@ -184,51 +184,52 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 /* how */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;counter-reset:s}
 .steps>div{position:relative;background:#fff;border:3px solid var(--k);border-radius:20px;box-shadow:var(--sh);padding:56px 22px 22px}
-.steps>div:before{counter-increment:s;content:counter(s);position:absolute;top:-26px;left:18px;width:64px;height:64px;display:grid;place-items:center;background:var(--y);border:3px solid var(--k);border-radius:50%;font:38px Bangers,sans-serif;box-shadow:4px 4px 0 var(--k)}
+.steps>div:before{counter-increment:s;content:counter(s);position:absolute;top:-26px;left:18px;width:64px;height:64px;display:grid;place-items:center;background:var(--y);color:#fff;border:3px solid var(--k);border-radius:50%;font:38px Bangers,sans-serif;box-shadow:4px 4px 0 var(--k)}
 .steps h3{font-size:30px;margin-bottom:8px}
-.steps p{margin:0;color:#3b3220}
+.steps p{margin:0;color:#24345e}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.facts span{background:var(--k);color:var(--y);border-radius:10px;padding:8px 14px;font:600 14px 'JetBrains Mono'}
+.facts span{background:var(--k);color:var(--yl);border-radius:10px;padding:8px 14px;font:600 14px 'JetBrains Mono'}
 @media(max-width:860px){.steps{grid-template-columns:1fr;gap:40px}}
 
 /* proof: reserves + api */
 .proof{background:var(--k);color:var(--p);border-top:3px solid var(--y)}
-.proof .h2{color:var(--y)}.proof .lead{color:#e9dcb6}
+.proof .h2{color:var(--yl)}.proof .lead{color:#c9d6f5}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px;align-items:start}
-.box{background:#1b1409;border:3px solid var(--y);border-radius:20px;padding:20px;box-shadow:6px 6px 0 #000;min-width:0}
-.box h3{font-size:30px;color:var(--y);margin-bottom:12px}
-.box p{color:#e9dcb6;font-size:15px}
-.box code{color:var(--y)}
+.box{background:#0d2260;border:3px solid var(--y);border-radius:20px;padding:20px;box-shadow:6px 6px 0 #000;min-width:0}
+.box h3{font-size:30px;color:var(--yl);margin-bottom:12px}
+.box p{color:#c9d6f5;font-size:15px}
+.box code{color:var(--yl)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;color:#bfae80;text-align:left;padding:8px 6px;border-bottom:2px solid #ffc21a55}
+th{font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;color:#8fa3d6;text-align:left;padding:8px 6px;border-bottom:2px solid #4d86ff55}
 td{padding:10px 6px;border-bottom:1px solid #ffffff14}
 .r{text-align:right}
 td.ok,.ok{color:#5fe09a}
 .scroll{overflow-x:auto}
-.ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:12px 'JetBrains Mono';color:#bfae80;margin-bottom:10px}
-pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;padding:16px;overflow-x:auto;font-size:12.5px;line-height:1.6;color:#f1e4c0}
-.kw{color:#ff9f43}.st2{color:var(--y)}.cm{color:#8c7d58}
+.ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:12px 'JetBrains Mono';color:#8fa3d6;margin-bottom:10px}
+pre{margin:0;background:#06133a;border:2px solid #4d86ff44;border-radius:14px;padding:16px;overflow-x:auto;font-size:12.5px;line-height:1.6;color:#dfe8ff}
+.kw{color:#ff7ac6}.st2{color:var(--yl)}.cm{color:#7083b5}
 .copy{margin-top:14px}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #ffffff22}
  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
- .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:#bfae80}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:#8fa3d6}
  .stack td:empty{display:none}}
 
 /* footer */
-.ft{background:var(--y);color:var(--k);border-top:3px solid var(--k);padding:clamp(40px,6vw,64px) 0 28px}
+.ft{background:var(--y);color:#fff;border-top:3px solid var(--k);padding:clamp(40px,6vw,64px) 0 28px}
 .ft .wrap{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px}
-.ft .brand{color:var(--k);font-size:42px;-webkit-text-stroke:0}
+.ft .brand{color:#fff;font-size:42px;-webkit-text-stroke:0}
 .ft h4{font:22px Bangers,sans-serif;letter-spacing:.05em;margin:0 0 10px}
 .ft a{display:block;text-decoration:none;font-weight:600;margin-bottom:6px}
 .ft a:hover{text-decoration:underline}
 .ft .ftrisk{grid-column:1/-1;background:var(--k);color:var(--p);border-radius:16px;padding:16px 20px}
-.ft .ftrisk h4{color:var(--y)}.ft .ftrisk p{margin:0;font-size:14px}
+.ft .ftrisk h4{color:var(--yl)}.ft .ftrisk p{margin:0;font-size:14px}
 .ft small{grid-column:1/-1;font-size:13px}
 @media(max-width:860px){.ft .wrap{grid-template-columns:1fr 1fr}.ft .wrap>:first-child{grid-column:1/-1}}
 .btn{white-space:nowrap}
-@media(max-width:560px){.nav .wrap{gap:10px}.nav .btn{font-size:16px;padding:0 12px;min-height:40px}.brand{font-size:26px}.brand img{height:34px}.xb{width:40px;height:40px}.boom.a{font-size:22px}.boom.b{font-size:20px;width:100px;height:100px;right:-14px}.hero .cta .btn{flex:1}}
+@media(max-width:560px){.nav .wrap{gap:10px}.nav .btn{font-size:16px;padding:0 12px;min-height:40px}.brand{font-size:22px;gap:6px}.brand img{height:32px}.xb{width:40px;height:40px}.boom.a{font-size:22px}.boom.b{font-size:20px;width:100px;height:100px;right:-14px}.hero .cta .btn{flex:1}}
 .boom{font-size:26px}
+@media(max-width:420px){.nav .xb{display:none}}
 @media (prefers-reduced-motion:reduce){#tape{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -236,10 +237,10 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
 <body id="top">
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="bull-gold.png" alt="">Herms</a>
+    <a class="brand" href="#top"><img src="zap-logo-128.png" alt="">Zapstocks</a>
     <nav><a href="#trade">Mint</a><a href="#unlocks">Unlocks</a><a href="#markets">Markets</a><a href="#how">How it works</a><a href="#proof">Proof</a><a href="/app">App ›</a></nav>
     <span class="sp"></span>
-    <a class="xb" href="https://x.com/hermstocks" target="_blank" rel="noopener" aria-label="Herms on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+    <a class="xb" href="https://x.com/hermstocks" target="_blank" rel="noopener" aria-label="Zapstocks on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
     <button class="btn" id="navW" type="button">Connect wallet</button>
   </div>
 </header>
@@ -248,13 +249,13 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
   <div class="wrap">
     <div>
       <h1>The first <span class="tilt">US stocks</span><span>on Elysium</span></h1>
-      <p class="bub">Mint with HYPE or USDC. Every token is backed 1:1 by a live position on Hyperliquid, and $HERMS milestones unlock new stocks, starting with eNVDA at $7K.</p>
+      <p class="bub">Mint with HYPE or USDC. Every token is backed 1:1 by a live position on Hyperliquid, and $ZAP milestones unlock new stocks, starting with eNVDA at $7K.</p>
       <div class="cta"><a class="btn" href="#trade">Mint stocks</a><a class="btn w" href="/app#markets">See all markets</a></div>
     </div>
     </div>
   <div class="wrap stick">
     <a class="lc" href="#trade"><span class="ll">Live now</span><span class="lr"><b id="liveN">Checking markets…</b><small id="liveS">Mint one with HYPE or USDC ›</small></span></a>
-    <a class="lc" id="hcard" href="#unlocks"><span class="ll">$HERMS</span><span class="lr"><small class="ca">CA <code id="hca">launching soon</code><button type="button" id="hcopy" hidden aria-label="Copy contract address">⧉</button></small><small id="hbuy">See the unlock ladder ›</small></span></a>
+    <a class="lc" id="hcard" href="#unlocks"><span class="ll">$ZAP</span><span class="lr"><small class="ca">CA <code id="hca">launching soon</code><button type="button" id="hcopy" hidden aria-label="Copy contract address">⧉</button></small><small id="hbuy">See the unlock ladder ›</small></span></a>
   </div>
   <div class="tape" aria-label="Latest prices"><div id="tape"></div></div>
 </section>
@@ -279,9 +280,9 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
       <div class="panel fm">
         <h3>Mint your first token</h3>
         <div class="qtabs" role="group" aria-label="Mode"><button type="button" id="qmM" aria-pressed="true">Mint</button><button type="button" id="qmR" aria-pressed="false">Redeem</button></div>
-        <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true"><span class="lgs" style="background:#2e1e06;color:#f7e3b0">H<img src="logos/HYPE.png" alt="" onerror="this.remove()"></span>HYPE</button><button type="button" id="qaU" aria-pressed="false"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDC.png" alt="" onerror="this.remove()"></span>USDC</button></div></div>
+        <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true"><span class="lgs" style="background:#0d2260;color:#dfe8ff">H<img src="logos/HYPE.png" alt="" onerror="this.remove()"></span>HYPE</button><button type="button" id="qaU" aria-pressed="false"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDC.png" alt="" onerror="this.remove()"></span>USDC</button></div></div>
         <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1;min-width:0"><label for="qSym">Market</label><select id="qSym"></select></div></div>
-        <div class="fb"><span class="lg3" id="qInLg" style="background:#2e1e06;color:#f7e3b0">H</span><div style="flex:1;min-width:0"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
+        <div class="fb"><span class="lg3" id="qInLg" style="background:#0d2260;color:#dfe8ff">H</span><div style="flex:1;min-width:0"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
         <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
         <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
         <div class="ro"><small>HYPE price</small><b class="num" id="qHp"></b></div>
@@ -301,7 +302,7 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
             <li>Holding cost follows the hourly funding rate.</li>
             <li>Margin sits in a single Hyperliquid account held by the team.</li>
             <li>Contracts are still in testing.</li>
-            <li>$HERMS is the project token and nothing backs it.</li>
+            <li>$ZAP is the project token and nothing backs it.</li>
           </ul></details>
         </div>
       </div>
@@ -314,18 +315,18 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
     <div class="mtop">
       <div>
         <span class="kick">Level up</span>
-        <h2 class="h2">Every $HERMS milestone <em>unlocks</em> a stock</h2>
-        <p class="lead">When $HERMS's market cap closes an hour above a milestone, that stock opens on Herms automatically. Its Hyperliquid margin is funded by $HERMS fees.</p>
+        <h2 class="h2">Every $ZAP milestone <em>unlocks</em> a stock</h2>
+        <p class="lead">When $ZAP's market cap closes an hour above a milestone, that stock opens on Zapstocks automatically. Its Hyperliquid margin is funded by $ZAP fees.</p>
       </div>
-      <div class="mc"><small>$HERMS market cap</small><div class="big num" id="mcap"></div><div class="pct" id="mpct"></div></div>
+      <div class="mc"><small>$ZAP market cap</small><div class="big num" id="mcap"></div><div class="pct" id="mpct"></div></div>
     </div>
     <div class="prog"><div class="row"><span id="nx"></span><span id="togo"></span></div><div class="bar"><i id="nbar"></i></div></div>
     <div class="ms" id="ms"></div>
     <div class="ucta">
-      <a class="btn k" href="#unlocks" id="buy">$HERMS launching soon</a>
+      <a class="btn k" href="#unlocks" id="buy">$ZAP launching soon</a>
       <button class="btn w" id="ladder" aria-expanded="false">See the full ladder</button>
     </div>
-    <p class="fine">$HERMS is the project token, not a stock token: nothing backs it. Milestones count hourly closes only. $HERMS has not launched yet; once it does, market cap is read live from chain.</p>
+    <p class="fine">$ZAP is the project token, not a stock token: nothing backs it. Milestones count hourly closes only. $ZAP has not launched yet; once it does, market cap is read live from chain.</p>
   </div>
 </section>
 
@@ -342,9 +343,9 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
   <div class="wrap">
     <div class="aft">
       <div>
-        <span class="kick" style="background:var(--y);color:var(--k)">After the bell</span>
+        <span class="kick" style="background:#fff;color:var(--y)">After the bell</span>
         <h2 class="h2">Open when Wall Street isn't</h2>
-        <p class="lead" style="color:#e9dcb6">The New York Stock Exchange closes at four. Hyperliquid's stock markets don't, so minting and redeeming never stop.</p>
+        <p class="lead" style="color:#c9d6f5">The New York Stock Exchange closes at four. Hyperliquid's stock markets don't, so minting and redeeming never stop.</p>
         <div class="when">
           <span><svg viewBox="0 0 24 24"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg>Nights</span>
           <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><rect x="7" y="2" width="2" height="5" rx="1"/><rect x="15" y="2" width="2" height="5" rx="1"/></svg>Weekends</span>
@@ -372,7 +373,7 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
 
 <section class="proof" id="proof">
   <div class="wrap">
-    <span class="kick" style="background:var(--y);color:var(--k)">Don't trust, verify</span>
+    <span class="kick" style="background:#fff;color:var(--y)">Don't trust, verify</span>
     <h2 class="h2">Check the backing yourself</h2>
     <p class="lead">Every vault answers one call: tokens out, shares held on Hyperliquid, and the account that holds them.</p>
     <div class="pgrid">
@@ -406,13 +407,13 @@ pre{margin:0;background:#0a0703;border:2px solid #ffc21a44;border-radius:14px;pa
 
 <footer class="ft">
   <div class="wrap">
-    <div><a class="brand" href="#top"><img src="logo-dark.png" alt="" style="height:52px">Herms</a><p style="max-width:300px;font-weight:500">US stocks on Elysium, backed 1:1 on Hyperliquid. Open 24/7.</p></div>
+    <div><a class="brand" href="#top"><img src="zap-logo-128.png" alt="" style="height:52px;border:3px solid #fff;border-radius:50%">Zapstocks</a><p style="max-width:300px;font-weight:500">US stocks on Elysium, backed 1:1 on Hyperliquid. Open 24/7.</p></div>
     <div><h4>Markets</h4><a href="/app#token-NVDA">eNVDA</a><a href="/app#token-XYZ100">eXYZ100</a><a href="/app#token-SP500">eSP500</a><a href="/app#token-GOOGL">eGOOGL</a><a href="/app#markets">All markets</a></div>
     <div><h4>Backing</h4><a href="/app#backing">Reserves</a><a href="#how">How minting works</a><a href="/app#developers">Developer API</a><a href="/app#unlocks">Next unlocks</a></div>
     <div><h4>Community</h4><a href="https://x.com/hermstocks" target="_blank" rel="noopener">X · @hermstocks</a></div>
     <div><h4>Built on</h4><a href="#top">Elysium</a><a href="https://hyperliquid.xyz">Hyperliquid</a><a href="https://trade.xyz">trade.xyz</a></div>
     <div class="ftrisk"><h4>Risk</h4><p>Tokens track a perpetual contract on Hyperliquid, not a share held at a broker: no votes, no dividends. Holding costs follow the hourly funding rate. The margin sits on one Hyperliquid account held by the team. Contracts are in testing. Not available to US persons.</p></div>
-    <small>© 2026 Herms. Market data from Hyperliquid (trade.xyz markets).</small>
+    <small>© 2026 Zapstocks. Market data from Hyperliquid (trade.xyz markets).</small>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
@@ -468,8 +469,8 @@ const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<di
 /* ---------- feature cards with 24h sparkline ---------- */
 const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Elysium.'},{m:M[3],t:'the tech-100 index in one token, priced every second.'},{m:TS,t:'mint it at 3 a.m. if you like.'},{m:M[2],t:'the whole index, one token.'}];
 const spark=m=>{const a=m.hist;if(!a)return '<svg viewBox="0 0 410 90"></svg>';const mn=Math.min(...a),mx=Math.max(...a)||1,r=(mx-mn)||1;
- const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#b8860b';
- return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#e2d4b4" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
+ const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#d9381e';
+ return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#c7d4f2" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
 const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span><img class="pl" src="logos/TRADEXYZ.png" alt="trade.xyz">${m.s}</span><span><img class="pl" src="logos/HYPERLIQUID.png" alt="Hyperliquid">1 ${m.h} long</span></div></div>`).join('')};
 
 /* ---------- reserves: vaults not deployed yet ---------- */
@@ -481,7 +482,7 @@ const res=async()=>{const el=$('resT');if(!el)return;
  el.innerHTML=rows.map(({m,s,p,open,err})=>err?`<tr><td><b>${m.s}</b></td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td style="color:var(--mut)">Unavailable</td></tr>`
   :`<tr><td><b>${m.s}</b></td><td class="r num">${fmt(s,4)}</td><td class="r num">${fmt(p,4)}</td><td class="r num">${s?(p/s).toFixed(4):'—'}</td><td class="${!s||Math.abs(p/s-1)<0.01?'ok':''}">${s?(Math.abs(p/s-1)<0.01?'Backed 1:1':'Check'):(open?'Live, none minted':'Not open yet')}</td></tr>`).join('')};
 
-/* ---------- $HERMS ladder (token not launched: mcap unknown) ---------- */
+/* ---------- $ZAP ladder (token not launched: mcap unknown) ---------- */
 const L=[
  {s:'eNVDA',n:'NVIDIA',t:7e3,col:'#2f9e44'},{s:'eXYZ100',n:'Tech 100 index',t:15e3,col:'#7048e8'},
  {s:'eSP500',n:'S&P 500 index',t:30e3,col:'#0b1230'},{s:'eSNDK',n:'Sandisk',t:50e3,col:'#c2255c'},
@@ -496,11 +497,11 @@ const lockI='<svg class="lock" width="28" height="28" viewBox="0 0 24 24" fill="
 const okI='<svg class="lock" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a6ef6a" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>';
 const ladder=()=>{
  const ni=L.findIndex(x=>mcap<x.t),nx=L[ni];
- $('mcap').textContent=mcap?k(mcap):'Not launched';$('mpct').textContent=mcap?'':'Market cap appears here once $HERMS is live';
+ $('mcap').textContent=mcap?k(mcap):'Not launched';$('mpct').textContent=mcap?'':'Market cap appears here once $ZAP is live';
  if(nx){$('nx').innerHTML=`Next: <b>${nx.s}</b> at ${k(nx.t)}`;$('nbar').style.width=(mcap/nx.t*100).toFixed(1)+'%';$('togo').textContent=mcap?k(nx.t-mcap)+' to go':''}
  const st=Math.max(0,(ni<0?L.length:ni)-2),show=full?L:L.slice(st,st+5);
  $('ms').innerHTML=show.map(x=>{const done=mcap>=x.t,on=x===nx,pc=x.t?Math.min(100,mcap/x.t*100):100;
-  return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${LOGO(x.s.slice(1))}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">${x.t?'at <b>'+k(x.t)+'</b>':'<b>Live at launch</b>'}</div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Herms':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
+  return `<article class="${done?'done':on?'on':'lk'}"><header><span class="lg2" style="background:${x.col}">${LOGO(x.s.slice(1))}</span><div><h3>${x.s}</h3><small>${x.n}</small></div>${done?okI:lockI}</header><div class="at">${x.t?'at <b>'+k(x.t)+'</b>':'<b>Live at launch</b>'}</div><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="st">${done?'Open on Zapstocks':on?'Next · '+Math.floor(pc)+'% there':'Locked'}</div></article>`}).join('');
 };
 $('ladder').onclick=()=>{full=!full;$('ladder').setAttribute('aria-expanded',full);$('ladder').textContent=full?'Show fewer':'See the full ladder';ladder()};
 $('buy').onclick=e=>e.preventDefault();
@@ -555,7 +556,7 @@ const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').valu
  $('qaH').setAttribute('aria-pressed',A==='HYPE');$('qaU').setAttribute('aria-pressed',A==='USDC');
  $('qaL').textContent=qmode==='mint'?'Pay with':'Receive in';
  $('qAmtL').textContent=qmode==='mint'?'You pay ('+A+')':'You redeem ('+m.s+')';
- const ic=qmode==='mint'?(A==='HYPE'?['H','#2e1e06','#f7e3b0']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
+ const ic=qmode==='mint'?(A==='HYPE'?['H','#0d2260','#dfe8ff']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
  $('qInLg').innerHTML=qmode==='mint'?(A==='HYPE'?LOGO('HYPE','H'):LOGO('USDC','$')):LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
  $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,A==='USDC'?2:4)+' '+A;
  $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype):'—';
@@ -581,7 +582,7 @@ $('qSym').onchange=()=>{loadTok();qc()};$('qAmt').oninput=qc;
 const watch=async id=>{const v=vR();const delay=Number(await v.cancelDelay());pend={id,canCancel:false};
  const tick=async()=>{try{const r=await v.getRequest(id),st=Number(r.status);
   if(st===2){msg('Filled. Check your wallet.','#2f9e6f');pend=null;busy=false;refreshW();loadTok();return}
-  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?(Number(r.asset)===0?'HYPE':'USDC'):'tokens')+' were returned.','#b8860b');pend=null;busy=false;refreshW();loadTok();return}
+  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?(Number(r.asset)===0?'HYPE':'USDC'):'tokens')+' were returned.','#d9381e');pend=null;busy=false;refreshW();loadTok();return}
   const age=Date.now()/1000-Number(r.createdAt);pend.canCancel=age>=delay;
   msg(pend.canCancel?'Still waiting on the keeper. You can cancel and get a refund.':'Request #'+id+' filed. Waiting for the fill on Hyperliquid…');qc()}catch(e){}
   setTimeout(tick,4000)};tick()};
@@ -601,16 +602,16 @@ $('qGo').onclick=async()=>{
   msg('Sending…');const rc=await tx.wait();
   const ev=rc.logs.map(l=>{try{return v.interface.parseLog(l)}catch(e){return null}}).find(x=>x&&(x.name==='MintRequested'||x.name==='RedeemRequested'));
   if(ev)watch(Number(ev.args.id));else{busy=false;msg('Sent.')}
- }catch(e){busy=false;msg(e&&e.shortMessage?e.shortMessage:'Transaction cancelled.','#b8860b')}
+ }catch(e){busy=false;msg(e&&e.shortMessage?e.shortMessage:'Transaction cancelled.','#d9381e')}
  qc()};
-$('qCancel').onclick=async()=>{if(!pend)return;try{const v=new E.Contract(VAULT_ADDR,VAULT_ABI,await prov().getSigner());msg('Confirm cancel in your wallet…');await (await v.cancel(pend.id)).wait()}catch(e){msg(e&&e.shortMessage?e.shortMessage:'Cancel failed.','#b8860b')}};
+$('qCancel').onclick=async()=>{if(!pend)return;try{const v=new E.Contract(VAULT_ADDR,VAULT_ABI,await prov().getSigner());msg('Confirm cancel in your wallet…');await (await v.cancel(pend.id)).wait()}catch(e){msg(e&&e.shortMessage?e.shortMessage:'Cancel failed.','#d9381e')}};
 
 /* ---------- bull ---------- */
 {let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
  $('moon').innerHTML=`<defs><clipPath id="hc"><path d="M0 340L0 250Q150 180 300 200T600 230L600 340Z"/></clipPath></defs>
- <g clip-path="url(#hc)"><g fill="none" stroke="#ffc21a" stroke-opacity=".45" stroke-width="1.2">${r}</g></g>
- <image href="bull-gold.png" x="330" y="30" width="250" height="138"/>
- ${[[90,60],[180,110],[260,40],[380,90],[560,30],[120,160]].map(([x,y])=>`<path d="M${x} ${y-6}L${x+2} ${y-2}L${x+6} ${y}L${x+2} ${y+2}L${x} ${y+6}L${x-2} ${y+2}L${x-6} ${y}L${x-2} ${y-2}Z" fill="#ffc21a"/>`).join('')}`}
+ <g clip-path="url(#hc)"><g fill="none" stroke="#0047cc" stroke-opacity=".45" stroke-width="1.2">${r}</g></g>
+ <image href="zap-logo.png" x="395" y="12" width="170" height="170"/>
+ ${[[90,60],[180,110],[260,40],[380,90],[560,30],[120,160]].map(([x,y])=>`<path d="M${x} ${y-6}L${x+2} ${y-2}L${x+6} ${y}L${x+2} ${y+2}L${x} ${y+6}L${x-2} ${y+2}L${x-6} ${y}L${x-2} ${y-2}Z" fill="#0047cc"/>`).join('')}`}
 
 
 const render=()=>{
@@ -622,14 +623,14 @@ const render=()=>{
 $('cp').onclick=()=>{navigator.clipboard.writeText($('code').textContent).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy it from the box'});setTimeout(()=>$('cp').textContent='Copy example',1800)};
 
 
-/* ---------- Live now + $HERMS cards ---------- */
-const HERMS_CA=''; // $HERMS contract address once launched
-const HERMS_BUY=''; // Montra page for $HERMS once launched
+/* ---------- Live now + $ZAP cards ---------- */
+const HERMS_CA=''; // $ZAP contract address once launched
+const HERMS_BUY=''; // Montra page for $ZAP once launched
 const liveCount=async()=>{
- if(!E||!vaultOk){$('liveN').textContent='Markets open as $HERMS grows';$('liveS').textContent='eNVDA unlocks first at $7K ›';return}
+ if(!E||!vaultOk){$('liveN').textContent='Markets open as $ZAP grows';$('liveS').textContent='eNVDA unlocks first at $7K ›';return}
  try{const v=vR();const open=(await Promise.all(M.map(m=>v.markets(mid(m)).then(r=>r.open).catch(()=>false)))).filter(Boolean).length;
   $('liveN').textContent=open?open+(open===1?' stock is':' stocks are')+' open on Elysium':'No stocks open yet';
-  $('liveS').textContent=open?'Mint one with HYPE or USDC ›':'eNVDA unlocks first at $7K $HERMS market cap ›';
+  $('liveS').textContent=open?'Mint one with HYPE or USDC ›':'eNVDA unlocks first at $7K $ZAP market cap ›';
   if(!open)$('liveN').parentElement.parentElement.setAttribute('href','/app#unlocks')}catch(e){}};
 if(/^0x[0-9a-fA-F]{40}$/.test(HERMS_CA)){
  $('hca').textContent=HERMS_CA.slice(0,10)+'…'+HERMS_CA.slice(-6);$('hcopy').hidden=false;
@@ -641,7 +642,7 @@ const syncVaultMarkets=async()=>{if(!E||!vaultOk)return;
  try{const v=new E.Contract(VAULT_ADDR,['function marketCount() view returns (uint256)','function marketIds(uint256) view returns (bytes32)'],rpc());
   const n=Number(await v.marketCount());let added=false;
   for(let i=0;i<n;i++){const h=E.decodeBytes32String(await v.marketIds(i));
-   if(/^[A-Z0-9]{1,20}$/.test(h)&&!M.some(m=>m.h===h)){M.push({s:'e'+h,h,n:h,col:'#7a5408'});added=true}}
+   if(/^[A-Z0-9]{1,20}$/.test(h)&&!M.some(m=>m.h===h)){M.push({s:'e'+h,h,n:h,col:'#0047cc'});added=true}}
   if(added){const cur=$('qSym').value;$('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');$('qSym').value=cur;pull()}}catch(e){}};
 syncVaultMarkets();setInterval(syncVaultMarkets,120000);
 
