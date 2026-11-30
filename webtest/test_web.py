@@ -114,7 +114,7 @@ def page(chain):
             pg.wait_for_timeout(500)
             assert pg.inner_text("#qBal") == "Not connected", "wallet must not auto-connect"
             pg.click("#navW")
-            pg.wait_for_function("document.getElementById('qBal').textContent.includes('USDC')")
+            pg.wait_for_function("document.getElementById('qBal').textContent.includes('USDG')")
         except Exception:
             print("qPx:", pg.inner_text("#qPx"), "| qBal:", pg.inner_text("#qBal"), "| qGo:", pg.inner_text("#qGo"), "| qMsg:", pg.inner_text("#qMsg"), "| errors:", errors)
             raise
@@ -133,7 +133,7 @@ def test_mint_with_usdc_from_web(page, chain):
     page.click("#qaU")
     page.fill("#qAmt", "400")
     page.dispatch_event("#qAmt", "input")
-    assert "Mint eNVDA with USDC" in page.inner_text("#qGo")
+    assert "Mint eNVDA with USDG" in page.inner_text("#qGo")
     page.click("#qGo")
     settle(page, chain)
     # 400 USDC - 0.10% = 399.6 / 200 = 1.998 eNVDA
@@ -157,7 +157,7 @@ def test_redeem_to_usdc_from_web(page, chain):
     page.click("#qaU")
     page.fill("#qAmt", "1")
     page.dispatch_event("#qAmt", "input")
-    assert "Redeem to USDC" in page.inner_text("#qGo")
+    assert "Redeem to USDG" in page.inner_text("#qGo")
     before = chain["usdc"].functions.balanceOf(USER).call()
     page.click("#qGo")
     settle(page, chain)
