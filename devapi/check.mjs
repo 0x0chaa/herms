@@ -3,7 +3,7 @@ import { createPublicClient, http, stringToHex } from "viem";
 
 const client = createPublicClient({ transport: http("https://rpc.elysium.kinetiq.xyz") });
 const [supply, position, account] = await client.readContract({
-  address: "0x123fa5d1206D249bBa12bC398F5F1a16A53C4345",
+  address: "0xb59db6cC59DcC0E252C4dFd6b6141f344988273d",
   abi: [{ type: "function", name: "reserves", stateMutability: "view",
           inputs: [{ type: "bytes32" }],
           outputs: [{ type: "uint256" }, { type: "uint256" }, { type: "address" }] }],
