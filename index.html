@@ -593,13 +593,12 @@ $('qGo').onclick=async()=>{
  qc()};
 $('qCancel').onclick=async()=>{if(!pend)return;try{const v=new E.Contract(VAULT_ADDR,VAULT_ABI,await prov().getSigner());msg('Confirm cancel in your wallet…');await (await v.cancel(pend.id)).wait()}catch(e){msg(e&&e.shortMessage?e.shortMessage:'Cancel failed.','#b8860b')}};
 
-/* ---------- moon ---------- */
-{let h='';for(let y=0;y<340;y+=3.2)h+=`<line x1="0" y1="${y}" x2="600" y2="${y}"/>`;let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
- $('moon').innerHTML=`<defs><clipPath id="mc"><path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z"/></clipPath><clipPath id="hc"><path d="M0 340L0 250Q150 180 300 200T600 230L600 340Z"/></clipPath></defs>
- <g clip-path="url(#hc)"><g fill="none" stroke="#c38cff" stroke-opacity=".5" stroke-width="1">${r}</g><g stroke="#7fe0c8" stroke-opacity=".35" stroke-width="1">${h}</g></g>
- <g clip-path="url(#mc)"><rect width="600" height="340" fill="#e9dcfb"/><g stroke="#6a4fc0" stroke-width="1.2">${h}</g></g>
- <path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z" fill="none" stroke="#e9dcfb" stroke-width="2"/>
- ${[[90,60],[180,110],[260,40],[380,90],[560,60],[120,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#cdf7e6"/>`).join('')}`}
+/* ---------- bull ---------- */
+{let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
+ $('moon').innerHTML=`<defs><clipPath id="hc"><path d="M0 340L0 250Q150 180 300 200T600 230L600 340Z"/></clipPath></defs>
+ <g clip-path="url(#hc)"><g fill="none" stroke="#ffc21a" stroke-opacity=".45" stroke-width="1.2">${r}</g></g>
+ <image href="bull-gold.png" x="405" y="8" width="150" height="206"/>
+ ${[[90,60],[180,110],[260,40],[380,90],[560,30],[120,160]].map(([x,y])=>`<path d="M${x} ${y-6}L${x+2} ${y-2}L${x+6} ${y}L${x+2} ${y+2}L${x} ${y+6}L${x-2} ${y+2}L${x-6} ${y}L${x-2} ${y-2}Z" fill="#ffc21a"/>`).join('')}`}
 
 
 const render=()=>{
