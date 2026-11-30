@@ -54,7 +54,22 @@ pre{background:#120a02;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:
 .chart{height:220px;position:relative}.chart svg{position:absolute;inset:0;width:100%;height:100%}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 @media(max-width:600px){.pill .ob{display:none}.tabs{justify-content:flex-start}}
+
+/* ===== COMIC THEME ===== */
+:root{--ink-k:#120a02;--hal:radial-gradient(#120a0222 1.2px,transparent 1.6px) 0 0/10px 10px}
+h1,h2,h3,.hcopy h1,.rk summary{font-family:Bangers,'Plus Jakarta Sans',sans-serif!important;letter-spacing:.02em!important;font-weight:400!important}
+body{background-image:var(--hal)}
+.pill,.lc,.ticket,.fc,.ms>*,.qc,.prs span,.card,.tw,.tabs,.own,.fm,.rk,.ft,.mk,.unl .ms>*,.chart,pre,.seg,input,select{border:3px solid var(--ink-k)!important;box-shadow:6px 6px 0 var(--ink-k)!important}
+.rb,.rbw,.go,.xb,.ob,.cta a,.ucta a,.seg button,.qtabs button,.tabs a,button{font-family:Bangers,sans-serif!important;letter-spacing:.06em!important;font-weight:400!important;border:3px solid var(--ink-k)!important;box-shadow:4px 4px 0 var(--ink-k)!important;transition:transform .08s,box-shadow .08s!important}
+.rb:hover,.rbw:hover,.go:hover,.xb:hover,button:hover,.tabs a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink-k)!important}
+.rb:active,.rbw:active,.go:active,button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink-k)!important}
+.tabs a[aria-current=page],.seg button[aria-pressed=true]{background:#ffc21a!important;color:var(--ink-k)!important}
+
+body{background-color:#fff6d6!important}
+h1{font-size:clamp(44px,7vw,76px)!important;color:#120a02;text-shadow:4px 4px 0 #ffc21a}
+.card,.tw{background:#fffaeb!important}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="top">

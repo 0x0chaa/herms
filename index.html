@@ -207,8 +207,38 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .lgs{position:relative;overflow:hidden;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 11px Archivo,sans-serif;margin-right:8px;vertical-align:middle}.lgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}.qtabs button{display:inline-flex;align-items:center;justify-content:center}
 .lg,.lg2,.lg3{position:relative;overflow:hidden}.lg img,.lg2 img,.lg3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+/* ===== COMIC THEME ===== */
+:root{--ink-k:#120a02;--hal:radial-gradient(#120a0222 1.2px,transparent 1.6px) 0 0/10px 10px}
+h1,h2,h3,.hcopy h1,.rk summary{font-family:Bangers,'Plus Jakarta Sans',sans-serif!important;letter-spacing:.02em!important;font-weight:400!important}
+body{background-image:var(--hal)}
+.pill,.lc,.ticket,.fc,.ms>*,.qc,.prs span,.card,.tw,.tabs,.own,.fm,.rk,.ft,.mk,.unl .ms>*,.chart,pre,.seg,input,select{border:3px solid var(--ink-k)!important;box-shadow:6px 6px 0 var(--ink-k)!important}
+.rb,.rbw,.go,.xb,.ob,.cta a,.ucta a,.seg button,.qtabs button,.tabs a,button{font-family:Bangers,sans-serif!important;letter-spacing:.06em!important;font-weight:400!important;border:3px solid var(--ink-k)!important;box-shadow:4px 4px 0 var(--ink-k)!important;transition:transform .08s,box-shadow .08s!important}
+.rb:hover,.rbw:hover,.go:hover,.xb:hover,button:hover,.tabs a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink-k)!important}
+.rb:active,.rbw:active,.go:active,button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink-k)!important}
+.tabs a[aria-current=page],.seg button[aria-pressed=true]{background:#ffc21a!important;color:var(--ink-k)!important}
+
+.hero{background:#140c02 radial-gradient(#ffc21a2a 1.4px,transparent 1.8px) 0 0/12px 12px!important}
+.hero:after{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%)!important;mask-image:linear-gradient(90deg,transparent,#000 20%)!important}
+.hcopy h1{font-size:clamp(60px,11vw,128px)!important;line-height:.95!important;background:none!important;-webkit-text-fill-color:#ffc21a!important;color:#ffc21a!important;-webkit-text-stroke:3px #120a02;paint-order:stroke fill;text-shadow:6px 6px 0 #120a02;transform:rotate(-2deg);transform-origin:left}
+.hcopy p{display:inline-block;background:#fffaeb;color:#120a02!important;border:3px solid #120a02;border-radius:22px;padding:14px 18px;box-shadow:6px 6px 0 #120a02;position:relative;max-width:520px}
+.hcopy p:after{content:"";position:absolute;left:34px;bottom:-18px;border:9px solid transparent;border-top:12px solid #120a02}
+.rb{background:#ffc21a!important;color:#120a02!important}
+.rb+.rb,.rb.b1~.rb{background:#fffaeb!important}
+.tape{border-top:3px solid #120a02;border-bottom:3px solid #120a02;background:#ffc21a!important;transform:rotate(-1deg)}
+.tape i,.tape b,.tape span{color:#120a02!important}
+.lc{background:#fffaeb!important}
+.unl{background:#ffc21a radial-gradient(#120a0230 1.5px,transparent 2px) 0 0/12px 12px!important}
+.unl h2{color:#ffc21a!important;text-shadow:4px 4px 0 #000}.unl h3{color:#fffaeb!important}
+.fc{background:#fffaeb!important}
+.fc:nth-child(odd){transform:rotate(-.6deg)}.fc:nth-child(even){transform:rotate(.6deg)}
+.own,.ft{background:#140c02 radial-gradient(#ffc21a22 1.4px,transparent 1.8px) 0 0/12px 12px!important}
+.ft{border-bottom:0!important;box-shadow:none!important}
+h2{font-size:clamp(40px,6vw,72px)!important;line-height:1!important}
+.ticket{box-shadow:8px 8px 0 #120a02!important;background:#fffaeb!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="hero">
