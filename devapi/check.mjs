@@ -1,9 +1,9 @@
-// Runs the exact snippet shown on the website against Elysium mainnet.
+// Runs the exact snippet shown on the website against Robinhood Chain mainnet.
 import { createPublicClient, http, stringToHex } from "viem";
 
-const client = createPublicClient({ transport: http("https://rpc.elysium.kinetiq.xyz") });
+const client = createPublicClient({ transport: http("https://rpc.mainnet.chain.robinhood.com") });
 const [supply, position, account] = await client.readContract({
-  address: "0xb59db6cC59DcC0E252C4dFd6b6141f344988273d",
+  address: "0xa6bd3a5FA47Acb4DB93248FDe0fCf40d80a1dA55",
   abi: [{ type: "function", name: "reserves", stateMutability: "view",
           inputs: [{ type: "bytes32" }],
           outputs: [{ type: "uint256" }, { type: "uint256" }, { type: "address" }] }],

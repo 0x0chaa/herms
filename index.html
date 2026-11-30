@@ -301,7 +301,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 
 <span class="kw">const</span> client = createPublicClient({ transport: http(<span class="st2">"https://rpc.mainnet.chain.robinhood.com"</span>) });
 <span class="kw">const</span> [supply, position, account] = <span class="kw">await</span> client.readContract({
-  address: <span class="st2">"0x…"</span>, <span class="cm">// HermsVault (address published at launch)</span>
+  address: <span class="st2">"0xa6bd3a5FA47Acb4DB93248FDe0fCf40d80a1dA55"</span>, <span class="cm">// HermsVault</span>
   abi: [{ type: <span class="st2">"function"</span>, name: <span class="st2">"reserves"</span>, stateMutability: <span class="st2">"view"</span>,
           inputs: [{ type: <span class="st2">"bytes32"</span> }],
           outputs: [{ type: <span class="st2">"uint256"</span> }, { type: <span class="st2">"uint256"</span> }, { type: <span class="st2">"address"</span> }] }],
@@ -488,7 +488,7 @@ if(eth){eth.on?.('accountsChanged',a=>{if(!acct)return;acct=/^0x[0-9a-fA-F]{40}$
 $('navW').onclick=()=>acct?$('mint').scrollIntoView({behavior:'smooth'}):connect();
 
 /* ---------- mint / redeem against HermsVault (ETH or USDG) ---------- */
-const VAULT_ADDR=''; // Robinhood Chain vault: not deployed yet
+const VAULT_ADDR='0xa6bd3a5FA47Acb4DB93248FDe0fCf40d80a1dA55';
 const USDC_ADDR='0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168'; // USDG, Robinhood Chain's canonical stablecoin (6 decimals)
 const VAULT_ABI=['function requestMint(bytes32 market,uint256 minTokensOut) payable returns (uint256)','function requestMintUsdc(bytes32 market,uint256 amount,uint256 minTokensOut) returns (uint256)','function requestRedeem(bytes32 market,uint256 amount,uint256 minOut,uint8 payout) returns (uint256)','function cancel(uint256 id)','function getRequest(uint256 id) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function tokenOf(bytes32) view returns (address)','function markets(bytes32) view returns (address token,bool open,uint256 position)','function cancelDelay() view returns (uint256)','event MintRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint8 asset,uint256 amountIn,uint256 minTokensOut)','event RedeemRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint8 asset,uint256 tokensIn,uint256 minOut)'];
 const ERC20=['function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)'];

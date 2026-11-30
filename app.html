@@ -73,7 +73,7 @@ pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
 {
-const VAULT='';
+const VAULT='0xa6bd3a5FA47Acb4DB93248FDe0fCf40d80a1dA55';
 const USDG='';
 const RPC='https://rpc.mainnet.chain.robinhood.com';
 const FEED_FROM=2; // requests 0-1 were the team's launch tests; still on-chain, hidden from the feed
@@ -160,7 +160,7 @@ backing(){return `<h1>Backing</h1><p class="sub">Every token out on Robinhood Ch
  <div class="tw"><table style="min-width:600px"><thead><tr><th>Token</th><th>Tokens out</th><th>Position on Hyperliquid</th><th>Ratio</th><th>Value</th></tr></thead><tbody id="bk"></tbody></table></div>
  <div class="card" style="margin-top:14px"><div class="k">Vault</div><div class="addr">${VAULT||'Deploying soon'}</div><div class="k" style="margin-top:8px">Hyperliquid account holding the positions</div><div class="addr" id="hla">…</div></div>`},
 developers(){return `<h1>Developers</h1><p class="sub">Read vault data straight from Robinhood Chain (chain id 4663).</p>
- <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT||'Deploying soon'}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $HERMS milestone)</div><div class="addr">Deploying soon</div><div class="k" style="margin-top:8px">USDG on Robinhood Chain</div><div class="addr">${USDG||'Set at launch'}</div></div>
+ <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT||'Deploying soon'}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $HERMS milestone)</div><div class="addr">0x77bB749f4e54fE5303bbBFab56695fcf8D37B6BB</div><div class="k" style="margin-top:8px">USDG on Robinhood Chain</div><div class="addr">${USDG||'Set at launch'}</div></div>
  <pre>import { createPublicClient, http, stringToHex } from "viem";
 
 const client = createPublicClient({ transport: http("${RPC}") });
