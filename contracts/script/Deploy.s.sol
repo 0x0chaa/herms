@@ -18,12 +18,12 @@ contract Deploy is Script {
 
         vm.startBroadcast();
         HermsVault vault = new HermsVault(keeper, treasury, hl, usdc);
-        _add(vault, "NVDA", "Herms NVIDIA", "eNVDA");
-        _add(vault, "GOOGL", "Herms Alphabet", "eGOOGL");
-        _add(vault, "SP500", "Herms S&P 500", "eSP500");
-        _add(vault, "XYZ100", "Herms Tech 100", "eXYZ100");
-        _add(vault, "MU", "Herms Micron", "eMU");
-        _add(vault, "SNDK", "Herms Sandisk", "eSNDK");
+        _add(vault, "NVDA", "Zapstocks NVIDIA", "eNVDA");
+        _add(vault, "GOOGL", "Zapstocks Alphabet", "eGOOGL");
+        _add(vault, "SP500", "Zapstocks S&P 500", "eSP500");
+        _add(vault, "XYZ100", "Zapstocks Tech 100", "eXYZ100");
+        _add(vault, "MU", "Zapstocks Micron", "eMU");
+        _add(vault, "SNDK", "Zapstocks Sandisk", "eSNDK");
         vm.stopBroadcast();
 
         console2.log("HermsVault", address(vault));
