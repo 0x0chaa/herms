@@ -49,7 +49,7 @@ contract Redeploy is Script {
         }
 
         vm.startBroadcast();
-        address admin = msg.sender;
+        (, address admin,) = vm.readCallers();
         require(oldUn.admin() == admin, "signer is not the old unlocker admin");
 
         // retire the old vault
