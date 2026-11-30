@@ -144,7 +144,8 @@ def test_redeem_to_usdc_from_web(page, chain):
     page.click("#qmR")
     page.fill("#qAmt", "1")
     page.dispatch_event("#qAmt", "input")
-    assert "Redeem to USDG" in page.inner_text("#qGo")
+    # the token balance refreshes a moment after the mint settles
+    page.wait_for_function("document.getElementById('qGo').textContent.includes('Redeem to USDG')", timeout=15000)
     assert not page.is_visible("#qaH"), "ETH payment must be hidden"
     before = chain["usdc"].functions.balanceOf(USER).call()
     page.click("#qGo")
