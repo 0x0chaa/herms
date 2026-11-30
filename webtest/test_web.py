@@ -130,7 +130,6 @@ def settle(page, chain, expect="Filled"):
 
 
 def test_mint_with_usdc_from_web(page, chain):
-    page.click("#qaU")
     page.fill("#qAmt", "400")
     page.dispatch_event("#qAmt", "input")
     assert "Mint eNVDA with USDG" in page.inner_text("#qGo")
@@ -141,23 +140,12 @@ def test_mint_with_usdc_from_web(page, chain):
     assert chain["usdc"].functions.balanceOf(USER).call() == 600 * 10**6
 
 
-def test_mint_with_hype_from_web(page, chain):
-    page.click("#qmM")
-    page.click("#qaH")
-    page.fill("#qAmt", "10")
-    page.dispatch_event("#qAmt", "input")
-    page.click("#qGo")
-    settle(page, chain)
-    # 10 HYPE * $40 * 0.999 / 200 = 1.998 more
-    assert chain["token"].functions.balanceOf(USER).call() == Web3.to_wei(3.996, "ether")
-
-
 def test_redeem_to_usdc_from_web(page, chain):
     page.click("#qmR")
-    page.click("#qaU")
     page.fill("#qAmt", "1")
     page.dispatch_event("#qAmt", "input")
     assert "Redeem to USDG" in page.inner_text("#qGo")
+    assert not page.is_visible("#qaH"), "ETH payment must be hidden"
     before = chain["usdc"].functions.balanceOf(USER).call()
     page.click("#qGo")
     settle(page, chain)
@@ -166,7 +154,6 @@ def test_redeem_to_usdc_from_web(page, chain):
 
 def test_mint_cancelled_when_price_moves(page, chain):
     page.click("#qmM")
-    page.click("#qaU")
     page.fill("#qAmt", "100")
     page.dispatch_event("#qAmt", "input")
     page.click("#qGo")
