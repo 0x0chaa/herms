@@ -127,7 +127,8 @@ class Watcher:
 
     def market_cap(self) -> float:
         px = self.herms_price_in_quote()
-        usd = px * (self.k.venue.hype_price() if self.cfg.quote.upper() == "HYPE" else 1.0)
+        native = getattr(self.k.venue, "native", "HYPE").upper()
+        usd = px * (self.k.venue.hype_price() if self.cfg.quote.upper() in ("HYPE", "ETH", "WETH", "NATIVE", native) else 1.0)
         supply = self.token.functions.totalSupply().call() / 10 ** self.token.functions.decimals().call()
         return usd * supply
 

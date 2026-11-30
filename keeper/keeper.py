@@ -91,8 +91,8 @@ class Keeper:
             self._send(self.usdc.functions.approve(self.vault.address, 2**256 - 1))
         hype = self.w3.eth.get_balance(self.acct.address) / 1e18
         usdc_bal = self.usdc.functions.balanceOf(self.acct.address).call() / 1e6
-        log.info("keeper ready | vault %s | keeper %s | %.4f HYPE | %.2f USDC | next request %s",
-                 self.vault.address, self.acct.address, hype, usdc_bal, self.journal.next)
+        log.info("keeper ready | vault %s | keeper %s | %.4f %s | %.2f stable | next request %s",
+                 self.vault.address, self.acct.address, hype, getattr(self.venue, "native", "HYPE"), usdc_bal, self.journal.next)
 
     # ------------------------------------------------------------- tx helper
     def _send(self, fn, value: int = 0) -> str:
@@ -247,7 +247,7 @@ def main() -> None:
     from venue import HyperliquidVenue
 
     cfg = Config(
-        rpc=os.environ.get("ELYSIUM_RPC", "https://rpc.elysium.kinetiq.xyz"),
+        rpc=os.environ.get("RPC") or os.environ.get("ELYSIUM_RPC", "https://rpc.elysium.kinetiq.xyz"),
         vault=os.environ["VAULT"],
         keeper_key=os.environ["KEEPER_KEY"],
         journal=os.environ.get("JOURNAL", "keeper-journal.json"),
@@ -256,6 +256,7 @@ def main() -> None:
         key=os.environ["HL_API_KEY"],
         account=os.environ["HL_ACCOUNT"],
         testnet=os.environ.get("HL_TESTNET") == "1",
+        native=os.environ.get("NATIVE", "HYPE"),
     )
     keeper = Keeper(cfg, venue)
 

@@ -33,7 +33,7 @@ class HyperliquidVenue:
     """
 
     def __init__(self, key: str, account: str, dex: str = "xyz", testnet: bool = False,
-                 slippage: float = 0.01, leverage: int = 1):
+                 slippage: float = 0.01, leverage: int = 1, native: str = "HYPE"):
         from eth_account import Account
         from hyperliquid.exchange import Exchange
         from hyperliquid.info import Info
@@ -44,6 +44,7 @@ class HyperliquidVenue:
         self.account = account
         self.slippage = slippage
         self.leverage = leverage
+        self.native = native  # the chain's gas coin, priced from Hyperliquid mids (HYPE on Elysium, ETH on Robinhood Chain)
         self.info = Info(base, skip_ws=True, perp_dexs=["", dex])
         self.ex = Exchange(Account.from_key(key), base, account_address=account, perp_dexs=["", dex])
         self._leverage_set: set[str] = set()
@@ -66,7 +67,7 @@ class HyperliquidVenue:
         return float(c["markPx"])
 
     def hype_price(self) -> float:
-        return float(self.info.all_mids()["HYPE"])
+        return float(self.info.all_mids()[self.native])
 
     def size_step(self, symbol: str) -> float:
         if symbol not in self._steps:
