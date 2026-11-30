@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Herms · US stocks on Elysium</title>
 <meta name="theme-color" content="#0f0b05">
-<link rel="icon" href="bull-gold.png">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -614,7 +614,7 @@ $('qCancel').onclick=async()=>{if(!pend)return;try{const v=new E.Contract(VAULT_
 {let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
  $('moon').innerHTML=`<defs><clipPath id="hc"><path d="M0 340L0 250Q150 180 300 200T600 230L600 340Z"/></clipPath></defs>
  <g clip-path="url(#hc)"><g fill="none" stroke="#ffc21a" stroke-opacity=".45" stroke-width="1.2">${r}</g></g>
- <image href="bull-gold.png" x="405" y="8" width="150" height="206"/>
+ <image href="bull-gold.png" x="330" y="30" width="250" height="138"/>
  ${[[90,60],[180,110],[260,40],[380,90],[560,30],[120,160]].map(([x,y])=>`<path d="M${x} ${y-6}L${x+2} ${y-2}L${x+6} ${y}L${x+2} ${y+2}L${x} ${y+6}L${x-2} ${y+2}L${x-6} ${y}L${x-2} ${y-2}Z" fill="#ffc21a"/>`).join('')}`}
 
 
