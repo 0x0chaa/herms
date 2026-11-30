@@ -341,7 +341,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="fm">
     <h3>Mint your first token</h3>
     <div class="qtabs" role="group" aria-label="Mode"><button type="button" id="qmM" aria-pressed="true">Mint</button><button type="button" id="qmR" aria-pressed="false">Redeem</button></div>
-    <div class="qasset" style="display:none"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="false"><span class="lgs" style="background:#627eea;color:#fff">Ξ<img src="logos/ETH.png" alt="" onerror="this.remove()"></span>ETH</button><button type="button" id="qaU" aria-pressed="true"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDG.png" alt="" onerror="this.remove()"></span>USDG</button></div></div>
+    <div class="qasset" style="display:none"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="false"><span class="lgs" style="background:#627eea;color:#fff">Ξ<img src="logos/ETH.png" alt="" onerror="this.remove()"></span>ETH</button><button type="button" id="qaU" aria-pressed="true"><span class="lgs" style="background:#2f3d12;color:#c5e06a">$<img src="logos/USDG.png" alt="" onerror="this.remove()"></span>USDG</button></div></div>
     <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1"><label for="qSym">Market</label><select id="qSym"></select></div></div>
     <div class="fb"><span class="lg3" id="qInLg" style="background:#627eea;color:#fff">Ξ</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (USDG)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="50"></div></div>
     <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
@@ -513,7 +513,7 @@ const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').valu
  $('qaH').setAttribute('aria-pressed',A==='ETH');$('qaU').setAttribute('aria-pressed',A==='USDG');
  $('qaL').textContent=qmode==='mint'?'Pay with':'Receive in';
  $('qAmtL').textContent=qmode==='mint'?'You pay ('+A+')':'You redeem ('+m.s+')';
- const ic=qmode==='mint'?(A==='ETH'?['Ξ','#627eea','#fff']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
+ const ic=qmode==='mint'?(A==='ETH'?['Ξ','#627eea','#fff']:['$','#2f3d12','#c5e06a']):[m.h.slice(0,2),m.col,'#fff'];
  $('qInLg').innerHTML=qmode==='mint'?(A==='ETH'?LOGO('ETH','Ξ'):LOGO('USDG','$')):LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
  $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,A==='USDG'?2:4)+' '+A;
  $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype):'—';
