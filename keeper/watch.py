@@ -1,11 +1,11 @@
-"""Watcher: $HERMS milestone alerts and keeper health alerts over Telegram.
+"""Watcher: $ZAPS milestone alerts and keeper health alerts over Telegram.
 
-- Once per hour it samples the $HERMS market cap (price from its pool on Elysium x total supply, priced in USD).
+- Once per hour it samples the $ZAPS market cap (price from its pool on Elysium x total supply, priced in USD).
   When an hourly close is at or above a milestone whose market is still closed on the vault, it sends one alert
   telling the owner to open that market in /admin. It never opens markets itself: only the owner can.
 - It also warns when the keeper wallet runs low on HYPE or USDC, or when the keeper keeps failing.
 
-Everything is optional: with no HERMS_TOKEN set it only does health alerts, and with no Telegram settings it only logs.
+Everything is optional: with no ZAPS_TOKEN set (HERMS_TOKEN also accepted) it only does health alerts, and with no Telegram settings it only logs.
 """
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def telegram_sender(token: str, chat_id: str) -> Callable[[str], None]:
 class WatchConfig:
     herms_token: str | None = None
     herms_pool: str | None = None
-    quote: str = "HYPE"  # what the pool prices $HERMS in: HYPE (WHYPE) or USDC
+    quote: str = "HYPE"  # what the pool prices $ZAPS in: HYPE (WHYPE) or USDC
     state_path: str = "watch-state.json"
     low_hype: float = 0.5
     low_usdc: float = 50.0
@@ -106,7 +106,7 @@ class Watcher:
 
     # ------------------------------------------------------------- price
     def herms_price_in_quote(self) -> float:
-        """Price of 1 $HERMS in the pool's quote token. Works with Uniswap v3 pools and v2 pairs."""
+        """Price of 1 $ZAPS in the pool's quote token. Works with Uniswap v3 pools and v2 pairs."""
         me = self.token.address.lower()
         try:
             pool = self.w3.eth.contract(address=self.pool_addr, abi=V3)
@@ -140,16 +140,16 @@ class Watcher:
             return
         self.state["hour"] = hour
         mcap = self.market_cap()
-        log.info("$HERMS hourly close: $%.0f", mcap)
+        log.info("$ZAPS hourly close: $%.0f", mcap)
         if self.unlocker:
             for mid in self.unlocker.functions.due(int(mcap)).call():
                 sym = mid.rstrip(b"\x00").decode()
                 try:
                     self.k._send(self.unlocker.functions.unlock(mid, int(mcap)))
-                    self._say(f"🔓 $HERMS closed the hour at ${mcap:,.0f}. e{sym} is now open on Herms.")
+                    self._say(f"🔓 $ZAPS closed the hour at ${mcap:,.0f}. e{sym} is now open on Zapstocks.")
                 except Exception:
                     log.exception("unlock %s failed", sym)
-                    self._say(f"🚨 $HERMS reached the e{sym} milestone but the unlock transaction failed. Check the keeper log.")
+                    self._say(f"🚨 $ZAPS reached the e{sym} milestone but the unlock transaction failed. Check the keeper log.")
             self._save()
             return
         for sym, target in self.cfg.milestones:
@@ -165,7 +165,7 @@ class Watcher:
                 continue
             exists = int(token_addr, 16) != 0
             step = f"open e{sym} in {self.cfg.admin_url}" if exists else f"add market {sym} in {self.cfg.admin_url}, then open it"
-            self._say(f"🔓 $HERMS closed the hour at ${mcap:,.0f}, above the ${target:,.0f} milestone for e{sym}. Next: {step}.")
+            self._say(f"🔓 $ZAPS closed the hour at ${mcap:,.0f}, above the ${target:,.0f} milestone for e{sym}. Next: {step}.")
             self.state["alerted"].append(sym)
         self._save()
 

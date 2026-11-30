@@ -263,16 +263,16 @@ def main() -> None:
     tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     notify = telegram_sender(tg_token, tg_chat) if tg_token and tg_chat else None
     watcher = Watcher(keeper, WatchConfig(
-        herms_token=os.environ.get("HERMS_TOKEN") or None,
-        herms_pool=os.environ.get("HERMS_POOL") or None,
-        quote=os.environ.get("HERMS_QUOTE", "HYPE"),
+        herms_token=os.environ.get("ZAPS_TOKEN") or os.environ.get("HERMS_TOKEN") or None,
+        herms_pool=os.environ.get("ZAPS_POOL") or os.environ.get("HERMS_POOL") or None,
+        quote=os.environ.get("ZAPS_QUOTE") or os.environ.get("HERMS_QUOTE", "HYPE"),
         state_path=os.environ.get("WATCH_STATE", "watch-state.json"),
         admin_url=os.environ.get("ADMIN_URL", "the vault"),
         unlocker=os.environ.get("UNLOCKER") or None,
     ), notify)
     if notify:
         try:
-            notify("✅ Herms keeper started" + ("" if watcher.token else " ($HERMS not set yet: milestone alerts off)"))
+            notify("✅ Zapstocks keeper started" + ("" if watcher.token else " ($ZAPS not set yet: milestone alerts off)"))
         except Exception:
             log.exception("telegram test message failed")
     keeper.run_forever(float(os.environ.get("INTERVAL", "3")), watcher)
