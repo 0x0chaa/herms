@@ -220,13 +220,13 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <button class="rb" id="navW" type="button">Connect wallet</button>
   </div>
   <div class="hcopy">
-    <h1>The first US stocks on Elysium</h1>
-    <p>Mint with HYPE or USDC. eNVDA unlocks first at $7K $HERMS market cap, then eXYZ100, eSP500, eSNDK, eGOOGL and eMU as $HERMS grows. Every token is backed 1:1 by a live position on Hyperliquid. Prices below are live from Hyperliquid.</p>
+    <h1>The first US stocks on Robinhood Chain</h1>
+    <p>Mint with ETH or USDC. eNVDA unlocks first at $7K $HERMS market cap, then eXYZ100, eSP500, eSNDK, eGOOGL and eMU as $HERMS grows. Every token is backed 1:1 by a live position on Hyperliquid. Prices below are live from Hyperliquid.</p>
     <div class="cta"><a class="b1" href="/app#markets">See markets</a><a class="rb" href="#mint">Mint stocks</a></div>
   </div>
   <div class="tape" aria-label="Latest prices"><div id="tape"></div></div>
   <div class="lnow">
-    <a class="lc" href="#mint"><span class="ll">Live now</span><span class="lr"><b id="liveN">Checking markets…</b><small id="liveS">Mint one with HYPE or USDC ›</small></span></a>
+    <a class="lc" href="#mint"><span class="ll">Live now</span><span class="lr"><b id="liveN">Checking markets…</b><small id="liveS">Mint one with ETH or USDC ›</small></span></a>
     <a class="lc" id="hcard" href="/app#unlocks"><span class="ll">$HERMS</span><span class="lr"><small class="ca">CA <code id="hca">launching soon</code><button type="button" id="hcopy" hidden aria-label="Copy contract address">⧉</button></small><small id="hbuy">See the unlock ladder ›</small></span></a>
   </div>
 </header>
@@ -279,7 +279,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 <section class="lt" style="background:linear-gradient(180deg,#faf5f2,#f6ece8)">
   <div class="in2">
     <h2 style="margin-bottom:24px">Billions already trade on these markets</h2>
-    <p style="font-size:clamp(18px,2.4vw,21px);color:#4a2a30">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Elysium as tokens you hold in your own wallet.</p>
+    <p style="font-size:clamp(18px,2.4vw,21px);color:#4a2a30">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Robinhood Chain as tokens you hold in your own wallet.</p>
     <div class="stt">
       <div><b id="s1">…</b><span>open on these markets</span></div>
       <div><b id="s2">…</b><span>traded in 24 hours</span></div>
@@ -296,19 +296,19 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <p>Every vault answers one call: tokens out, shares held on Hyperliquid, and the account that holds them.</p>
     <div class="cta"><a class="b1" href="#reserves">Open reserves</a><a class="rb" href="#code" style="min-height:64px;padding:0 40px;font-size:20px">Developer API</a></div>
     <div class="cw">
-      <div class="ch"><span>check-backing.ts</span><span>viem · Elysium 99901 · copy and run</span></div>
+      <div class="ch"><span>check-backing.ts</span><span>viem · Robinhood Chain 4663 · copy and run</span></div>
       <pre id="code"><span class="kw">import</span> { createPublicClient, http, stringToHex } <span class="kw">from</span> <span class="st2">"viem"</span>;
 
-<span class="kw">const</span> client = createPublicClient({ transport: http(<span class="st2">"https://rpc.elysium.kinetiq.xyz"</span>) });
+<span class="kw">const</span> client = createPublicClient({ transport: http(<span class="st2">"https://rpc.mainnet.chain.robinhood.com"</span>) });
 <span class="kw">const</span> [supply, position, account] = <span class="kw">await</span> client.readContract({
-  address: <span class="st2">"0xb59db6cC59DcC0E252C4dFd6b6141f344988273d"</span>, <span class="cm">// HermsVault</span>
+  address: <span class="st2">"0x…"</span>, <span class="cm">// HermsVault (address published at launch)</span>
   abi: [{ type: <span class="st2">"function"</span>, name: <span class="st2">"reserves"</span>, stateMutability: <span class="st2">"view"</span>,
           inputs: [{ type: <span class="st2">"bytes32"</span> }],
           outputs: [{ type: <span class="st2">"uint256"</span> }, { type: <span class="st2">"uint256"</span> }, { type: <span class="st2">"address"</span> }] }],
   functionName: <span class="st2">"reserves"</span>,
   args: [stringToHex(<span class="st2">"NVDA"</span>, { size: 32 })],
 });
-<span class="cm">// supply   → eNVDA out on Elysium (18 decimals)</span>
+<span class="cm">// supply   → eNVDA out on Robinhood Chain (18 decimals)</span>
 <span class="cm">// position → NVDA held on Hyperliquid (18 decimals)</span>
 <span class="cm">// account  → the Hyperliquid account that holds it</span></pre>
       <button class="copy" id="cp">Copy example</button>
@@ -319,7 +319,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 <section class="band res" id="reserves">
   <div class="wrap">
     <h2>Reserves: every token has a position behind it</h2>
-    <p>Token supply on Elysium compared with position size on Hyperliquid. Once the vaults are live, anyone can verify it by reading the <code>reserves()</code> function on the vault.</p>
+    <p>Token supply on Robinhood Chain compared with position size on Hyperliquid. Once the vaults are live, anyone can verify it by reading the <code>reserves()</code> function on the vault.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Token</th><th class="r">Supply</th><th class="r">HL position</th><th class="r">Ratio</th><th>Status</th></tr></thead><tbody id="resT"></tbody></table></div>
   </div>
 </section>
@@ -328,11 +328,11 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="wrap">
     <h2>How it works</h2>
     <div class="steps">
-      <div><h3>Pay HYPE or USDC</h3><p>Pick a stock or index, enter an amount in HYPE or USDC, and set your price limit.</p></div>
-      <div><h3>Filled in ~1 second</h3><p>The vault opens a position on Hyperliquid through trade.xyz. If the price moves past your limit, your HYPE or USDC comes back in full.</p></div>
-      <div><h3>Tokens in your wallet</h3><p>Hold them, use them in Elysium DeFi, or redeem to HYPE or USDC 24/7.</p></div>
+      <div><h3>Pay ETH or USDC</h3><p>Pick a stock or index, enter an amount in ETH or USDC, and set your price limit.</p></div>
+      <div><h3>Filled in ~1 second</h3><p>The vault opens a position on Hyperliquid through trade.xyz. If the price moves past your limit, your ETH or USDC comes back in full.</p></div>
+      <div><h3>Tokens in your wallet</h3><p>Hold them, use them in Robinhood Chain DeFi, or redeem to ETH or USDC 24/7.</p></div>
     </div>
-    <div class="facts"><span>0.10% fee</span><span>24/7, weekends included</span><span>Backing 1:1</span><span>Chain ID 99901</span></div>
+    <div class="facts"><span>0.10% fee</span><span>24/7, weekends included</span><span>Backing 1:1</span><span>Chain ID 4663</span></div>
   </div>
 </section>
 
@@ -341,14 +341,14 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div class="fm">
     <h3>Mint your first token</h3>
     <div class="qtabs" role="group" aria-label="Mode"><button type="button" id="qmM" aria-pressed="true">Mint</button><button type="button" id="qmR" aria-pressed="false">Redeem</button></div>
-    <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true"><span class="lgs" style="background:#3a0c14;color:#f6d8c8">H<img src="logos/HYPE.png" alt="" onerror="this.remove()"></span>HYPE</button><button type="button" id="qaU" aria-pressed="false"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDC.png" alt="" onerror="this.remove()"></span>USDC</button></div></div>
+    <div class="qasset"><small id="qaL">Pay with</small><div class="qtabs" role="group" aria-label="Asset"><button type="button" id="qaH" aria-pressed="true"><span class="lgs" style="background:#627eea;color:#fff">Ξ<img src="logos/ETH.png" alt="" onerror="this.remove()"></span>ETH</button><button type="button" id="qaU" aria-pressed="false"><span class="lgs" style="background:#2775ca;color:#fff">$<img src="logos/USDC.png" alt="" onerror="this.remove()"></span>USDC</button></div></div>
     <div class="fb"><span class="lg3" id="qLg"></span><div style="flex:1"><label for="qSym">Market</label><select id="qSym"></select></div></div>
-    <div class="fb"><span class="lg3" id="qInLg" style="background:#3a0c14;color:#f6d8c8">H</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (HYPE)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
+    <div class="fb"><span class="lg3" id="qInLg" style="background:#627eea;color:#fff">Ξ</span><div style="flex:1"><label for="qAmt" id="qAmtL">You pay (ETH)</label><input id="qAmt" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
     <div class="ro"><small>You get about</small><b class="num" id="qOut"></b></div>
     <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
-    <div class="ro"><small>HYPE price</small><b class="num" id="qHp"></b></div>
-    <div class="ro"><small>Your wallet on Elysium</small><b class="num" id="qBal">Not connected</b></div>
-    <p>0.10% fee, 1% price limit. Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your HYPE, USDC or tokens back.</p>
+    <div class="ro"><small>ETH price</small><b class="num" id="qHp"></b></div>
+    <div class="ro"><small>Your wallet on Robinhood Chain</small><b class="num" id="qBal">Not connected</b></div>
+    <p>0.10% fee, 1% price limit. Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your ETH, USDC or tokens back.</p>
     <button class="rb" id="qGo" type="button">Connect wallet</button>
     <button class="rbw" id="qCancel" type="button" hidden style="width:100%;margin-top:12px;min-height:56px;font-size:18px">Cancel and refund</button>
     <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#5a4448"></div>
@@ -370,7 +370,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
   <div><h4>Backing</h4><a href="/app#backing">Reserves</a><a href="#how">How minting works</a><a href="/app#developers">Developer API</a></div>
   <div><h4>Community</h4><a href="https://x.com/hermstocks" target="_blank" rel="noopener">X · @hermstocks</a></div>
   <div class="ftrisk"><h4>Risk</h4><p>Tokens track a perpetual contract on Hyperliquid, not a share held at a broker: no votes, no dividends. Holding costs follow the hourly funding rate. The margin sits on one Hyperliquid account held by the team. Contracts are in testing. Not available to US persons.</p></div>
-  <div><h4>Built on</h4><a href="#top">Elysium</a><a href="https://hyperliquid.xyz">Hyperliquid</a><a href="https://trade.xyz">trade.xyz</a></div>
+  <div><h4>Built on</h4><a href="#top">Robinhood Chain</a><a href="https://hyperliquid.xyz">Hyperliquid</a><a href="https://trade.xyz">trade.xyz</a></div>
   <small>© 2026 Herms. Market data from Hyperliquid (trade.xyz markets).</small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
@@ -408,7 +408,7 @@ const pull=async()=>{
   M.slice(6).forEach(m=>{if(!ALL.includes(m))ALL.push(m)});
   ALL.forEach(m=>{const c=map[m.h];if(c&&+c.markPx){m.p=+c.markPx;m.c=+c.prevDayPx?(m.p/(+c.prevDayPx)-1)*100:null}});
   $('s1').textContent=big(oi);$('s2').textContent=big(vol);$('s3').textContent=String(n);
-  try{const mids=await post({type:'allMids'});if(mids&&+mids.HYPE)hype=+mids.HYPE}catch(e){}
+  try{const mids=await post({type:'allMids'});if(mids&&+mids.ETH)hype=+mids.ETH}catch(e){}
   live=true;stamp=new Date();
  }catch(e){live=false}
  render();
@@ -424,7 +424,7 @@ const tape=()=>{const h=M.map(m=>`<span><b class="lg" style="background:${m.col}
 const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<div><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span><b>${m.s}</b> <em>${m.n}</em></span><span class="q">${px(m)} ${chg(m)}</span></div>`}).join('')};
 
 /* ---------- feature cards with 24h sparkline ---------- */
-const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Elysium.'},{m:M[3],t:'the tech-100 index in one token, priced every second.'},{m:TS,t:'mint it at 3 a.m. if you like.'},{m:M[2],t:'the whole index, one token.'}];
+const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Robinhood Chain.'},{m:M[3],t:'the tech-100 index in one token, priced every second.'},{m:TS,t:'mint it at 3 a.m. if you like.'},{m:M[2],t:'the whole index, one token.'}];
 const spark=m=>{const a=m.hist;if(!a)return '<svg viewBox="0 0 410 90"></svg>';const mn=Math.min(...a),mx=Math.max(...a)||1,r=(mx-mn)||1;
  const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#c2414b';
  return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#e2cfcb" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
@@ -433,7 +433,7 @@ const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="ar
 /* ---------- reserves: vaults not deployed yet ---------- */
 const res=async()=>{const el=$('resT');if(!el)return;
  if(!(window.ethers&&/^0x[0-9a-fA-F]{40}$/.test(VAULT_ADDR))){el.innerHTML=M.map(m=>`<tr><td><b>${m.s}</b></td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td style="color:var(--mut)">Loading…</td></tr>`).join('');return}
- const v=new ethers.Contract(VAULT_ADDR,['function reserves(bytes32) view returns (uint256,uint256,address)','function markets(bytes32) view returns (address,bool,uint256)'],new ethers.JsonRpcProvider(CHAIN.rpcUrls[0],99901));
+ const v=new ethers.Contract(VAULT_ADDR,['function reserves(bytes32) view returns (uint256,uint256,address)','function markets(bytes32) view returns (address,bool,uint256)'],new ethers.JsonRpcProvider(CHAIN.rpcUrls[0],4663));
  const rows=await Promise.all(M.map(async m=>{try{const id=ethers.encodeBytes32String(m.h);const [r,mk]=await Promise.all([v.reserves(id),v.markets(id)]);
   const s=+ethers.formatEther(r[0]),p=+ethers.formatEther(r[1]);return {m,s,p,open:mk[1]}}catch(e){return {m,err:1}}}));
  el.innerHTML=rows.map(({m,s,p,open,err})=>err?`<tr><td><b>${m.s}</b></td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td style="color:var(--mut)">Unavailable</td></tr>`
@@ -463,8 +463,8 @@ const ladder=()=>{
 $('ladder').onclick=()=>{full=!full;$('ladder').setAttribute('aria-expanded',full);$('ladder').textContent=full?'Show fewer':'See the full ladder';ladder()};
 $('buy').onclick=e=>e.preventDefault();
 
-/* ---------- wallet on Elysium mainnet ---------- */
-const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
+/* ---------- wallet on Robinhood Chain mainnet ---------- */
+const CHAIN={chainId:'0x1237',chainName:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:['https://rpc.mainnet.chain.robinhood.com'],blockExplorerUrls:['https://robinhoodchain.blockscout.com']};
 const eth=window.ethereum;let acct=null,chainOk=false,wbal=null;
 const short=a=>a.slice(0,6)+'…'+a.slice(-4);
 const refreshW=async()=>{
@@ -487,17 +487,17 @@ const connect=async()=>{
 if(eth){eth.on?.('accountsChanged',a=>{if(!acct)return;acct=/^0x[0-9a-fA-F]{40}$/.test(a[0]||'')?a[0]:null;refreshW()});eth.on?.('chainChanged',()=>{if(acct)refreshW()})}
 $('navW').onclick=()=>acct?$('mint').scrollIntoView({behavior:'smooth'}):connect();
 
-/* ---------- mint / redeem against HermsVault (HYPE or USDC) ---------- */
-const VAULT_ADDR='0xb59db6cC59DcC0E252C4dFd6b6141f344988273d';
-const USDC_ADDR='0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
+/* ---------- mint / redeem against HermsVault (ETH or USDC) ---------- */
+const VAULT_ADDR=''; // Robinhood Chain vault: not deployed yet
+const USDC_ADDR=''; // stablecoin on Robinhood Chain: set when the vault is deployed
 const VAULT_ABI=['function requestMint(bytes32 market,uint256 minTokensOut) payable returns (uint256)','function requestMintUsdc(bytes32 market,uint256 amount,uint256 minTokensOut) returns (uint256)','function requestRedeem(bytes32 market,uint256 amount,uint256 minOut,uint8 payout) returns (uint256)','function cancel(uint256 id)','function getRequest(uint256 id) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function tokenOf(bytes32) view returns (address)','function markets(bytes32) view returns (address token,bool open,uint256 position)','function cancelDelay() view returns (uint256)','event MintRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint8 asset,uint256 amountIn,uint256 minTokensOut)','event RedeemRequested(uint256 indexed id,address indexed user,bytes32 indexed market,uint8 asset,uint256 tokensIn,uint256 minOut)'];
 const ERC20=['function balanceOf(address) view returns (uint256)','function allowance(address,address) view returns (uint256)','function approve(address,uint256) returns (bool)'];
-const SLIP=0.01;let qmode='mint',qasset='HYPE',tbal=null,ubal=null,mopen=null,pend=null,busy=false;
+const SLIP=0.01;let qmode='mint',qasset='ETH',tbal=null,ubal=null,mopen=null,pend=null,busy=false;
 const E=window.ethers,vaultOk=!!(E&&/^0x[0-9a-fA-F]{40}$/.test(VAULT_ADDR));
-const DEC={HYPE:18,USDC:6},AID={HYPE:0,USDC:1};
+const DEC={ETH:18,USDC:6},AID={ETH:0,USDC:1};
 const mid=m=>E.encodeBytes32String(m.h);
 const prov=()=>new E.BrowserProvider(eth);
-const rpc=()=>new E.JsonRpcProvider(CHAIN.rpcUrls[0],99901);
+const rpc=()=>new E.JsonRpcProvider(CHAIN.rpcUrls[0],4663);
 const vR=()=>new E.Contract(VAULT_ADDR,VAULT_ABI,rpc());
 const msg=(t,c)=>{$('qMsg').textContent=t;$('qMsg').style.color=c||'#3d4670'};
 const loadTok=async()=>{if(!E||!acct||!chainOk){tbal=null;ubal=null;mopen=null;return}
@@ -505,23 +505,23 @@ const loadTok=async()=>{if(!E||!acct||!chainOk){tbal=null;ubal=null;mopen=null;r
  if(vaultOk)try{const m=M[+$('qSym').value],v=vR(),info=await v.markets(mid(m));mopen=info.open;
   tbal=info.token===E.ZeroAddress?null:Number(E.formatUnits(await new E.Contract(info.token,ERC20,v.runner).balanceOf(acct),18))}catch(e){tbal=null}
  qc()};
-const apx=()=>qasset==='HYPE'?hype:1;
+const apx=()=>qasset==='ETH'?hype:1;
 const est=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),p=apx();if(!m.p||!p)return null;
  return qmode==='mint'?a*p*.999/m.p:a*m.p/p*.999};
 const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').value)||0),o=est(),A=qasset;
  $('qLg').style.background=m.col;$('qLg').innerHTML=LOGO(m.h);
- $('qaH').setAttribute('aria-pressed',A==='HYPE');$('qaU').setAttribute('aria-pressed',A==='USDC');
+ $('qaH').setAttribute('aria-pressed',A==='ETH');$('qaU').setAttribute('aria-pressed',A==='USDC');
  $('qaL').textContent=qmode==='mint'?'Pay with':'Receive in';
  $('qAmtL').textContent=qmode==='mint'?'You pay ('+A+')':'You redeem ('+m.s+')';
- const ic=qmode==='mint'?(A==='HYPE'?['H','#3a0c14','#f6d8c8']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
- $('qInLg').innerHTML=qmode==='mint'?(A==='HYPE'?LOGO('HYPE','H'):LOGO('USDC','$')):LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
+ const ic=qmode==='mint'?(A==='ETH'?['Ξ','#627eea','#fff']:['$','#2775ca','#fff']):[m.h.slice(0,2),m.col,'#fff'];
+ $('qInLg').innerHTML=qmode==='mint'?(A==='ETH'?LOGO('ETH','Ξ'):LOGO('USDC','$')):LOGO(m.h);$('qInLg').style.background=ic[1];$('qInLg').style.color=ic[2];
  $('qOut').textContent=o==null?'—':qmode==='mint'?fmt(o,4)+' '+m.s:fmt(o,A==='USDC'?2:4)+' '+A;
  $('qPx').textContent=px(m);$('qHp').textContent=hype?'$'+fmt(hype):'—';
- $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' HYPE'+(ubal!=null?' · '+fmt(ubal,2)+' USDC':'')+(tbal!=null?' · '+fmt(tbal,4)+' '+m.s:'');
- const have=qmode==='redeem'?tbal:(A==='HYPE'?wbal:ubal);
+ $('qBal').textContent=!acct?'Not connected':!chainOk?short(acct)+' · wrong network':short(acct)+' · '+(wbal==null?'…':fmt(wbal,4))+' ETH'+(ubal!=null?' · '+fmt(ubal,2)+' USDC':'')+(tbal!=null?' · '+fmt(tbal,4)+' '+m.s:'');
+ const have=qmode==='redeem'?tbal:(A==='ETH'?wbal:ubal);
  const g=$('qGo');g.disabled=busy;
  if(!acct)g.textContent='Connect wallet';
- else if(!chainOk)g.textContent='Switch to Elysium';
+ else if(!chainOk)g.textContent='Switch to Robinhood Chain';
  else if(!vaultOk){g.textContent='Mint opens soon';g.disabled=true}
  else if(mopen===false){g.textContent=m.s+' not open yet';g.disabled=true}
  else if(!(a>0)){g.textContent='Enter an amount';g.disabled=true}
@@ -530,16 +530,17 @@ const qc=()=>{const m=M[+$('qSym').value],a=Math.max(0,parseFloat($('qAmt').valu
  $('qCancel').hidden=!(pend&&pend.canCancel);
  $('navW').textContent=acct?short(acct):'Connect wallet';
 };
-const setQ=v=>{qmode=v;$('qmM').setAttribute('aria-pressed',v==='mint');$('qmR').setAttribute('aria-pressed',v==='redeem');$('qAmt').value=v==='mint'?(qasset==='HYPE'?1:50):(tbal?+tbal.toFixed(4):0);qc()};
-const setA=v=>{qasset=v;if(qmode==='mint')$('qAmt').value=v==='HYPE'?1:50;qc()};
+const setQ=v=>{qmode=v;$('qmM').setAttribute('aria-pressed',v==='mint');$('qmR').setAttribute('aria-pressed',v==='redeem');$('qAmt').value=v==='mint'?(qasset==='ETH'?1:50):(tbal?+tbal.toFixed(4):0);qc()};
+const setA=v=>{qasset=v;if(qmode==='mint')$('qAmt').value=v==='ETH'?1:50;qc()};
 $('qmM').onclick=()=>setQ('mint');$('qmR').onclick=()=>setQ('redeem');
-$('qaH').onclick=()=>setA('HYPE');$('qaU').onclick=()=>setA('USDC');
+$('qaH').onclick=()=>setA('ETH');$('qaU').onclick=()=>setA('USDC');
+if(!/^0x[0-9a-fA-F]{40}$/.test(USDC_ADDR))$('qaU').style.display='none'; // no stablecoin set for this chain yet
 $('qSym').innerHTML=M.map((m,i)=>`<option value="${i}">${m.s} · ${m.n}</option>`).join('');
 $('qSym').onchange=()=>{loadTok();qc()};$('qAmt').oninput=qc;
 const watch=async id=>{const v=vR();const delay=Number(await v.cancelDelay());pend={id,canCancel:false};
  const tick=async()=>{try{const r=await v.getRequest(id),st=Number(r.status);
   if(st===2){msg('Filled. Check your wallet.','#2f9e6f');pend=null;busy=false;refreshW();loadTok();return}
-  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?(Number(r.asset)===0?'HYPE':'USDC'):'tokens')+' were returned.','#c2414b');pend=null;busy=false;refreshW();loadTok();return}
+  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?(Number(r.asset)===0?'ETH':'USDC'):'tokens')+' were returned.','#c2414b');pend=null;busy=false;refreshW();loadTok();return}
   const age=Date.now()/1000-Number(r.createdAt);pend.canCancel=age>=delay;
   msg(pend.canCancel?'Still waiting on the keeper. You can cancel and get a refund.':'Request #'+id+' filed. Waiting for the fill on Hyperliquid…');qc()}catch(e){}
   setTimeout(tick,4000)};tick()};
@@ -552,7 +553,7 @@ $('qGo').onclick=async()=>{
  busy=true;qc();
  try{const signer=await prov().getSigner(),v=new E.Contract(VAULT_ADDR,VAULT_ABI,signer);let tx;
   if(qmode==='mint'){const min=E.parseUnits((o*(1-SLIP)).toFixed(18),18);
-   if(A==='HYPE'){msg('Confirm in your wallet…');tx=await v.requestMint(mid(m),min,{value:E.parseUnits(a,18)})}
+   if(A==='ETH'){msg('Confirm in your wallet…');tx=await v.requestMint(mid(m),min,{value:E.parseUnits(a,18)})}
    else{const amt=E.parseUnits((+a).toFixed(6),6);await ensureAllow(USDC_ADDR,amt,'USDC',signer);msg('Confirm in your wallet…');tx=await v.requestMintUsdc(mid(m),amt,min)}}
   else{const amt=E.parseUnits(a,18);await ensureAllow(await v.tokenOf(mid(m)),amt,m.s,signer);
    const min=E.parseUnits((o*(1-SLIP)).toFixed(DEC[A]),DEC[A]);msg('Confirm in your wallet…');tx=await v.requestRedeem(mid(m),amt,min,AID[A])}
@@ -587,8 +588,8 @@ const HERMS_BUY=''; // Montra page for $HERMS once launched
 const liveCount=async()=>{
  if(!E||!vaultOk){$('liveN').textContent='Markets open as $HERMS grows';$('liveS').textContent='eNVDA unlocks first at $7K ›';return}
  try{const v=vR();const open=(await Promise.all(M.map(m=>v.markets(mid(m)).then(r=>r.open).catch(()=>false)))).filter(Boolean).length;
-  $('liveN').textContent=open?open+(open===1?' stock is':' stocks are')+' open on Elysium':'No stocks open yet';
-  $('liveS').textContent=open?'Mint one with HYPE or USDC ›':'eNVDA unlocks first at $7K $HERMS market cap ›';
+  $('liveN').textContent=open?open+(open===1?' stock is':' stocks are')+' open on Robinhood Chain':'No stocks open yet';
+  $('liveS').textContent=open?'Mint one with ETH or USDC ›':'eNVDA unlocks first at $7K $HERMS market cap ›';
   if(!open)$('liveN').parentElement.parentElement.setAttribute('href','/app#unlocks')}catch(e){}};
 if(/^0x[0-9a-fA-F]{40}$/.test(HERMS_CA)){
  $('hca').textContent=HERMS_CA.slice(0,10)+'…'+HERMS_CA.slice(-6);$('hcopy').hidden=false;

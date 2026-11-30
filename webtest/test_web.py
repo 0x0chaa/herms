@@ -61,7 +61,7 @@ def fake_hl(route):
         body = [{"universe": [{"name": "xyz:" + n} for n in names]},
                 [{"markPx": "200", "prevDayPx": "198", "openInterest": "1", "dayNtlVlm": "1"} for _ in names]]
     elif b.get("type") == "allMids":
-        body = {"HYPE": "40"}
+        body = {"ETH": "40"}
     else:
         body = [{"c": "200"} for _ in range(10)]
     route.fulfill(status=200, content_type="application/json", body=json.dumps(body), headers={"access-control-allow-origin": "*"})
@@ -88,7 +88,8 @@ def page(chain):
     html = (ROOT / "index.html").read_text()
     html = re.sub(r"const VAULT_ADDR='[^']*';", f"const VAULT_ADDR='{chain['vault'].address}';", html)
     html = re.sub(r"const USDC_ADDR='[^']*';", f"const USDC_ADDR='{chain['usdc'].address}';", html)
-    html = html.replace("https://rpc.elysium.kinetiq.xyz", "http://localhost:8123/rpc")
+    html = html.replace("https://rpc.mainnet.chain.robinhood.com", "http://localhost:8123/rpc")
+    html = html.replace("chainId:'0x1237'", "chainId:'0x1863d'")  # the site targets Robinhood Chain; anvil runs as 99901
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 390, "height": 844})

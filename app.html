@@ -73,11 +73,11 @@ pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
 {
-const VAULT='0xb59db6cC59DcC0E252C4dFd6b6141f344988273d';
-const USDC='0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
-const RPC='https://rpc.elysium.kinetiq.xyz';
+const VAULT='';
+const USDC='';
+const RPC='https://rpc.mainnet.chain.robinhood.com';
 const FEED_FROM=2; // requests 0-1 were the team's launch tests; still on-chain, hidden from the feed
-const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[RPC],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
+const CHAIN={chainId:'0x1237',chainName:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:[RPC],blockExplorerUrls:['https://robinhoodchain.blockscout.com']};
 // Herms markets. t = $HERMS market cap unlock target (keep in sync with index.html and keeper/watch.py).
 const T=[
  {h:'NVDA',n:'NVIDIA',k:'stock',t:7e3,col:'#2f9e44'},{h:'XYZ100',n:'Nasdaq-100',k:'index',t:15e3,col:'#7048e8'},
@@ -116,7 +116,7 @@ const kk=v=>v>=1e6?'$'+(+(v/1e6).toFixed(2))+'M':'$'+(+(v/1e3).toFixed(1))+'K';
 const short=a=>a.slice(0,6)+'…'+a.slice(-4);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOGO=(sym,col)=>`<span class="lg" style="background:${col}">${sym.slice(0,2)}<img src="logos/${sym}.png" alt="" loading="lazy" onerror="this.remove()"></span>`;
-const rpc=E?new E.JsonRpcProvider(RPC,99901):null;
+const rpc=E?new E.JsonRpcProvider(RPC,4663):null;
 const vault=E?new E.Contract(VAULT,VABI,rpc):null;
 const id32=h=>E.encodeBytes32String(h);
 let hype=null,stamp=null,live=false,acct=null,mcap=0;
@@ -130,7 +130,7 @@ const pull=async()=>{
   meta.universe.forEach((u,i)=>{const h=u.name.replace(/^xyz:/,'');if(u.isDelisted)return;map[h]=cx[i];ensure(h)});
   T.forEach(m=>{const c=map[m.h];if(!c||!+c.markPx)return;m.p=+c.markPx;m.c=+c.prevDayPx?(m.p/+c.prevDayPx-1)*100:null;
    m.f=c.funding!=null?(+c.funding)*24*365*100:null;m.oi=(+c.openInterest||0)*m.p;m.vol=+c.dayNtlVlm||0});
-  try{const mids=await post({type:'allMids'});if(+mids.HYPE)hype=+mids.HYPE}catch(e){}
+  try{const mids=await post({type:'allMids'});if(+mids.ETH)hype=+mids.ETH}catch(e){}
   live=true;stamp=new Date()}catch(e){live=false}
 };
 const chain=async()=>{if(!vault)return;
@@ -154,13 +154,13 @@ unlocks(){const L=T.filter(x=>x.t),ni=L.findIndex(x=>!x.open&&mcap<x.t),nx=L[ni]
  ${nx?`<div class="k" style="margin-top:8px">Next: <b>e${nx.h}</b> at ${kk(nx.t)}</div><div class="barw"><i style="width:${Math.min(100,mcap/nx.t*100)}%"></i></div>`:''}</div>
  <div class="cards">${T.filter(m=>m.t).map(m=>`<div class="card"><div class="tk">${LOGO(m.h,m.col)}<div><h3>e${m.h}</h3><small class="k">${m.n}</small></div></div>
  <div class="k" style="margin-top:12px">${m.open?'Open on Herms':'Unlocks at '+kk(m.t)}</div><div class="barw"><i style="width:${m.open?100:Math.min(100,mcap/m.t*100)}%"></i></div></div>`).join('')}</div>`},
-activity(){return `<h1>Herms activity</h1><p class="sub">Latest mints and redemptions on the Herms vault, straight from Elysium.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
-portfolio(){return `<h1>Portfolio</h1><p class="sub">Your Herms tokens on Elysium, valued at live Hyperliquid prices.</p><div id="pf" class="card"><div class="empty">${acct?'Loading…':'Connect your wallet to see your tokens.'}</div></div>`},
-backing(){return `<h1>Backing</h1><p class="sub">Every token out on Elysium against the position held on Hyperliquid. Read it yourself from <span class="addr">reserves()</span> on the vault.</p>
+activity(){return `<h1>Herms activity</h1><p class="sub">Latest mints and redemptions on the Herms vault, straight from Robinhood Chain.</p><div class="card feed" id="feed"><div class="empty">Loading…</div></div>`},
+portfolio(){return `<h1>Portfolio</h1><p class="sub">Your Herms tokens on Robinhood Chain, valued at live Hyperliquid prices.</p><div id="pf" class="card"><div class="empty">${acct?'Loading…':'Connect your wallet to see your tokens.'}</div></div>`},
+backing(){return `<h1>Backing</h1><p class="sub">Every token out on Robinhood Chain against the position held on Hyperliquid. Read it yourself from <span class="addr">reserves()</span> on the vault.</p>
  <div class="tw"><table style="min-width:600px"><thead><tr><th>Token</th><th>Tokens out</th><th>Position on Hyperliquid</th><th>Ratio</th><th>Value</th></tr></thead><tbody id="bk"></tbody></table></div>
- <div class="card" style="margin-top:14px"><div class="k">Vault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">Hyperliquid account holding the positions</div><div class="addr" id="hla">…</div></div>`},
-developers(){return `<h1>Developers</h1><p class="sub">Read vault data straight from Elysium (chain id 99901).</p>
- <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $HERMS milestone)</div><div class="addr">0xD5Af17c7cFEde24769d46F07eD3621e02c1eF75F</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
+ <div class="card" style="margin-top:14px"><div class="k">Vault</div><div class="addr">${VAULT||'Deploying soon'}</div><div class="k" style="margin-top:8px">Hyperliquid account holding the positions</div><div class="addr" id="hla">…</div></div>`},
+developers(){return `<h1>Developers</h1><p class="sub">Read vault data straight from Robinhood Chain (chain id 4663).</p>
+ <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT||'Deploying soon'}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $HERMS milestone)</div><div class="addr">Deploying soon</div><div class="k" style="margin-top:8px">USDC on Robinhood Chain</div><div class="addr">${USDC||'Set at launch'}</div></div>
  <pre>import { createPublicClient, http, stringToHex } from "viem";
 
 const client = createPublicClient({ transport: http("${RPC}") });
@@ -172,7 +172,7 @@ const [supply, position, account] = await client.readContract({
   functionName: "reserves",
   args: [stringToHex("NVDA", { size: 32 })],
 });
-// supply   → eNVDA out on Elysium (18 decimals)
+// supply   → eNVDA out on Robinhood Chain (18 decimals)
 // position → NVDA held on Hyperliquid (18 decimals)
 // account  → the Hyperliquid account that holds it</pre>`},
 token(h){const m=/^[A-Z0-9]{1,20}$/.test(h||'')?ensure(h):null;if(!m)return V.markets();
@@ -201,8 +201,8 @@ const backing=()=>{const el=$('bk');if(!el)return;const ls=T.filter(m=>m.token);
 const feed=async()=>{const el=$('feed');if(!el||!vault)return;
  try{const n=Number(await vault.requestCount());if(n<=FEED_FROM){el.innerHTML='<div class="empty">No activity yet.</div>';return}
   const ids=[...Array(Math.min(n-FEED_FROM,25)).keys()].map(i=>n-1-i);const rs=await Promise.all(ids.map(i=>vault.getRequest(i)));
-  el.innerHTML=rs.map((r,i)=>{const sym=E.decodeBytes32String(r.market),mint=Number(r.kind)===0,asset=Number(r.asset)===0?'HYPE':'USDC';
-   const amt=mint?fmt(+E.formatUnits(r.amountIn,asset==='HYPE'?18:6),asset==='HYPE'?4:2)+' '+asset:fmt(+E.formatEther(r.amountIn),4)+' e'+esc(sym);
+  el.innerHTML=rs.map((r,i)=>{const sym=E.decodeBytes32String(r.market),mint=Number(r.kind)===0,asset=Number(r.asset)===0?'ETH':'USDC';
+   const amt=mint?fmt(+E.formatUnits(r.amountIn,asset==='ETH'?18:6),asset==='ETH'?4:2)+' '+asset:fmt(+E.formatEther(r.amountIn),4)+' e'+esc(sym);
    const st=['','Pending','Filled','Cancelled'][Number(r.status)]||'';
    return `<div class="row"><span><b>${mint?'Mint':'Redeem'}</b> e${esc(sym)} · <span class="num">${amt}</span></span><span class="k">${short(r.user)} · ${st} · ${new Date(Number(r.createdAt)*1000).toLocaleString()}</span></div>`}).join('')}
  catch(e){el.innerHTML='<div class="empty">Could not read the vault right now.</div>'}};
