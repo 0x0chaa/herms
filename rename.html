@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zapstocks · rename upcoming tokens</title>
+<link rel="icon" href="favicon.png">
+<style>
+body{margin:0;background:#f1f5ff;color:#071a4a;font:16px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px}
+p{margin:6px 0 14px;color:#3d4f7c}
+.btn{display:block;width:100%;min-height:52px;border:3px solid #071a4a;border-radius:14px;background:#0047cc;color:#fff;font:700 18px system-ui;box-shadow:4px 4px 0 #071a4a;margin:10px 0;cursor:pointer}
+.btn[disabled]{opacity:.5}
+.btn.w{background:#fff;color:#071a4a}
+.st{background:#fff;border:3px solid #071a4a;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px;word-break:break-all}
+table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #071a4a;border-radius:14px;overflow:hidden;font-size:14px}
+td,th{padding:9px 8px;border-bottom:1px solid #dbe3f5;text-align:left}
+th{font-size:12px;text-transform:uppercase;color:#4a5a86}
+.ok{color:#14a05c;font-weight:700}.bad{color:#d9381e;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1>Rename upcoming tokens</h1>
+  <p>Changes the stored token names in the Unlocker from "Herms …" to "Zapstocks …" for markets that are not created yet. Only the admin wallet (0x88f6…d291) can do this. One transaction per token; targets stay the same.</p>
+  <button class="btn" id="conn">Connect admin wallet</button>
+  <div class="st" id="st">Not connected.</div>
+  <table><thead><tr><th>Token</th><th>Name now</th><th>New name</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="4">Loading…</td></tr></tbody></table>
+  <button class="btn" id="all" disabled>Rename all</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const UNLOCKER='0xeaF4db574DAbB9f9C4fC549F6ba53ad233BA71CB';
+const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
+const ABI=['function admin() view returns (address)','function milestones(bytes32) view returns (uint256 target,string name,bool done)','function setMilestone(bytes32 id,uint256 target,string name)'];
+const L=[['AMZN','Amazon'],['MSFT','Microsoft'],['AMD','AMD'],['COIN','Coinbase'],['HOOD','Robinhood'],['PLTR','Palantir'],['TSLA','Tesla'],['AAPL','Apple'],['META','Meta']];
+const $=id=>document.getElementById(id);
+const rpc=new ethers.JsonRpcProvider(CHAIN.rpcUrls[0],99901);
+const ro=new ethers.Contract(UNLOCKER,ABI,rpc);
+let rows=[],signer=null,isAdmin=false,busy=false;
+const st=(t,c)=>{$('st').innerHTML=t;$('st').className='st'+(c?' '+c:'')};
+
+async function load(){
+  rows=await Promise.all(L.map(async([s,n])=>{const id=ethers.encodeBytes32String(s);const m=await ro.milestones(id);return {s,id,target:m[0],name:m[1],done:m[2],want:'Zapstocks '+n}}));
+  draw();
+}
+function draw(){
+  $('rows').innerHTML=rows.map((r,i)=>{const same=r.name===r.want;
+    const act=r.done?'<span class="bad">already live</span>':same?'<span class="ok">done ✓</span>':`<button class="btn w" style="margin:0;min-height:38px;font-size:14px" data-i="${i}" ${isAdmin&&!busy?'':'disabled'}>Rename</button>`;
+    return `<tr><td><b>e${r.s}</b></td><td>${r.name||'—'}</td><td>${r.want}</td><td>${act}</td></tr>`}).join('');
+  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>run([rows[+b.dataset.i]]));
+  const todo=rows.filter(r=>!r.done&&r.name!==r.want);
+  $('all').disabled=!(isAdmin&&!busy&&todo.length);
+  $('all').textContent=todo.length?`Rename all (${todo.length} transactions)`:'Everything is renamed';
+}
+async function connect(){
+  const eth=window.ethereum;if(!eth){st('No wallet found. Open this page in your wallet app\'s browser (MetaMask, Rabby…).','bad');return}
+  try{
+    const [a]=await eth.request({method:'eth_requestAccounts'});
+    if(await eth.request({method:'eth_chainId'})!==CHAIN.chainId){
+      try{await eth.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN.chainId}]})}
+      catch(e){if(e&&e.code===4902)await eth.request({method:'wallet_addEthereumChain',params:[CHAIN]});else throw e}}
+    signer=await new ethers.BrowserProvider(eth).getSigner();
+    const admin=await ro.admin();isAdmin=admin.toLowerCase()===a.toLowerCase();
+    st(isAdmin?`Connected as admin ${a.slice(0,6)}…${a.slice(-4)}.`:`Connected wallet ${a.slice(0,6)}…${a.slice(-4)} is not the admin (${admin.slice(0,6)}…${admin.slice(-4)}). Switch to the admin wallet.`,isAdmin?'':'bad');
+    draw();
+  }catch(e){st('Wallet request was cancelled or failed: '+(e.shortMessage||e.message||e),'bad')}
+}
+async function run(list){
+  if(!signer||!isAdmin)return;busy=true;draw();
+  const un=new ethers.Contract(UNLOCKER,ABI,signer);
+  try{
+    for(const r of list){
+      if(r.done||r.name===r.want)continue;
+      st(`Confirm e${r.s} in your wallet…`);
+      const tx=await un.setMilestone(r.id,r.target,r.want);
+      st(`e${r.s}: waiting for the transaction…`);
+      await tx.wait();
+      const m=await ro.milestones(r.id);r.name=m[1];r.target=m[0];r.done=m[2];draw();
+    }
+    st('Done. All selected names are updated.','');
+  }catch(e){st('Stopped: '+(e.shortMessage||e.message||e),'bad')}
+  busy=false;draw();
+}
+$('conn').onclick=connect;
+$('all').onclick=()=>run(rows);
+load().catch(e=>{$('rows').innerHTML=`<tr><td colspan="4" class="bad">Could not read the Unlocker: ${e.shortMessage||e.message}</td></tr>`});
+</script>
+</body>
+</html>
