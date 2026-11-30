@@ -89,7 +89,7 @@ def page(chain):
     html = re.sub(r"const VAULT_ADDR='[^']*';", f"const VAULT_ADDR='{chain['vault'].address}';", html)
     html = re.sub(r"const USDC_ADDR='[^']*';", f"const USDC_ADDR='{chain['usdc'].address}';", html)
     html = html.replace("https://rpc.mainnet.chain.robinhood.com", "http://localhost:8123/rpc")
-    html = html.replace("chainId:'0x1237'", "chainId:'0x1863d'")  # the site targets Robinhood Chain; anvil runs as 99901
+    html = html.replace("chainId:'0x1237'", "chainId:'0x1863d'").replace("rpcUrls[0],4663)", "rpcUrls[0],99901)")  # the site targets Robinhood Chain; anvil runs as 99901
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 390, "height": 844})
