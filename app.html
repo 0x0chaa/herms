@@ -94,7 +94,7 @@ const USDC='0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
 const RPC='https://rpc.elysium.kinetiq.xyz';
 const FEED_FROM=2; // requests 0-1 were the team's launch tests; still on-chain, hidden from the feed
 const CHAIN={chainId:'0x1863d',chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[RPC],blockExplorerUrls:['https://elysium.kinetiq.xyz/explorer']};
-// Zapstocks markets. t = $ZAP market cap unlock target (keep in sync with index.html and keeper/watch.py).
+// Zapstocks markets. t = $ZAPS market cap unlock target (keep in sync with index.html and keeper/watch.py).
 const T=[
  {h:'NVDA',n:'NVIDIA',k:'stock',t:7e3,col:'#2f9e44'},{h:'XYZ100',n:'Nasdaq-100',k:'index',t:15e3,col:'#7048e8'},
  {h:'SP500',n:'S&P 500',k:'index',t:30e3,col:'#1b2350'},{h:'SNDK',n:'Sandisk',k:'stock',t:50e3,col:'#c2255c'},
@@ -165,8 +165,8 @@ markets(){return `<h1>Markets</h1><p class="sub"><span id="cnt"></span>Live from
  <div class="tw"><table><thead><tr><th>Token</th><th>Price</th><th>24h</th><th>Holding cost / yr</th><th>Open on market</th><th>24h volume</th><th>Vault</th></tr></thead><tbody id="rows"></tbody></table></div>
  <p class="note">Holding cost is the Hyperliquid funding rate, annualised. Tap a row for details.</p>`},
 unlocks(){const L=T.filter(x=>x.t),ni=L.findIndex(x=>!x.open&&mcap<x.t),nx=L[ni];
- return `<h1>Unlocks</h1><p class="sub">Every $ZAP milestone opens a new stock. When $ZAP closes an hour above a milestone, that market opens on Zapstocks.</p>
- <div class="card" style="margin-bottom:14px"><div class="k">$ZAP market cap</div><div class="v">${mcap?kk(mcap):'Not launched'}</div>
+ return `<h1>Unlocks</h1><p class="sub">Every $ZAPS milestone opens a new stock. When $ZAPS closes an hour above a milestone, that market opens on Zapstocks.</p>
+ <div class="card" style="margin-bottom:14px"><div class="k">$ZAPS market cap</div><div class="v">${mcap?kk(mcap):'Not launched'}</div>
  ${nx?`<div class="k" style="margin-top:8px">Next: <b>e${nx.h}</b> at ${kk(nx.t)}</div><div class="barw"><i style="width:${Math.min(100,mcap/nx.t*100)}%"></i></div>`:''}</div>
  <div class="cards">${T.filter(m=>m.t).map(m=>`<div class="card"><div class="tk">${LOGO(m.h,m.col)}<div><h3>e${m.h}</h3><small class="k">${m.n}</small></div></div>
  <div class="k" style="margin-top:12px">${m.open?'Open on Zapstocks':'Unlocks at '+kk(m.t)}</div><div class="barw"><i style="width:${m.open?100:Math.min(100,mcap/m.t*100)}%"></i></div></div>`).join('')}</div>`},
@@ -176,7 +176,7 @@ backing(){return `<h1>Backing</h1><p class="sub">Every token out on Elysium agai
  <div class="tw"><table style="min-width:600px"><thead><tr><th>Token</th><th>Tokens out</th><th>Position on Hyperliquid</th><th>Ratio</th><th>Value</th></tr></thead><tbody id="bk"></tbody></table></div>
  <div class="card" style="margin-top:14px"><div class="k">Vault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">Hyperliquid account holding the positions</div><div class="addr" id="hla">…</div></div>`},
 developers(){return `<h1>Developers</h1><p class="sub">Read vault data straight from Elysium (chain id 99901).</p>
- <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $ZAP milestone)</div><div class="addr">0xeaF4db574DAbB9f9C4fC549F6ba53ad233BA71CB</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
+ <div class="card"><div class="k">HermsVault</div><div class="addr">${VAULT}</div><div class="k" style="margin-top:8px">HermsUnlocker (opens markets at each $ZAPS milestone)</div><div class="addr">0xeaF4db574DAbB9f9C4fC549F6ba53ad233BA71CB</div><div class="k" style="margin-top:8px">USDC on Elysium</div><div class="addr">${USDC}</div></div>
  <pre>import { createPublicClient, http, stringToHex } from "viem";
 
 const client = createPublicClient({ transport: http("${RPC}") });
@@ -198,7 +198,7 @@ token(h){const m=/^[A-Z0-9]{1,20}$/.test(h||'')?ensure(h):null;if(!m)return V.ma
  <div class="card"><div class="k">Open on market</div><div class="v">${m.oi==null?'—':big(m.oi)}</div></div>
  <div class="card"><div class="k">Vault</div><div style="margin-top:6px">${status(m)}</div><div class="k" style="margin-top:8px">Tokens out ${fmt(m.supply,4)}</div></div></div>
  <div class="card" style="margin-top:14px"><div class="k">Last 24 hours</div><div class="chart" id="ch"></div></div>
- <p style="margin-top:16px">${m.open?`<a class="rb" style="text-decoration:none;display:inline-flex;align-items:center" href="/#mint">Mint e${m.h}</a>`:(m.t?`<span class="badge b-soon">Minting opens when $ZAP reaches ${kk(m.t)}</span>`:'<span class="badge b-soon">Opening soon on Zapstocks</span>')}</p>`}
+ <p style="margin-top:16px">${m.open?`<a class="rb" style="text-decoration:none;display:inline-flex;align-items:center" href="/#mint">Mint e${m.h}</a>`:(m.t?`<span class="badge b-soon">Minting opens when $ZAPS reaches ${kk(m.t)}</span>`:'<span class="badge b-soon">Opening soon on Zapstocks</span>')}</p>`}
 };
 
 const rows=()=>{const el=$('rows');if(!el)return;const s=q.trim().toLowerCase();
