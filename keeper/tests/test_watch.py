@@ -54,19 +54,19 @@ def make(setup, pool, msgs, t):
 
 def test_v2_pool_alerts_once_per_milestone(setup):
     pair = setup["deploy"]("Mocks.sol/MockPairV2.json", setup["herms"].address, setup["whype"].address)
-    # price 2e-7 HYPE x $40 x 1B = $8,000 -> above eNVDA $7K, below eXYZ100 $15K
-    setup["send"](pair.functions.set(10**8 * 10**18, 20 * 10**18))
+    # price 3e-7 HYPE x $40 x 1B = $12,000 -> above eNVDA $10K, below eXYZ100 $20K
+    setup["send"](pair.functions.set(10**8 * 10**18, 30 * 10**18))
     msgs, t = [], [3600 * 1000]
     w = make(setup, pair, msgs, t)
-    assert w.market_cap() == pytest.approx(8000, rel=1e-6)
+    assert w.market_cap() == pytest.approx(12000, rel=1e-6)
     w.check_milestones()
     assert len(msgs) == 1 and "eNVDA" in msgs[0] and "open eNVDA" in msgs[0]
     w.check_milestones()  # same hour: nothing
     t[0] += 3600
     w.check_milestones()  # next hour, same level: no repeat
     assert len(msgs) == 1
-    # pump to $16K: eXYZ100 milestone, market not added yet -> tells to add it
-    setup["send"](pair.functions.set(10**8 * 10**18, 40 * 10**18))
+    # pump to $24K: eXYZ100 milestone, market not added yet -> tells to add it
+    setup["send"](pair.functions.set(10**8 * 10**18, 60 * 10**18))
     t[0] += 3600
     w.check_milestones()
     assert len(msgs) == 2 and "eXYZ100" in msgs[1] and "add market XYZ100" in msgs[1]
@@ -74,12 +74,12 @@ def test_v2_pool_alerts_once_per_milestone(setup):
 
 def test_v3_pool_and_open_market_is_skipped(setup):
     pool = setup["deploy"]("Mocks.sol/MockPoolV3.json", setup["herms"].address, setup["whype"].address)
-    sqrt = int(math.sqrt(2e-7) * 2**96)
+    sqrt = int(math.sqrt(3e-7) * 2**96)
     setup["send"](pool.functions.set(sqrt))
     setup["send"](setup["vault"].functions.setMarketOpen(NVDA, True))
     msgs, t = [], [3600 * 2000]
     w = make(setup, pool, msgs, t)
-    assert w.market_cap() == pytest.approx(8000, rel=1e-6)
+    assert w.market_cap() == pytest.approx(12000, rel=1e-6)
     w.check_milestones()
     assert msgs == []  # eNVDA already open
 
