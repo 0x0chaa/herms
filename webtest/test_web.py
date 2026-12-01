@@ -105,7 +105,7 @@ def page(chain):
         def serve(name):
             data = (ROOT / name).read_bytes()
             return lambda route: route.fulfill(status=200, body=data)
-        for asset in ("hero.jpg", "logo-dark.png", "logo-light.png"):
+        for asset in ("hero.jpg", "logo-dark.png", "logo-light.png", "wallet.js"):
             pg.route(f"http://localhost:8123/{asset}", serve(asset))
         pg.add_init_script(SHIM)
         pg.goto("http://localhost:8123/")
@@ -114,6 +114,7 @@ def page(chain):
             pg.wait_for_timeout(500)
             assert pg.inner_text("#qBal") == "Not connected", "wallet must not auto-connect"
             pg.click("#navW")
+            pg.click(".hw-w[data-wallet]")  # pick the injected wallet in the chooser
             pg.wait_for_function("document.getElementById('qBal').textContent.includes('USDG')")
         except Exception:
             print("qPx:", pg.inner_text("#qPx"), "| qBal:", pg.inner_text("#qBal"), "| qGo:", pg.inner_text("#qGo"), "| qMsg:", pg.inner_text("#qMsg"), "| errors:", errors)

@@ -70,6 +70,7 @@ pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:
 </div>
 <main id="view"></main>
 
+<script src="wallet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
 {
@@ -109,7 +110,7 @@ const colFor=h=>{let x=0;for(const c of h)x=(x*31+c.charCodeAt(0))>>>0;return PA
 const ensure=h=>{let m=T.find(x=>x.h===h);if(!m){m={h,n:NAMES[h]||h,k:GROUP[h]||'stock',t:null,col:colFor(h),p:null,c:null,f:null,oi:null,vol:null,open:false,token:null,supply:0,pos:0};T.push(m)}return m};
 const VABI=['function markets(bytes32) view returns (address token,bool open,uint256 position)','function marketCount() view returns (uint256)','function marketIds(uint256) view returns (bytes32)','function reserves(bytes32) view returns (uint256 supply,uint256 position,address account)','function requestCount() view returns (uint256)','function getRequest(uint256) view returns (tuple(address user,bytes32 market,uint8 kind,uint8 status,uint8 asset,uint64 createdAt,uint256 amountIn,uint256 minOut))','function hlAccount() view returns (address)','function feeBps() view returns (uint256)'];
 const ERC=['function balanceOf(address) view returns (uint256)'];
-const $=id=>document.getElementById(id),E=window.ethers,eth=window.ethereum;
+const $=id=>document.getElementById(id),E=window.ethers;let eth=null;
 const fmt=(v,d=2)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const big=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+fmt(v);
 const kk=v=>v>=1e6?'$'+(+(v/1e6).toFixed(2))+'M':'$'+(+(v/1e3).toFixed(1))+'K';
@@ -231,12 +232,10 @@ window.addEventListener('hashchange',route);
 
 /* ---------- wallet ---------- */
 const setAcct=a=>{acct=/^0x[0-9a-fA-F]{40}$/.test(a||'')?a:null;$('conn').textContent=acct?short(acct):'Connect wallet';if((location.hash||'').startsWith('#portfolio'))portfolio()};
-$('conn').onclick=async()=>{if(!eth){alertBox();return}
- try{const a=await eth.request({method:'eth_requestAccounts'});
-  setAcct(a[0])}catch(e){}};
-const alertBox=()=>{const v=$('view');const d=document.createElement('p');d.className='note';d.textContent='No wallet found. Open this page in your wallet app browser.';v.prepend(d)};
-// no auto-connect: the wallet links only when the visitor taps Connect
-if(eth){eth.on?.('accountsChanged',a=>{if(acct)setAcct(a[0])})}
+// no auto-connect: Connect opens the wallet picker
+$('conn').onclick=async()=>{const p=await window.HermsWallet.pick();if(!p)return;
+ if(eth!==p){eth=p;eth.on?.('accountsChanged',a=>{if(acct&&eth===p)setAcct(a[0])})}
+ try{const a=await eth.request({method:'eth_requestAccounts'});setAcct(a[0])}catch(e){}};
 
 /* ---------- start ---------- */
 route();
