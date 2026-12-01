@@ -12,7 +12,7 @@ contract DeployAll is Script {
     string[15] internal SYMS =
         ["NVDA", "XYZ100", "SP500", "SNDK", "GOOGL", "MU", "AMZN", "MSFT", "AMD", "COIN", "HOOD", "PLTR", "TSLA", "AAPL", "META"];
     uint256[15] internal TARGETS = [
-        uint256(7_000), 15_000, 30_000, 50_000, 85_000, 120_000, 150_000, 250_000, 400_000, 600_000, 800_000,
+        uint256(10_000), 20_000, 35_000, 50_000, 85_000, 120_000, 150_000, 250_000, 400_000, 600_000, 800_000,
         1_000_000, 1_500_000, 2_500_000, 4_000_000
     ];
     string[15] internal LABELS = [

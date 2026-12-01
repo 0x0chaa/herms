@@ -35,7 +35,7 @@ contract DeployAllTest is Test {
         (, string memory nm,) = un.milestones("META");
         assertEq(nm, "Herms Meta");
         vm.prank(keeper);
-        un.unlock("NVDA", 7_000);
+        un.unlock("NVDA", 10_000);
         (, bool open,) = vault.markets("NVDA");
         assertTrue(open);
     }

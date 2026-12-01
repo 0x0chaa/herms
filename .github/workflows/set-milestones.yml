@@ -1,0 +1,44 @@
+name: set-milestones
+
+# Changes $HERMS milestone targets on the Robinhood Chain unlocker (names stay as they are).
+# Needs secret DEPLOYER_KEY (the unlocker admin). Delete it again afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      changes:
+        description: "SYMBOL=TARGET_USD, comma separated, e.g. NVDA=10000,XYZ100=20000"
+        required: true
+
+env:
+  RPC: "https://rpc.mainnet.chain.robinhood.com"
+  UNLOCKER: "0x77bB749f4e54fE5303bbBFab56695fcf8D37B6BB"
+
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Set milestones
+        env:
+          DEPLOYER_KEY: ${{ secrets.DEPLOYER_KEY }}
+          CHANGES: ${{ github.event.inputs.changes }}
+        run: |
+          set -e
+          test "$(cast chain-id --rpc-url $RPC)" = "4663"
+          me=$(cast wallet address --private-key "$DEPLOYER_KEY")
+          admin=$(cast call $UNLOCKER 'admin()(address)' --rpc-url $RPC)
+          echo "signer $me, admin $admin"
+          test "$(echo $me | tr A-F a-f)" = "$(echo $admin | tr A-F a-f)"
+          echo "## milestones" >> "$GITHUB_STEP_SUMMARY"
+          for pair in $(echo "$CHANGES" | tr ',' ' '); do
+            sym=${pair%%=*}; usd=${pair#*=}
+            echo "$sym" | grep -Eq '^[A-Z0-9]{1,31}$'; echo "$usd" | grep -Eq '^[0-9]+$'
+            id=$(cast format-bytes32-string "$sym")
+            out=$(cast call $UNLOCKER 'milestones(bytes32)(uint256,string,bool)' $id --rpc-url $RPC)
+            old=$(echo "$out" | sed -n 1p | awk '{print $1}'); name=$(echo "$out" | sed -n 2p | sed 's/^"//; s/"$//'); done_=$(echo "$out" | sed -n 3p)
+            test "$old" != "0"; test "$done_" = "false"
+            cast send $UNLOCKER 'setMilestone(bytes32,uint256,string)' $id $usd "$name" --private-key "$DEPLOYER_KEY" --rpc-url $RPC >/dev/null
+            new=$(cast call $UNLOCKER 'milestones(bytes32)(uint256,string,bool)' $id --rpc-url $RPC | sed -n 1p | awk '{print $1}')
+            test "$new" = "$usd"
+            echo "$sym ($name): \$$old -> \$$new" | tee -a "$GITHUB_STEP_SUMMARY"
+          done

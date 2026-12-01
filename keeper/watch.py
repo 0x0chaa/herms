@@ -24,7 +24,7 @@ log = logging.getLogger("watch")
 
 # Keep in sync with the ladder on the website (index.html).
 MILESTONES: list[tuple[str, float]] = [
-    ("NVDA", 7_000), ("XYZ100", 15_000), ("SP500", 30_000), ("SNDK", 50_000), ("GOOGL", 85_000), ("MU", 120_000),
+    ("NVDA", 10_000), ("XYZ100", 20_000), ("SP500", 35_000), ("SNDK", 50_000), ("GOOGL", 85_000), ("MU", 120_000),
     ("AMZN", 150_000), ("MSFT", 250_000), ("AMD", 400_000), ("COIN", 600_000), ("HOOD", 800_000),
     ("PLTR", 1_000_000), ("TSLA", 1_500_000), ("AAPL", 2_500_000), ("META", 4_000_000),
 ]
