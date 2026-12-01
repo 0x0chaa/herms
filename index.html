@@ -155,12 +155,12 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .prs .pl{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
 .prs span{display:inline-flex;align-items:center;gap:10px;background:#ffffffcc;border:1px solid #b5e300;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#1b1c18;box-shadow:0 6px 20px #ccff0022}
 .up{color:#1f8a5b}.dn{color:#15150f}
-.aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#ffffff0c 9px 10px),linear-gradient(180deg,#11110e,#161714 70%,#1b1c18)}
+.aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:linear-gradient(90deg,#0a0a08f2 0%,#0a0a08cc 38%,#0a0a0800 70%),linear-gradient(0deg,#0a0a0800 60%,#0a0a0899),url(bull-full.jpg) right center/cover no-repeat,#0a0a08}.bullsp{height:clamp(120px,22vw,220px)}@media(max-width:700px){.aft{background:linear-gradient(180deg,#0a0a08f5 0%,#0a0a08d9 48%,#0a0a0840 75%,#0a0a0800),url(bull-full.jpg) 65% bottom/135% auto no-repeat,#0a0a08}.bullsp{height:clamp(260px,85vw,380px)}}
 .aft h2{font:500 clamp(36px,6.5vw,58px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin-bottom:24px;color:#fff}
 .aft p{font-size:clamp(18px,2.4vw,22px);color:#b5e300;max-width:30ch}
 .when{display:flex;flex-wrap:wrap;gap:18px 40px;margin:30px 0 34px;font:600 22px 'Plus Jakarta Sans',sans-serif;color:#b5e300}
 .when span{display:flex;align-items:center;gap:12px}
-.moon{display:block;width:100%;height:auto;margin-top:10px}.bullimg{display:block;width:100%;height:auto;margin:22px 0 clamp(20px,4vw,40px);border-radius:18px}
+.moon{display:block;width:100%;height:auto;margin-top:10px}
 .lst{position:relative;max-width:880px;margin:0 auto;display:grid;gap:30px;padding:30px 0}
 .lst:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:120px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#b5e3004d 0 1px,transparent 1px 4px);border-radius:60px}
 .lst div{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 14px 40px #5a0f1c1c;width:min(680px,92%)}
@@ -268,7 +268,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
       <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#b5e300"><path d="M4 21l5-13 8 8z"/><circle cx="17" cy="5" r="1.6"/><circle cx="20" cy="10" r="1.3"/><circle cx="13" cy="3" r="1.2"/></svg>Holidays</span>
     </div>
     <a class="rbw" href="#mint" style="text-decoration:none">Mint after hours</a>
-    <img class="bullimg" src="bull-wide.jpg" alt="A charging bull over a rising candlestick chart" loading="lazy"><svg id="moon" style="display:none" aria-hidden="true"></svg>
+    <div class="bullsp" aria-hidden="true"></div><svg id="moon" style="display:none" aria-hidden="true"></svg>
   </div>
 </section>
 
