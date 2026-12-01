@@ -72,6 +72,7 @@ window.ethereum = {
   request: async ({method, params}) => {
     if (method === 'eth_requestAccounts' || method === 'eth_accounts') return ['%s'];
     if (method === 'wallet_switchEthereumChain' || method === 'wallet_addEthereumChain') return null;
+    if (method === 'personal_sign') { window.__signs = (window.__signs || 0) + 1; return '0x' + '11'.repeat(65); }
     const r = await fetch('%s', {method: 'POST', headers: {'content-type': 'application/json'},
       body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params: params || []})});
     const j = await r.json();
@@ -116,6 +117,7 @@ def page(chain):
             pg.click("#navW")
             pg.click(".hw-w[data-wallet]")  # pick the injected wallet in the chooser
             pg.wait_for_function("document.getElementById('qBal').textContent.includes('USDG')")
+            assert pg.evaluate("window.__signs") == 1, "connect must ask for one sign-in signature"
         except Exception:
             print("qPx:", pg.inner_text("#qPx"), "| qBal:", pg.inner_text("#qBal"), "| qGo:", pg.inner_text("#qGo"), "| qMsg:", pg.inner_text("#qMsg"), "| errors:", errors)
             raise
