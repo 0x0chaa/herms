@@ -12,7 +12,7 @@
    PICTURE: the working mint ticket, large, with a live tape band above it.
    COLOUR and TYPE: cobalt field, white, coral accent; Archivo 800 titles, tabular numbers.
    LAYOUT: tape band → title → mint ticket + market list → reserves → how it works → API → risks → footer. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#200101);--ink:light-dark(#200101,#f6ece8);--mut:light-dark(#6f5a5e,#c9a9a4);--line:light-dark(#efe4e2,#4a1520);--card:light-dark(#faf5f2,#2a070c);--co:#5a0f1c;--co2:light-dark(#f6ece8,#3a0c14);--ac:#c2414b;--up:light-dark(#0a7d4f,#45d69a);--dn:light-dark(#c4321a,#ff8a70)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#080807);--ink:light-dark(#080807,#ccff00);--mut:light-dark(#ccff00,#ccff00);--line:light-dark(#ccff00,#161714);--card:light-dark(#ccff00,#0c0c0a);--co:#5a0f1c;--co2:light-dark(#ccff00,#11110e);--ac:#ccff00;--up:light-dark(#0a7d4f,#45d69a);--dn:light-dark(#ccff00,#ccff00)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -25,40 +25,40 @@ h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bot
 p{margin:0 0 12px;max-width:68ch}
 a{color:inherit}
 /* hero: banknote engraving — guilloché lines + engraved bell */
-.hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;flex-direction:column;color:#fff;background:#200101 url(waves.jpg) 0 0/auto 520px repeat}
+.hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;flex-direction:column;color:#fff;background:#080807 url(waves.jpg) 0 0/auto 520px repeat}
 .hero:after{content:"";position:absolute;top:0;right:0;bottom:0;width:auto;aspect-ratio:941/1671;background:url(hero.jpg) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);pointer-events:none}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#1a040740,transparent 18%);pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#07070640,transparent 18%);pointer-events:none}
 @media(max-width:800px){.hero:after{width:100%;aspect-ratio:auto;background-position:center bottom;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 35%,#000 70%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 35%,#000 70%)}}
 .guil,.bell{display:none}.guil{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
 .bell{position:absolute;right:-4%;bottom:40px;height:88%;max-height:760px;aspect-ratio:400/470;opacity:.95}
 @media(max-width:700px){.bell{right:-30%;height:66%;opacity:.55}}
-.pill{position:relative;z-index:2;margin:18px max(4vw,14px) 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:#ffffffcc;backdrop-filter:blur(8px);color:#2a070c}
+.pill{position:relative;z-index:2;margin:18px max(4vw,14px) 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:#ffffffcc;backdrop-filter:blur(8px);color:#0c0c0a}
 .pill b{display:flex;align-items:center;gap:10px;font:800 26px/1 'Plus Jakarta Sans',Archivo,sans-serif;margin-right:auto;letter-spacing:-.02em}
 .pill svg{flex:none}.rb{white-space:nowrap}
 @media(max-width:600px){.pill{padding-left:16px;gap:8px}.pill b{font-size:21px}.pill .rb{padding:0 18px;font-size:16px}.xb{width:44px;height:44px}}
-.xb{width:48px;height:48px;border-radius:50%;border:2px solid #5a0f1c;display:grid;place-items:center;color:#2a070c}
-.rb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 18px 'Plus Jakarta Sans',Archivo,sans-serif;text-decoration:none;color:#fff;border:3px solid transparent;background:linear-gradient(#2a070c,#3a0c14) padding-box,linear-gradient(90deg,#f6d8a8,#e8b87c,#e88a92,#c2414b) border-box}
+.xb{width:48px;height:48px;border-radius:50%;border:2px solid #5a0f1c;display:grid;place-items:center;color:#0c0c0a}
+.rb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 18px 'Plus Jakarta Sans',Archivo,sans-serif;text-decoration:none;color:#fff;border:3px solid transparent;background:linear-gradient(#0c0c0a,#11110e) padding-box,linear-gradient(90deg,#b5e300,#ccff00,#ccff00,#ccff00) border-box}
 .hcopy{position:relative;z-index:2;padding:clamp(40px,8vh,100px) max(5vw,20px) 30px;max-width:760px;flex:1}
-.hcopy h1{font:700 clamp(48px,9vw,96px)/1.02 'Plus Jakarta Sans',Archivo,sans-serif;letter-spacing:-.035em;background:linear-gradient(90deg,#f6ece0,#f0c3c0 55%,#e88a92);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:28px}
-.hcopy p{font-size:clamp(18px,2.2vw,22px);line-height:1.45;color:#fff;max-width:34ch;margin-bottom:34px;text-shadow:0 1px 12px #1a040799}
+.hcopy h1{font:700 clamp(48px,9vw,96px)/1.02 'Plus Jakarta Sans',Archivo,sans-serif;letter-spacing:-.035em;background:linear-gradient(90deg,#ccff00,#b5e300 55%,#ccff00);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:28px}
+.hcopy p{font-size:clamp(18px,2.2vw,22px);line-height:1.45;color:#fff;max-width:34ch;margin-bottom:34px;text-shadow:0 1px 12px #07070699}
 .cta{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.b1{display:inline-flex;align-items:center;min-height:52px;padding:0 32px;border-radius:999px;font:700 17px 'Plus Jakarta Sans',sans-serif;text-decoration:none;color:#3a0c14;background:linear-gradient(90deg,#f8ede4,#f4d9d6)}
+.b1{display:inline-flex;align-items:center;min-height:52px;padding:0 32px;border-radius:999px;font:700 17px 'Plus Jakarta Sans',sans-serif;text-decoration:none;color:#11110e;background:linear-gradient(90deg,#ccff00,#ccff00)}
 .cta .rb{min-height:52px;padding:0 30px;font-size:17px}
 .tape{position:relative;z-index:2;overflow:hidden;white-space:nowrap;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .tape div{display:inline-block;padding:18px 0;animation:run 28s linear infinite}
-.tape span{display:inline-flex;align-items:center;gap:10px;margin-right:48px;font:700 22px 'Plus Jakarta Sans',sans-serif;text-shadow:0 1px 10px #1a0407cc}
+.tape span{display:inline-flex;align-items:center;gap:10px;margin-right:48px;font:700 22px 'Plus Jakarta Sans',sans-serif;text-shadow:0 1px 10px #070706cc}
 .tape em{font:400 22px 'Plus Jakarta Sans',sans-serif;font-style:normal;opacity:.9}
-.tape i{font:500 15px 'JetBrains Mono',monospace;font-style:normal}.tape .u{color:#f6d8c8}.tape .d{color:#ffc9bd}
+.tape i{font:500 15px 'JetBrains Mono',monospace;font-style:normal}.tape .u{color:#b5e300}.tape .d{color:#b5e300}
 .tape .lg{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo;color:#fff;border:2px solid #ffffffaa}
 @keyframes run{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tape div{animation:none}}
 .lnow{position:relative;z-index:2;display:grid;gap:10px;padding:4px max(3vw,12px) 20px}
-.lc{display:flex;align-items:stretch;text-decoration:none;color:#2a070c;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#fbefe8,#f6e0da 60%,#f0d0c8);box-shadow:0 8px 24px #1a040755;min-height:64px;border-radius:18px}
-.lc .ll{flex:none;width:96px;display:grid;place-items:center;text-align:center;font:500 16px/1.2 'Plus Jakarta Sans',sans-serif;padding:0 8px;border-right:5px solid #3a0c14;background:linear-gradient(90deg,#fff5ef,#f8e6df)}
+.lc{display:flex;align-items:stretch;text-decoration:none;color:#0c0c0a;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#ccff00,#ccff00 60%,#b5e300);box-shadow:0 8px 24px #07070655;min-height:64px;border-radius:18px}
+.lc .ll{flex:none;width:96px;display:grid;place-items:center;text-align:center;font:500 16px/1.2 'Plus Jakarta Sans',sans-serif;padding:0 8px;border-right:5px solid #11110e;background:linear-gradient(90deg,#ccff00,#ccff00)}
 .lc .lr{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:9px 14px}
-.lc b{font:700 15px 'Plus Jakarta Sans',sans-serif}.lc small{font-size:13px;color:#5a4448}
-.lc .ca{font-family:'JetBrains Mono',monospace;font-size:12px}.lc .ca code{color:#2a070c;font-family:inherit}
-.lc button{border:0;background:transparent;cursor:pointer;font-size:16px;color:#5a4448;margin-left:6px;min-height:28px}
+.lc b{font:700 15px 'Plus Jakarta Sans',sans-serif}.lc small{font-size:13px;color:#15150f}
+.lc .ca{font-family:'JetBrains Mono',monospace;font-size:12px}.lc .ca code{color:#0c0c0a;font-family:inherit}
+.lc button{border:0;background:transparent;cursor:pointer;font-size:16px;color:#15150f;margin-left:6px;min-height:28px}
 @media(min-width:900px){.lnow{grid-template-columns:1fr 1fr}}
 #mint h2{margin-bottom:6px}#mint .lead{color:var(--mut);margin-bottom:24px}
 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:stretch}
@@ -99,7 +99,7 @@ td.r,th.r{text-align:right}
 .steps h3{margin:0 0 6px;font-size:20px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .facts span{background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600}
-pre{background:#200101;color:#f3e6e2;border-radius:14px;padding:18px;font:14px/1.6 'JetBrains Mono',monospace}
+pre{background:#080807;color:#ccff00;border-radius:14px;padding:18px;font:14px/1.6 'JetBrains Mono',monospace}
 .copy{background:var(--co);color:#fff;margin-bottom:10px}
 .risk{background:var(--ac);color:#fff}
 .risk ul{margin:0;padding-left:20px;max-width:75ch}.risk li{margin-bottom:8px}
@@ -107,44 +107,44 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 
 /* unlock ladder */
-.unl{background:light-dark(#f3e6e2,#1c0306);padding:clamp(20px,3vw,40px) max(3vw,10px)}
-.unl .in{max-width:880px;margin:0 auto;border-radius:6px;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px);color:#f6ece8;background:repeating-linear-gradient(-28deg,transparent 0 22px,#ffffff10 22px 23.5px),#2a070c}
-.unl .eb{color:#f0c3c0;font-weight:600;margin-bottom:10px}
+.unl{background:light-dark(#ccff00,#070806);padding:clamp(20px,3vw,40px) max(3vw,10px)}
+.unl .in{max-width:880px;margin:0 auto;border-radius:6px;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px);color:#ccff00;background:repeating-linear-gradient(-28deg,transparent 0 22px,#ffffff10 22px 23.5px),#0c0c0a}
+.unl .eb{color:#b5e300;font-weight:600;margin-bottom:10px}
 .unl h2{font:700 clamp(34px,6vw,56px)/1.06 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin-bottom:22px;color:#fff}
-.unl .lead2{font-size:clamp(17px,2.2vw,21px);color:#e2cfcb;max-width:42ch;margin-bottom:36px}
-.mc small{display:block;color:#c9a9a4;font-size:17px}
+.unl .lead2{font-size:clamp(17px,2.2vw,21px);color:#b5e300;max-width:42ch;margin-bottom:36px}
+.mc small{display:block;color:#ccff00;font-size:17px}
 .mc .big{font:700 clamp(48px,9vw,72px)/1.1 'JetBrains Mono',monospace;letter-spacing:-.04em;margin:6px 0}
-.mc .pct{color:#f0c3c0;font-size:19px;margin-bottom:24px}
-.nx{color:#c9a9a4;font-size:18px;margin-bottom:12px}.nx b{color:#fff}
+.mc .pct{color:#b5e300;font-size:19px;margin-bottom:24px}
+.nx{color:#ccff00;font-size:18px;margin-bottom:12px}.nx b{color:#fff}
 .bar{height:18px;border-radius:999px;background:#ffffff14;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c2414b,#f0c3c0)}
-.togo{font:15px 'JetBrains Mono',monospace;color:#c9a9a4;margin:14px 0 34px}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ccff00,#b5e300)}
+.togo{font:15px 'JetBrains Mono',monospace;color:#ccff00;margin:14px 0 34px}
 .ms{display:grid;gap:22px}
 .ms article{border-radius:28px;padding:26px 28px;background:#ffffff0d;border:1px solid #ffffff12}
-.ms article.on{background:#3a0c14;border-color:#f0c3c0aa}
+.ms article.on{background:#11110e;border-color:#b5e300aa}
 .ms article.lk{opacity:.62}
 .ms header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
 .ms .lg2{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 17px Archivo;color:#fff;flex:none}
-.ms h3{margin:0;font:700 24px 'Plus Jakarta Sans',sans-serif}.ms header small{display:block;color:#c9a9a4;font-size:17px}
+.ms h3{margin:0;font:700 24px 'Plus Jakarta Sans',sans-serif}.ms header small{display:block;color:#ccff00;font-size:17px}
 .ms .lock{margin-left:auto;flex:none}
-.ms .at{font-size:20px;color:#e2cfcb;margin-bottom:16px}.ms .at b{font:700 26px 'JetBrains Mono',monospace;color:#fff;letter-spacing:-.03em}
+.ms .at{font-size:20px;color:#b5e300;margin-bottom:16px}.ms .at b{font:700 26px 'JetBrains Mono',monospace;color:#fff;letter-spacing:-.03em}
 .ms .bar{height:12px;margin-bottom:16px}
-.ms .st{font-size:18px;color:#c9a9a4}.ms .on .st{color:#f0c3c0}.ms .done .st{color:#f6ece0}
+.ms .st{font-size:18px;color:#ccff00}.ms .on .st{color:#b5e300}.ms .done .st{color:#ccff00}
 .ucta{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin:44px 0 30px}
 .ucta .rb{min-height:64px;padding:0 34px;font-size:20px}
-.rbw{display:inline-flex;align-items:center;min-height:64px;padding:0 34px;border-radius:999px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#2a070c;border:3px solid transparent;cursor:pointer;background:linear-gradient(#fff,#f3e6e2) padding-box,linear-gradient(90deg,#f6d8a8,#e8b87c,#e88a92,#c2414b) border-box}
-.unl .fine{color:#c9a9a4;font-size:15px;max-width:60ch;margin:0}
+.rbw{display:inline-flex;align-items:center;min-height:64px;padding:0 34px;border-radius:999px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#0c0c0a;border:3px solid transparent;cursor:pointer;background:linear-gradient(#fff,#ccff00) padding-box,linear-gradient(90deg,#b5e300,#ccff00,#ccff00,#ccff00) border-box}
+.unl .fine{color:#ccff00;font-size:15px;max-width:60ch;margin:0}
 
 /* fixed pill nav */
-.pill{position:fixed;top:0;left:0;right:0;z-index:50;margin:14px max(3vw,10px) 0;box-shadow:0 8px 30px #3a0c1426}
+.pill{position:fixed;top:0;left:0;right:0;z-index:50;margin:14px max(3vw,10px) 0;box-shadow:0 8px 30px #11110e26}
 .hero{padding-top:84px}
 /* light sections */
-.lt{background:linear-gradient(180deg,#faf5f2,#f6ece8);color:#2a070c;padding:clamp(40px,6vw,80px) max(4vw,14px)}
+.lt{background:linear-gradient(180deg,#ccff00,#ccff00);color:#0c0c0a;padding:clamp(40px,6vw,80px) max(4vw,14px)}
 .lt .in2{max-width:880px;margin:0 auto}
-.lt h2{font:500 clamp(36px,6.5vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#2a070c;margin-bottom:30px}
-.fc{border-radius:44px;padding:clamp(28px,5vw,52px) clamp(22px,5vw,56px) 40px;margin-top:36px;background:linear-gradient(160deg,#f6e6e2,#f1e2de 60%,#efdcd8);position:relative}
-.fc .t{font:500 clamp(26px,4.6vw,40px)/1.4 'Plus Jakarta Sans',sans-serif;color:#6f5a5e;max-width:15em;margin:0 0 36px;padding-right:64px}.fc .t b{color:#2a070c;font-weight:700}
-.arw{position:absolute;top:clamp(24px,4vw,44px);right:clamp(20px,4vw,48px);width:56px;height:56px;border-radius:50%;border:1.5px solid #c9a9a4;display:grid;place-items:center;color:#5a0f1c;text-decoration:none;font-size:22px}
+.lt h2{font:500 clamp(36px,6.5vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#0c0c0a;margin-bottom:30px}
+.fc{border-radius:44px;padding:clamp(28px,5vw,52px) clamp(22px,5vw,56px) 40px;margin-top:36px;background:linear-gradient(160deg,#ccff00,#ccff00 60%,#ccff00);position:relative}
+.fc .t{font:500 clamp(26px,4.6vw,40px)/1.4 'Plus Jakarta Sans',sans-serif;color:#15150f;max-width:15em;margin:0 0 36px;padding-right:64px}.fc .t b{color:#0c0c0a;font-weight:700}
+.arw{position:absolute;top:clamp(24px,4vw,44px);right:clamp(20px,4vw,48px);width:56px;height:56px;border-radius:50%;border:1.5px solid #ccff00;display:grid;place-items:center;color:#5a0f1c;text-decoration:none;font-size:22px}
 .qc{background:#fff;border-radius:28px;padding:26px 28px 18px;max-width:440px;margin:0 auto;box-shadow:0 20px 50px #5a0f1c22}
 .qc .h{display:flex;align-items:center;gap:12px;font:600 19px 'Plus Jakarta Sans',sans-serif}.qc .h span:last-child{margin-left:auto;font:15px 'JetBrains Mono',monospace}
 .qc .lg3{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 11px Archivo}
@@ -153,60 +153,61 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 .prs{position:relative;display:flex;justify-content:space-between;gap:8px;margin-top:-8px}
 @media(max-width:600px){.prs span{padding:9px 12px!important;font-size:13px!important;gap:7px!important}.prs .pl{width:20px;height:20px}}
 .prs .pl{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
-.prs span{display:inline-flex;align-items:center;gap:10px;background:#ffffffcc;border:1px solid #ead9d5;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#4a2a30;box-shadow:0 6px 20px #e88a9222}
-.up{color:#1f8a5b}.dn{color:#c2414b}
-.aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#ffffff0c 9px 10px),linear-gradient(180deg,#3a0c14,#4a1520 70%,#5a1a26)}
+.prs span{display:inline-flex;align-items:center;gap:10px;background:#ffffffcc;border:1px solid #b5e300;border-radius:999px;padding:12px 20px;font:15px 'JetBrains Mono',monospace;color:#1b1c18;box-shadow:0 6px 20px #ccff0022}
+.up{color:#1f8a5b}.dn{color:#15150f}
+.aft{max-width:880px;margin:0 auto;border-radius:44px;overflow:hidden;position:relative;color:#fff;padding:clamp(36px,6vw,64px) clamp(24px,6vw,64px) 0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#ffffff0c 9px 10px),linear-gradient(180deg,#11110e,#161714 70%,#1b1c18)}
 .aft h2{font:500 clamp(36px,6.5vw,58px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin-bottom:24px;color:#fff}
-.aft p{font-size:clamp(18px,2.4vw,22px);color:#ead9d5;max-width:30ch}
-.when{display:flex;flex-wrap:wrap;gap:18px 40px;margin:30px 0 34px;font:600 22px 'Plus Jakarta Sans',sans-serif;color:#f6d8c8}
+.aft p{font-size:clamp(18px,2.4vw,22px);color:#b5e300;max-width:30ch}
+.when{display:flex;flex-wrap:wrap;gap:18px 40px;margin:30px 0 34px;font:600 22px 'Plus Jakarta Sans',sans-serif;color:#b5e300}
 .when span{display:flex;align-items:center;gap:12px}
 .moon{display:block;width:100%;height:auto;margin-top:10px}
 .lst{position:relative;max-width:880px;margin:0 auto;display:grid;gap:30px;padding:30px 0}
-.lst:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:120px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#e2c4c04d 0 1px,transparent 1px 4px);border-radius:60px}
+.lst:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:120px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#b5e3004d 0 1px,transparent 1px 4px);border-radius:60px}
 .lst div{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 14px 40px #5a0f1c1c;width:min(680px,92%)}
 .lst div:nth-child(even){margin-left:auto}
-.lst b{font:700 20px 'Plus Jakarta Sans',sans-serif}.lst em{font-style:normal;color:#4a2a30;font-size:18px}
+.lst b{font:700 20px 'Plus Jakarta Sans',sans-serif}.lst em{font-style:normal;color:#1b1c18;font-size:18px}
 .lst .q{margin-left:auto;font:16px 'JetBrains Mono',monospace;white-space:nowrap;text-align:right}
 .lst .lg3{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px Archivo;flex:none}
 .stt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;margin-top:40px}
-.stt b{display:block;font:500 clamp(50px,10vw,96px)/1 'DM Serif Display',Georgia,serif;letter-spacing:-.03em;background:linear-gradient(90deg,#c2414b,#5a0f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stt b{display:block;font:500 clamp(50px,10vw,96px)/1 'DM Serif Display',Georgia,serif;letter-spacing:-.03em;background:linear-gradient(90deg,#ccff00,#5a0f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stt span{display:block;font:500 clamp(20px,3vw,28px)/1.4 'Plus Jakarta Sans',sans-serif;margin-top:12px}
-.chk{max-width:880px;margin:0 auto;border-radius:10px;text-align:center;color:#fff;padding:clamp(40px,7vw,72px) clamp(20px,5vw,48px);background:repeating-radial-gradient(circle at 0 30%,transparent 0 12px,#ffffff0b 12px 13px),linear-gradient(180deg,#2a070c 60%,#4a1520)}
+.chk{max-width:880px;margin:0 auto;border-radius:10px;text-align:center;color:#fff;padding:clamp(40px,7vw,72px) clamp(20px,5vw,48px);background:repeating-radial-gradient(circle at 0 30%,transparent 0 12px,#ffffff0b 12px 13px),linear-gradient(180deg,#0c0c0a 60%,#161714)}
 .chk h2{font:500 clamp(38px,7vw,60px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#fff;margin-bottom:24px}
-.chk p{margin:0 auto 36px;font-size:clamp(18px,2.4vw,22px);color:#ead9d5;max-width:32ch}
+.chk p{margin:0 auto 36px;font-size:clamp(18px,2.4vw,22px);color:#b5e300;max-width:32ch}
 .chk .cta{align-items:center}
-.cw{margin-top:48px;text-align:left;background:#170307;border-radius:30px;overflow:hidden}
-.cw .ch{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 26px;border-bottom:1px solid #ffffff14;font:15px 'JetBrains Mono',monospace;color:#b8a09c}
+.cw{margin-top:48px;text-align:left;background:#060605;border-radius:30px;overflow:hidden}
+.cw .ch{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 26px;border-bottom:1px solid #ffffff14;font:15px 'JetBrains Mono',monospace;color:#ccff00}
 .cw pre{margin:0;border-radius:0;background:transparent;padding:22px 26px}
 .cw .copy{margin:0 26px 22px}
-.kw{color:#c2414b}.st2{color:#f0c3c0}.cm{color:#8a6f72}
-.own{position:relative;overflow:hidden;padding:clamp(60px,10vw,120px) max(4vw,14px) clamp(40px,6vw,80px);background:repeating-linear-gradient(-24deg,transparent 0 16px,#ffffff10 16px 17px),linear-gradient(135deg,#3a0c14,#7a1a2a 50%,#a33a48 80%,#e8a0a0)}
-.own h2{max-width:880px;margin:0 auto 44px;font:500 clamp(40px,7.5vw,68px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#f6ece0,#f0c3c0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fm{max-width:880px;margin:0 auto;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#f6d8a8,#f0c3c0 40%,#e88a92 70%,#c2414b) border-box;border:12px solid transparent;border-radius:60px 60px 40px 40px;padding:clamp(28px,5vw,52px);color:#2a070c}
+.kw{color:#15150f}.st2{color:#b5e300}.cm{color:#15150f}
+.own{position:relative;overflow:hidden;padding:clamp(60px,10vw,120px) max(4vw,14px) clamp(40px,6vw,80px);background:repeating-linear-gradient(-24deg,transparent 0 16px,#ffffff10 16px 17px),linear-gradient(135deg,#0b0b09,#161612 55%,#2a3300)}
+.own h2{max-width:880px;margin:0 auto 44px;font:500 clamp(40px,7.5vw,68px)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#ccff00,#b5e300);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fm{max-width:880px;margin:0 auto;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#b5e300,#b5e300 40%,#ccff00 70%,#ccff00) border-box;border:12px solid transparent;border-radius:60px 60px 40px 40px;padding:clamp(28px,5vw,52px);color:#0c0c0a}
 .fm h3{font:500 clamp(32px,6vw,46px)/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0 0 30px}
-.fb{display:flex;align-items:center;gap:18px;border:1.5px solid #2a070c;border-radius:16px;padding:14px 18px;margin-bottom:20px}
+.fb{display:flex;align-items:center;gap:18px;border:1.5px solid #0c0c0a;border-radius:16px;padding:14px 18px;margin-bottom:20px}
 .fb .lg3{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 14px Archivo;flex:none}
-.fb label{margin:0;font-size:17px;color:#6f5a5e}
-.fb select,.fb input{display:block;width:100%;border:0;background:transparent;font:500 22px 'Plus Jakarta Sans',sans-serif;color:#2a070c;padding:4px 0;min-height:40px}
-.ro{border:1px solid #ead9d5;background:#faf5f2;border-radius:16px;padding:16px 22px;margin-bottom:20px}.ro small{display:block;color:#6f5a5e;font-size:17px}.ro b{font:500 20px 'JetBrains Mono',monospace}
-.qtabs{display:flex;gap:6px;background:#f3e6e2;padding:5px;border-radius:14px;margin-bottom:20px}.qtabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:transparent;font:600 17px 'Plus Jakarta Sans',sans-serif;color:#5a4448;cursor:pointer}.qtabs button[aria-pressed=true]{background:#2a070c;color:#fff}
-.qasset small{display:block;color:#6f5a5e;font-size:15px;margin:-6px 0 8px}
-.fm p{color:#5a4448;font-size:18px;margin:6px 0 24px}
+.fb label{margin:0;font-size:17px;color:#15150f}
+.fb select,.fb input{display:block;width:100%;border:0;background:transparent;font:500 22px 'Plus Jakarta Sans',sans-serif;color:#0c0c0a;padding:4px 0;min-height:40px}
+.ro{border:1px solid #e4e7dc;background:#f6f8f0;border-radius:16px;padding:16px 22px;margin-bottom:20px}.ro small{display:block;color:#15150f;font-size:17px}.ro b{font:500 20px 'JetBrains Mono',monospace}
+.qtabs{display:flex;gap:6px;background:#ccff00;padding:5px;border-radius:14px;margin-bottom:20px}.qtabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:transparent;font:600 17px 'Plus Jakarta Sans',sans-serif;color:#15150f;cursor:pointer}.qtabs button[aria-pressed=true]{background:#0c0c0a;color:#fff}
+.qasset small{display:block;color:#15150f;font-size:15px;margin:-6px 0 8px}
+.fm p{color:#15150f;font-size:18px;margin:6px 0 24px}
 .fm .rb{width:100%;min-height:60px;font-size:20px;cursor:pointer}
-.rk{max-width:880px;margin:44px auto 0;background:#f4dcd9;border-radius:44px;padding:clamp(28px,5vw,48px);color:#4a1520;font-size:clamp(18px,2.4vw,22px)}
+.rk{max-width:880px;margin:44px auto 0;background:#ccff00;border-radius:44px;padding:clamp(28px,5vw,48px);color:#161714;font-size:clamp(18px,2.4vw,22px)}
 .rk p{margin:0 0 26px;max-width:none}
-.rk summary{font:700 24px 'Plus Jakarta Sans',sans-serif;color:#a33a48;cursor:pointer;list-style:none}.rk summary::-webkit-details-marker{display:none}
+.rk summary{font:700 24px 'Plus Jakarta Sans',sans-serif;color:#15150f;cursor:pointer;list-style:none}.rk summary::-webkit-details-marker{display:none}
 .rk ul{margin:20px 0 0;padding-left:20px;font-size:17px}.rk li{margin-bottom:8px}
-.ft{background:#1c0306;color:#fff;border-radius:44px 44px 0 0;padding:clamp(40px,6vw,64px) max(5vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.ft{background:#070806;color:#fff;border-radius:44px 44px 0 0;padding:clamp(40px,6vw,64px) max(5vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 .ft .brand{display:flex;align-items:center;gap:12px;font:800 32px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
-.ft .brand svg{flex:none}.ft h4{margin:0 0 20px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#f6d8c8}
-.ftrisk{grid-column:1/-1}.ftrisk p{margin:0;max-width:70ch;color:#e2cfcb;font-size:16px;line-height:1.6}
+.ft .brand svg{flex:none}.ft h4{margin:0 0 20px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#b5e300}
+.ftrisk{grid-column:1/-1}.ftrisk p{margin:0;max-width:70ch;color:#b5e300;font-size:16px;line-height:1.6}
 .ft a{display:block;color:#fff;text-decoration:none;font-size:19px;padding:8px 0}.ft a:hover{text-decoration:underline}
-.ft small{grid-column:1/-1;color:#c9a9a4;font-size:14px}
+.ft small{grid-column:1/-1;color:#ccff00;font-size:14px}
 @media(max-width:600px){.lst .q{font-size:14px}.lst div{padding:18px}.lst em{display:none}}
 .lgs{position:relative;overflow:hidden;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 11px Archivo,sans-serif;margin-right:8px;vertical-align:middle}.lgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}.qtabs button{display:inline-flex;align-items:center;justify-content:center}
 .lg,.lg2,.lg3{position:relative;overflow:hidden}.lg img,.lg2 img,.lg3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.fb{background:#fff}.qtabs{background:#f0f2ea!important}#cp{background:#ccff00!important;color:#0c0c0a!important;border-color:#ccff00!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -262,9 +263,9 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <h2>Open when Wall Street isn't</h2>
     <p>The New York Stock Exchange closes at four. Hyperliquid's stock markets don't, so minting and redeeming never stop.</p>
     <div class="when">
-      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#f6d8c8"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg>Nights</span>
-      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#f6d8c8"><rect x="3" y="5" width="18" height="16" rx="2"/><rect x="7" y="2" width="2" height="5" rx="1"/><rect x="15" y="2" width="2" height="5" rx="1"/></svg>Weekends</span>
-      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#f6d8c8"><path d="M4 21l5-13 8 8z"/><circle cx="17" cy="5" r="1.6"/><circle cx="20" cy="10" r="1.3"/><circle cx="13" cy="3" r="1.2"/></svg>Holidays</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#b5e300"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg>Nights</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#b5e300"><rect x="3" y="5" width="18" height="16" rx="2"/><rect x="7" y="2" width="2" height="5" rx="1"/><rect x="15" y="2" width="2" height="5" rx="1"/></svg>Weekends</span>
+      <span><svg width="30" height="30" viewBox="0 0 24 24" fill="#b5e300"><path d="M4 21l5-13 8 8z"/><circle cx="17" cy="5" r="1.6"/><circle cx="20" cy="10" r="1.3"/><circle cx="13" cy="3" r="1.2"/></svg>Holidays</span>
     </div>
     <a class="rbw" href="#mint" style="text-decoration:none">Mint after hours</a>
     <svg class="moon" id="moon" viewBox="0 0 600 340" aria-hidden="true"></svg>
@@ -273,20 +274,20 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
 
 <section class="lt" id="list" style="padding-top:20px">
   <div class="lst" id="lst"></div>
-  <p class="note live-note" style="text-align:center;color:#6f5a5e"></p>
+  <p class="note live-note" style="text-align:center;color:#15150f"></p>
 </section>
 
-<section class="lt" style="background:linear-gradient(180deg,#faf5f2,#f6ece8)">
+<section class="lt" style="background:linear-gradient(180deg,#ccff00,#ccff00)">
   <div class="in2">
     <h2 style="margin-bottom:24px">Billions already trade on these markets</h2>
-    <p style="font-size:clamp(18px,2.4vw,21px);color:#4a2a30">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Robinhood Chain as tokens you hold in your own wallet.</p>
+    <p style="font-size:clamp(18px,2.4vw,21px);color:#1b1c18">trade.xyz runs Hyperliquid's stock markets around the clock. Herms brings them to Robinhood Chain as tokens you hold in your own wallet.</p>
     <div class="stt">
       <div><b id="s1">…</b><span>open on these markets</span></div>
       <div><b id="s2">…</b><span>traded in 24 hours</span></div>
       <div><b id="s3">…</b><span>stocks and indexes</span></div>
       <div><b>24/7</b><span>minting hours</span></div>
     </div>
-    <p class="note live-note" style="color:#6f5a5e;margin-top:26px"></p>
+    <p class="note live-note" style="color:#15150f;margin-top:26px"></p>
   </div>
 </section>
 
@@ -348,10 +349,10 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;colo
     <div class="ro"><small>Price now</small><b class="num" id="qPx"></b></div>
     <div class="ro" style="display:none"><small>ETH price</small><b class="num" id="qHp"></b></div>
     <div class="ro"><small>Your wallet on Robinhood Chain</small><b class="num" id="qBal">Not connected</b></div>
-    <p>0.10% fee, 1% price limit. Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your USDG or tokens back.</p>
+    <p>Your order is filled on Hyperliquid within seconds. If it is not filled within 15 minutes, you can cancel and take your USDG or tokens back.</p>
     <button class="rb" id="qGo" type="button">Connect wallet</button>
     <button class="rbw" id="qCancel" type="button" hidden style="width:100%;margin-top:12px;min-height:56px;font-size:18px">Cancel and refund</button>
-    <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#5a4448"></div>
+    <div id="qMsg" role="status" style="min-height:24px;margin-top:12px;font-size:16px;color:#15150f"></div>
   </div>
   <div class="rk">
     <p>Tokens track Hyperliquid perpetuals, not shares at a broker. No votes, no dividends. Not available to US persons.</p>
@@ -427,8 +428,8 @@ const lst=()=>{$('lst').innerHTML=[3,2,0,5,1,4].map(i=>{const m=M[i];return `<di
 /* ---------- feature cards with 24h sparkline ---------- */
 const F=[{m:M[0],t:'the most traded stock on Hyperliquid, now a token on Robinhood Chain.'},{m:M[3],t:'the tech-100 index in one token, priced every second.'},{m:TS,t:'mint it at 3 a.m. if you like.'},{m:M[2],t:'the whole index, one token.'}];
 const spark=m=>{const a=m.hist;if(!a)return '<svg viewBox="0 0 410 90"></svg>';const mn=Math.min(...a),mx=Math.max(...a)||1,r=(mx-mn)||1;
- const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#c2414b';
- return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#e2cfcb" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
+ const pts=a.map((y,i)=>`${(i/(a.length-1)*400).toFixed(1)},${(8+(1-(y-mn)/r)*74).toFixed(1)}`);const l=pts[pts.length-1].split(','),y0=pts[0].split(',')[1];const col=a[a.length-1]>=a[0]?'#3c9a6a':'#ccff00';
+ return `<svg viewBox="0 0 410 90" preserveAspectRatio="none"><line x1="0" x2="400" y1="${y0}" y2="${y0}" stroke="#b5e300" stroke-dasharray="3 5"/><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${col}"/></svg>`};
 const feat=()=>{$('feat').innerHTML=F.map(({m,t})=>`<div class="fc"><a class="arw" href="#mint" aria-label="Mint ${m.s}">↗</a><p class="t"><b>${m.s}</b> ${t}</p><div class="qc"><div class="h"><span class="lg3" style="background:${m.col}">${LOGO(m.h)}</span><span>${m.n}</span>${chg(m)||'<span></span>'}</div><div class="p num">${px(m)}</div>${spark(m)}</div><div class="prs"><span><img class="pl" src="logos/ROBINHOOD.png" alt="Robinhood Chain">${m.s}</span><span><img class="pl" src="logos/ETH.png" alt="ETH">1 ${m.h} long</span></div></div>`).join('')};
 
 /* ---------- reserves: vaults not deployed yet ---------- */
@@ -548,7 +549,7 @@ $('qSym').onchange=()=>{loadTok();qc()};$('qAmt').oninput=qc;
 const watch=async id=>{const v=vR();const delay=Number(await v.cancelDelay());pend={id,canCancel:false};
  const tick=async()=>{try{const r=await v.getRequest(id),st=Number(r.status);
   if(st===2){msg('Filled. Check your wallet.','#2f9e6f');pend=null;busy=false;refreshW();loadTok();return}
-  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?(Number(r.asset)===0?'ETH':'USDG'):'tokens')+' were returned.','#c2414b');pend=null;busy=false;refreshW();loadTok();return}
+  if(st===3){msg('Cancelled. Your '+(Number(r.kind)===0?(Number(r.asset)===0?'ETH':'USDG'):'tokens')+' were returned.','#ccff00');pend=null;busy=false;refreshW();loadTok();return}
   const age=Date.now()/1000-Number(r.createdAt);pend.canCancel=age>=delay;
   msg(pend.canCancel?'Still waiting on the keeper. You can cancel and get a refund.':'Request #'+id+' filed. Waiting for the fill on Hyperliquid…');qc()}catch(e){}
   setTimeout(tick,4000)};tick()};
@@ -568,16 +569,16 @@ $('qGo').onclick=async()=>{
   msg('Sending…');const rc=await tx.wait();
   const ev=rc.logs.map(l=>{try{return v.interface.parseLog(l)}catch(e){return null}}).find(x=>x&&(x.name==='MintRequested'||x.name==='RedeemRequested'));
   if(ev)watch(Number(ev.args.id));else{busy=false;msg('Sent.')}
- }catch(e){busy=false;msg(e&&e.shortMessage?e.shortMessage:'Transaction cancelled.','#c2414b')}
+ }catch(e){busy=false;msg(e&&e.shortMessage?e.shortMessage:'Transaction cancelled.','#ccff00')}
  qc()};
-$('qCancel').onclick=async()=>{if(!pend)return;try{const v=new E.Contract(VAULT_ADDR,VAULT_ABI,await prov().getSigner());msg('Confirm cancel in your wallet…');await (await v.cancel(pend.id)).wait()}catch(e){msg(e&&e.shortMessage?e.shortMessage:'Cancel failed.','#c2414b')}};
+$('qCancel').onclick=async()=>{if(!pend)return;try{const v=new E.Contract(VAULT_ADDR,VAULT_ABI,await prov().getSigner());msg('Confirm cancel in your wallet…');await (await v.cancel(pend.id)).wait()}catch(e){msg(e&&e.shortMessage?e.shortMessage:'Cancel failed.','#ccff00')}};
 
 /* ---------- moon ---------- */
 {let h='';for(let y=0;y<340;y+=3.2)h+=`<line x1="0" y1="${y}" x2="600" y2="${y}"/>`;let r='';for(let k=0;k<26;k++)r+=`<circle cx="300" cy="420" r="${120+k*9}"/>`;
  $('moon').innerHTML=`<defs><clipPath id="mc"><path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z"/></clipPath><clipPath id="hc"><path d="M0 340L0 250Q150 180 300 200T600 230L600 340Z"/></clipPath></defs>
- <g clip-path="url(#hc)"><g fill="none" stroke="#c38cff" stroke-opacity=".5" stroke-width="1">${r}</g><g stroke="#7fe0c8" stroke-opacity=".35" stroke-width="1">${h}</g></g>
- <g clip-path="url(#mc)"><rect width="600" height="340" fill="#e9dcfb"/><g stroke="#6a4fc0" stroke-width="1.2">${h}</g></g>
- <path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z" fill="none" stroke="#e9dcfb" stroke-width="2"/>
+ <g clip-path="url(#hc)"><g fill="none" stroke="#ccff00" stroke-opacity=".5" stroke-width="1">${r}</g><g stroke="#7fe0c8" stroke-opacity=".35" stroke-width="1">${h}</g></g>
+ <g clip-path="url(#mc)"><rect width="600" height="340" fill="#ecff9e"/><g stroke="#ccff00" stroke-width="1.2">${h}</g></g>
+ <path d="M470 40a70 70 0 1 0 60 110a58 58 0 1 1-60-110z" fill="none" stroke="#ecff9e" stroke-width="2"/>
  ${[[90,60],[180,110],[260,40],[380,90],[560,60],[120,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#cdf7e6"/>`).join('')}`}
 
 

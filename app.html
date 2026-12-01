@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* Herms app: markets table, unlocks, activity, portfolio, backing, developers. Light, like the reference app, in Herms colours. */
-:root{--bg:#faf7f5;--card:#fff;--ink:#1d0a0e;--mut:#6f5a5e;--line:#efe4e2;--ac:#5a0f1c;--ok:#1f8a5b;--okbg:#e3f6ec;--bad:#c2414b;--soft:#f6eeec}
+:root{--bg:#ccff00;--card:#fff;--ink:#090908;--mut:#5f6157;--line:#e4e7dc;--ac:#0c0c0a;--ok:#1f8a5b;--okbg:#e3f6ec;--bad:#d9381e;--soft:#f0f2ea}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
 a{color:inherit}
@@ -17,7 +17,7 @@ a{color:inherit}
 .pill b{display:flex;align-items:center;gap:8px;font:800 22px 'Plus Jakarta Sans';margin-right:auto;text-decoration:none}.pill b img{width:22px;flex:none}
 .xb{width:44px;height:44px;border-radius:50%;border:2px solid #3b2a7a;display:grid;place-items:center;flex:none}
 .ob{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font:700 15px 'Plus Jakarta Sans';text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink);white-space:nowrap}
-.rb{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Plus Jakarta Sans';color:#fff;border:3px solid transparent;cursor:pointer;white-space:nowrap;background:linear-gradient(#1c1e24,#2a2d35) padding-box,linear-gradient(90deg,#f7d86b,#7ee8a9,#6fa8ff,#c38cff) border-box}
+.rb{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Plus Jakarta Sans';color:#fff;border:3px solid transparent;cursor:pointer;white-space:nowrap;background:linear-gradient(#1c1e24,#2a2d35) padding-box,linear-gradient(90deg,#ccff00,#7ee8a9,#6fa8ff,#c38cff) border-box}
 .tabs{display:flex;gap:4px;justify-content:center;margin:10px auto 0;width:max-content;max-width:100%;overflow-x:auto;background:#fff;padding:5px;border-radius:999px;box-shadow:0 6px 20px #5a0f1c10}
 .tabs a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut)}
 .tabs a[aria-current=page]{background:var(--ink);color:#fff}
@@ -32,10 +32,10 @@ input.search{min-height:44px;border:1.5px solid var(--ink);border-radius:12px;pa
 .tw{background:var(--card);border-radius:22px;box-shadow:0 10px 40px #5a0f1c0f;overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:760px}
 .tn div{margin-top:4px}.tn b{white-space:nowrap}
-th{font-size:13px;color:var(--mut);font-weight:600;text-align:right;padding:16px 14px;background:linear-gradient(90deg,#f6eef3,#f1f6f8)}
+th{font-size:13px;color:var(--mut);font-weight:600;text-align:right;padding:16px 14px;background:#f6f8f0}
 th:first-child,td:first-child{text-align:left}
 td{padding:14px;border-top:1px solid var(--line);text-align:right;font-size:15px}
-tbody tr{cursor:pointer}tbody tr:hover{background:#fcf8f7}
+tbody tr{cursor:pointer}tbody tr:hover{background:#ccff00}
 .tk{display:flex;align-items:center;gap:12px}.tk b{font-size:17px}.tk small{color:var(--mut);font-size:14px}
 .lg{position:relative;overflow:hidden;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px 'Plus Jakarta Sans';flex:none}
 .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
@@ -47,9 +47,9 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#fcf8f7}
 .card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px #5a0f1c0d}
 .card h3{margin:0 0 4px;font-size:18px}
 .k{color:var(--mut);font-size:13px}.v{font:600 22px 'JetBrains Mono',monospace}
-.barw{height:10px;border-radius:999px;background:#f1e6e4;overflow:hidden;margin:10px 0 6px}.barw i{display:block;height:100%;background:linear-gradient(90deg,#c2414b,#f0c3c0)}
+.barw{height:10px;border-radius:999px;background:#eceee4;overflow:hidden;margin:10px 0 6px}.barw i{display:block;height:100%;background:#15150f}
 .feed .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}.feed .row:first-child{border-top:0}
-pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.6 'JetBrains Mono',monospace}
+pre{background:#060605;color:#ccff00;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.6 'JetBrains Mono',monospace}
 .addr{font:13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
 .chart{height:220px;position:relative}.chart svg{position:absolute;inset:0;width:100%;height:100%}
 .empty{padding:28px;text-align:center;color:var(--mut)}
@@ -75,7 +75,7 @@ pre{background:#170307;color:#f6ece0;border-radius:16px;padding:16px;overflow-x:
 <script>
 {
 const VAULT='0xa6bd3a5FA47Acb4DB93248FDe0fCf40d80a1dA55';
-const USDG='';
+const USDG='0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168';
 const RPC='https://rpc.mainnet.chain.robinhood.com';
 const FEED_FROM=2; // requests 0-1 were the team's launch tests; still on-chain, hidden from the feed
 const CHAIN={chainId:'0x1237',chainName:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:[RPC],blockExplorerUrls:['https://robinhoodchain.blockscout.com']};
@@ -215,7 +215,7 @@ const portfolio=async()=>{const el=$('pf');if(!el)return;if(!acct){el.innerHTML=
 const chart=async h=>{const el=$('ch');if(!el)return;
  try{const now=Date.now(),c=await post({type:'candleSnapshot',req:{coin:'xyz:'+h,interval:'15m',startTime:now-864e5,endTime:now}});
   const a=c.map(k=>+k.c);if(a.length<2)throw 0;const W=el.clientWidth,H=el.clientHeight,mn=Math.min(...a),mx=Math.max(...a),r=(mx-mn)||1;
-  const pts=a.map((y,i)=>`${(i/(a.length-1)*W).toFixed(1)},${(10+(1-(y-mn)/r)*(H-20)).toFixed(1)}`).join(' ');const col=a[a.length-1]>=a[0]?'#1f8a5b':'#c2414b';
+  const pts=a.map((y,i)=>`${(i/(a.length-1)*W).toFixed(1)},${(10+(1-(y-mn)/r)*(H-20)).toFixed(1)}`).join(' ');const col=a[a.length-1]>=a[0]?'#1f8a5b':'#ccff00';
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2"/></svg>`}
  catch(e){el.innerHTML='<div class="empty">Chart unavailable.</div>'}};
 
